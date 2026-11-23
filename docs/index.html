@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Advent of Craft brings together calendars, Craft Monthly seasons, and workshops for software crafting practice.">
+  <meta name="description" content="Advent of Craft #4 runs from 1 to 24 December 2026: help fix Xmas Town, one software crafting exercise a day. Calendars, Craft Monthly seasons, and workshops.">
   <title>Advent of Craft</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,8 @@
         </span>
       </a>
       <div class="nav-links">
-        <a href="craft-monthly/">Craft Monthly <span class="nav-tag">[new]</span></a>
+        <a href="#story-2026" data-story>Advent 2026 <span class="nav-tag">[new]</span></a>
+        <a href="craft-monthly/">Craft Monthly</a>
         <a href="#calendars">Calendars</a>
         <a href="#community">Community</a>
         <a class="discord-btn discord-btn-container" href="https://discord.gg/E5Z9s9UKTS" target="_blank" rel="noopener">
@@ -36,16 +37,28 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art">
+        <img src="assets/img/aoc-2026-banner.webp"
+             srcset="assets/img/aoc-2026-banner-small.webp 800w, assets/img/aoc-2026-banner.webp 1584w, assets/img/aoc-2026-banner-2x.webp 3168w"
+             sizes="(min-width: 1700px) 1697px, 100vw"
+             width="1584" height="672"
+             alt="Xmas Town at night: the three organizers fly in on a propeller tandem bike, elves on strike wave their signs, and Santa waits by his workshop among nutcracker guards.">
+      </div>
       <div class="hero-content">
-        <p class="eyebrow">Saison active · De mai à l'AOC 2026</p>
-        <h1 id="hero-title">Craft Monthly</h1>
-        <p class="hero-text">Un rendez-vous mensuel pour pratiquer, débattre et coder autour du software crafting.</p>
-        <div class="actions">
-          <a class="button primary" href="craft-monthly/">Voir la saison</a>
-          <a class="button secondary" href="craft-monthly/#juin-2026">
-            <span class="button-label">Episode de juin</span>
-            <span class="button-sub">→ Interview · jeu. 4 juin à 12h30</span>
-          </a>
+        <div class="hero-heading">
+          <p class="eyebrow">1–24 December · one craft exercise a day</p>
+          <h1 id="hero-title"><span>Advent of Craft #4</span> <span class="hero-year">2026</span></h1>
+          <p class="hero-tagline">Xmas won't fix itself</p>
+        </div>
+        <div class="hero-pitch">
+          <p class="hero-text">Half of Santa's engineering team is gone and Xmas Town's systems are failing. Santa and Alberon are calling on crafters from around the world.</p>
+          <div class="actions">
+            <a class="button primary" href="#story-2026" data-story>Read the story</a>
+            <a class="button secondary" href="https://discord.gg/E5Z9s9UKTS" target="_blank" rel="noopener">
+              <span class="button-label">Join the Discord</span>
+              <span class="button-sub">→ Crafters, hints and news</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -59,10 +72,15 @@
       </div>
 
       <div class="tile-grid">
-        <a class="tile featured" href="craft-monthly/">
-          <span class="tag current">En cours</span>
+        <a class="tile featured tile-2026" href="#story-2026" data-story>
+          <span class="tag">1–24 December</span>
+          <h3><span>Advent of Craft #4</span> <span class="tile-year">2026</span></h3>
+          <p>The fourth edition. Xmas Town is falling apart: help Santa and Alberon fix it, one craft exercise a day.</p>
+        </a>
+        <a class="tile" href="craft-monthly/">
+          <span class="tag archive">Replays</span>
           <h3>Craft Monthly 2026</h3>
-          <p>Interviews, débats et live coding de mai jusqu'au prochain AOC.</p>
+          <p>Season 1: interviews, debates and live coding, from May to the Advent.</p>
         </a>
         <a class="tile" href="2025/">
           <span class="tag archive">Archive</span>
@@ -84,16 +102,11 @@
           <h3>Advent Calendar 2023</h3>
           <p>The very first edition of the Advent Of Craft. Exercises available on GitHub.</p>
         </a>
-        <a class="tile" href="https://www.linkedin.com/company/advent-of-craft" target="_blank" rel="noopener">
+        <a class="tile wide" href="https://www.linkedin.com/company/advent-of-craft" target="_blank" rel="noopener">
           <span class="tag available">On request</span>
           <h3>Workshops & talks</h3>
           <p>Contact the team to organize a session with your community.</p>
         </a>
-        <div class="tile muted" aria-label="Advent Calendar 2026 announced">
-          <span class="tag soon">Coming soon</span>
-          <h3>Advent Calendar 2026</h3>
-          <p>See you in December for a new edition.</p>
-        </div>
       </div>
     </section>
 
@@ -118,8 +131,8 @@
             <span>Fabrice Bibonne</span>
           </a>
         </div>
-        <a class="discord-preview" href="https://discord.gg/E5Z9s9UKTS" target="_blank" rel="noopener" aria-label="Rejoindre le Discord Advent of Craft">
-          <img src="assets/img/screenshot-discord.png" alt="Conversations actives sur le Discord Advent of Craft">
+        <a class="discord-preview" href="https://discord.gg/E5Z9s9UKTS" target="_blank" rel="noopener" aria-label="Join the Advent of Craft Discord">
+          <img src="assets/img/screenshot-discord.png" alt="Active conversations on the Advent of Craft Discord">
         </a>
       </div>
     </section>
@@ -128,5 +141,40 @@
   <footer class="site-footer">
     <p>Advent of Craft · <a href="https://github.com/advent-of-craft" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/company/advent-of-craft" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@AdventOfCraft" target="_blank" rel="noopener">YouTube</a> · <a href="https://discord.gg/E5Z9s9UKTS" target="_blank" rel="noopener">Discord</a></p>
   </footer>
+
+  <dialog class="story-modal" id="story-2026" aria-labelledby="story-2026-title" tabindex="-1">
+    <img class="story-modal-art" src="assets/img/aoc-2026-banner-small.webp" width="800" height="339" alt="">
+    <div class="story-modal-body">
+      <p class="story-modal-eyebrow">Advent of Craft #4 · 2026</p>
+      <h2 id="story-2026-title">The story</h2>
+      <p class="story-modal-call">Help Santa save Xmas.</p>
+      <p>A few weeks before Christmas he is alone, left by half of his engineering team who misused AI. He needs the best crafters to fix the systems and the failing water supply.</p>
+      <p>Alberon is the new CTO, an old friend of Santa and a builder of fortresses. He does not trust AI and has his own way of working.</p>
+      <p>Join him and Alberon to stabilise the systems and reshape the future of Xmas Town. Your mission: save Xmas once again, the craft way.</p>
+      <p class="story-modal-live">The calendar goes live tomorrow</p>
+      <div class="actions">
+        <a class="button primary" href="https://discord.gg/E5Z9s9UKTS" target="_blank" rel="noopener">Join the Discord</a>
+        <form method="dialog"><button class="button secondary" type="submit">Close</button></form>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var modal = document.getElementById("story-2026");
+      if (!modal || !modal.showModal) return;
+      document.querySelectorAll("[data-story]").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          modal.showModal();
+          modal.focus();
+          modal.scrollTop = 0;
+        });
+      });
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) modal.close();
+      });
+    })();
+  </script>
 </body>
 </html>

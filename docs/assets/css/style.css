@@ -574,6 +574,10 @@ body.home-page .tile.featured {
     var(--surface-strong);
 }
 
+body.home-page .tile.wide {
+  grid-column: span 2;
+}
+
 .tile.muted {
   opacity: 0.82;
 }
@@ -853,7 +857,8 @@ body.home-page .site-footer {
     padding-top: 1rem;
   }
 
-  body.home-page .tile.featured {
+  body.home-page .tile.featured,
+  body.home-page .tile.wide {
     grid-column: auto;
     min-height: 220px;
   }
@@ -866,4 +871,337 @@ body.home-page .site-footer {
     width: min(1120px, calc(100% - 2rem));
     padding: 0.6rem 0.65rem;
   }
+}
+
+/* Home hero: the Xmas Town banner (xmas-town-banner-pack, 3168 x 1344).
+   The story is spread over the whole picture (organizers left, strike in the middle, Santa right),
+   so nothing is laid over it: the picture is shown whole, and the text sits in a strip under it.
+   The picture stops growing at 720px tall (1697px wide); beyond that it is centred and fades into the page. */
+body.home-page .hero {
+  display: block;
+  min-height: 0;
+  background: #0b0e10;
+}
+
+body.home-page .hero::after {
+  content: none;
+}
+
+.hero-art {
+  position: relative;
+  max-width: 1697px;
+  margin: 0 auto;
+}
+
+.hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 14, 16, 0) 80%, #0b0e10 100%);
+}
+
+@media (min-width: 1700px) {
+  .hero-art::after {
+    background:
+      linear-gradient(180deg, rgba(11, 14, 16, 0) 80%, #0b0e10 100%),
+      linear-gradient(90deg, #0b0e10 0, rgba(11, 14, 16, 0) 14%, rgba(11, 14, 16, 0) 86%, #0b0e10 100%);
+  }
+}
+
+body.home-page .hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  align-items: end;
+  padding: 0.5rem 0 2.75rem;
+}
+
+body.home-page .hero-heading > :first-child {
+  margin-top: 0;
+}
+
+/* Same voice as the 2026 site: teal, monospaced, every line in [brackets]. */
+body.home-page .hero {
+  --aoc-teal: #78e4dd;
+}
+
+body.home-page .hero .eyebrow,
+body.home-page .hero h1,
+body.home-page .hero-tagline {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color: var(--aoc-teal);
+}
+
+body.home-page .hero .eyebrow::before,
+body.home-page .hero h1 span::before,
+body.home-page .hero-tagline::before {
+  content: "[" / "";
+}
+
+body.home-page .hero .eyebrow::after,
+body.home-page .hero h1 span::after,
+body.home-page .hero-tagline::after {
+  content: "]" / "";
+}
+
+body.home-page .hero .eyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-shadow: 0 1px 8px rgba(6, 8, 10, 0.9);
+}
+
+body.home-page .hero h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-shadow: 0 0 6px rgba(120, 228, 221, 0.6), 0 0 18px rgba(120, 228, 221, 0.35), 0 2px 12px rgba(6, 8, 10, 0.9);
+}
+
+body.home-page .hero h1 span {
+  white-space: nowrap;
+}
+
+body.home-page .hero-year {
+  font-size: 0.62em;
+  line-height: 1.3;
+}
+
+body.home-page .hero-tagline {
+  margin-top: 0.9rem;
+  margin-bottom: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 1px 8px rgba(6, 8, 10, 0.9);
+}
+
+body.home-page .hero-tagline::before,
+body.home-page .hero-tagline::after {
+  color: var(--aoc-teal);
+}
+
+body.home-page .hero-text {
+  margin-top: 0.9rem;
+  margin-bottom: 0;
+  max-width: 34rem;
+  color: var(--text);
+  font-size: 1.1rem;
+  text-shadow: 0 1px 10px rgba(6, 8, 10, 0.9);
+}
+
+body.home-page .hero .button.primary {
+  background: var(--aoc-teal);
+  border-color: var(--aoc-teal);
+  color: #07090c;
+  box-shadow: 0 0 18px rgba(120, 228, 221, 0.3);
+}
+
+body.home-page .hero .button.secondary {
+  border-color: rgba(120, 228, 221, 0.35);
+  background: rgba(7, 9, 12, 0.72);
+}
+
+body.home-page .hero .button.secondary:hover {
+  border-color: var(--aoc-teal);
+}
+
+body.home-page .hero .button-label {
+  color: var(--aoc-teal);
+}
+
+/* Phone and tablet: one column under the picture. */
+@media (max-width: 820px) {
+  body.home-page .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.25rem 0 2.5rem;
+  }
+
+  body.home-page .hero h1 {
+    font-size: clamp(1.45rem, 6.2vw, 2.6rem);
+  }
+}
+
+/* The 2026 tile speaks like the 2026 site: night sky, teal, monospaced titles in [brackets]. */
+body.home-page .tile.tile-2026 {
+  --aoc-teal: #78e4dd;
+  border-color: rgba(120, 228, 221, 0.35);
+  background:
+    linear-gradient(90deg, rgba(10, 17, 28, 0.97) 0%, rgba(10, 17, 28, 0.88) 45%, rgba(10, 17, 28, 0.35) 100%),
+    url("../img/aoc-2026-banner-small.webp") 92% center / cover no-repeat,
+    #0a111c;
+}
+
+body.home-page .tile.tile-2026:hover {
+  border-color: var(--aoc-teal);
+  box-shadow: 0 0 0 1px rgba(120, 228, 221, 0.25), 0 18px 48px rgba(0, 0, 0, 0.34);
+}
+
+body.home-page .tile-2026 .tag {
+  color: var(--aoc-teal);
+  background: rgba(7, 9, 12, 0.6);
+}
+
+body.home-page .tile-2026 h3 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color: var(--aoc-teal);
+  text-shadow: 0 0 6px rgba(120, 228, 221, 0.5), 0 1px 8px rgba(7, 9, 12, 0.9);
+}
+
+body.home-page .tile-2026 h3 span {
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  body.home-page .tile-2026 h3 {
+    font-size: clamp(1.15rem, 5.6vw, 1.6rem);
+  }
+}
+
+body.home-page .tile-2026 h3 span::before {
+  content: "[" / "";
+}
+
+body.home-page .tile-2026 h3 span::after {
+  content: "]" / "";
+}
+
+body.home-page .tile-2026 .tile-year {
+  font-size: 0.62em;
+  line-height: 1.3;
+}
+
+body.home-page .tile-2026 p {
+  max-width: 30rem;
+  color: #e8e0cd;
+}
+
+/* 2026 story modal: shown instead of /2026/ until the calendar goes live. */
+.story-modal {
+  outline: none;
+  --aoc-teal: #78e4dd;
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid rgba(120, 228, 221, 0.35);
+  border-radius: 8px;
+  background: #0a111c;
+  color: #e8e0cd;
+  box-shadow: 0 0 0 1px rgba(120, 228, 221, 0.15), 0 24px 64px rgba(0, 0, 0, 0.6);
+  overflow: auto;
+}
+
+.story-modal::backdrop {
+  background: rgba(4, 6, 9, 0.78);
+}
+
+.story-modal:target:not([open]) {
+  display: block;
+}
+
+body:has(.story-modal[open]) {
+  overflow: hidden;
+}
+
+.story-modal-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story-modal-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.story-modal-body p {
+  margin: 0 0 0.8rem;
+  line-height: 1.55;
+}
+
+.story-modal-eyebrow,
+.story-modal h2,
+.story-modal-live {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color: var(--aoc-teal);
+}
+
+.story-modal h2::before,
+.story-modal-live::before {
+  content: "[" / "";
+}
+
+.story-modal h2::after,
+.story-modal-live::after {
+  content: "]" / "";
+}
+
+.story-modal-body .story-modal-eyebrow {
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.story-modal h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow: 0 0 6px rgba(120, 228, 221, 0.5), 0 0 18px rgba(120, 228, 221, 0.3);
+}
+
+.story-modal-body .story-modal-call {
+  font-weight: 700;
+}
+
+.story-modal-body .story-modal-live {
+  margin: 1.2rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(120, 228, 221, 0.35);
+  border-radius: 6px;
+  background: rgba(120, 228, 221, 0.08);
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.story-modal .actions {
+  margin-top: 0;
+}
+
+.story-modal .actions form {
+  display: contents;
+}
+
+body.home-page .story-modal .button {
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  padding: 0.85rem 1.2rem;
+  font-size: 1rem;
+}
+
+body.home-page .story-modal .button.primary {
+  background: var(--aoc-teal);
+  border-color: var(--aoc-teal);
+  color: #07090c;
+}
+
+body.home-page .story-modal .button.secondary {
+  border-color: rgba(120, 228, 221, 0.35);
+  background: transparent;
+  color: #e8e0cd;
 }
