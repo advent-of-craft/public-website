@@ -1092,13 +1092,13 @@ body.home-page .tile-2026 p {
 
 /* 2026 story modal: shown instead of /2026/ until the calendar goes live. */
 .story-modal {
-  outline: none;
   --aoc-teal: #78e4dd;
-  width: min(40rem, calc(100vw - 2rem));
+  width: min(44rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   padding: 0;
   border: 1px solid rgba(120, 228, 221, 0.35);
   border-radius: 8px;
+  outline: none;
   background: #0a111c;
   color: #e8e0cd;
   box-shadow: 0 0 0 1px rgba(120, 228, 221, 0.15), 0 24px 64px rgba(0, 0, 0, 0.6);
@@ -1109,18 +1109,25 @@ body.home-page .tile-2026 p {
   background: rgba(4, 6, 9, 0.78);
 }
 
-.story-modal:target:not([open]) {
-  display: block;
-}
-
 body:has(.story-modal[open]) {
   overflow: hidden;
+}
+
+.story-modal-top {
+  position: relative;
 }
 
 .story-modal-art {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.story-lang {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(7, 9, 12, 0.82);
 }
 
 .story-modal-body {
@@ -1134,17 +1141,21 @@ body:has(.story-modal[open]) {
 
 .story-modal-eyebrow,
 .story-modal h2,
-.story-modal-live {
+.story-modal h3,
+.story-modal-live,
+.story-claims {
   font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
   color: var(--aoc-teal);
 }
 
 .story-modal h2::before,
+.story-modal h3::before,
 .story-modal-live::before {
   content: "[" / "";
 }
 
 .story-modal h2::after,
+.story-modal h3::after,
 .story-modal-live::after {
   content: "]" / "";
 }
@@ -1156,11 +1167,34 @@ body:has(.story-modal[open]) {
 }
 
 .story-modal h2 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.3rem, 5vw, 1.9rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   text-shadow: 0 0 6px rgba(120, 228, 221, 0.5), 0 0 18px rgba(120, 228, 221, 0.3);
+}
+
+.story-modal h3 {
+  margin: 1.5rem 0 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.story-claims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.story-claims li {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid rgba(120, 228, 221, 0.3);
+  border-radius: 4px;
 }
 
 .story-modal-body .story-modal-call {
@@ -1168,7 +1202,7 @@ body:has(.story-modal[open]) {
 }
 
 .story-modal-body .story-modal-live {
-  margin: 1.2rem 0;
+  margin: 1.2rem 0 0;
   padding: 0.75rem 1rem;
   border: 1px solid rgba(120, 228, 221, 0.35);
   border-radius: 6px;
@@ -1176,6 +1210,84 @@ body:has(.story-modal[open]) {
   font-size: 1.05rem;
   font-weight: 800;
   text-align: center;
+}
+
+.story-cast {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-cast li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.7rem;
+  border: 1px solid rgba(120, 228, 221, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.story-cast img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid rgba(120, 228, 221, 0.35);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.story-cast strong {
+  display: block;
+  color: var(--aoc-teal);
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+.story-cast span {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.story-how {
+  margin: 0;
+  padding-left: 1.3rem;
+  line-height: 1.55;
+}
+
+.story-how li + li {
+  margin-top: 0.35rem;
+}
+
+.story-crew {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.story-crew a {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: #e8e0cd;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.story-crew a:hover {
+  color: var(--aoc-teal);
+}
+
+.story-crew img {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
 }
 
 .story-modal .actions {
@@ -1187,11 +1299,11 @@ body:has(.story-modal[open]) {
 }
 
 body.home-page .story-modal .button {
+  padding: 0.85rem 1.2rem;
   font-family: inherit;
+  font-size: 1rem;
   line-height: inherit;
   cursor: pointer;
-  padding: 0.85rem 1.2rem;
-  font-size: 1rem;
 }
 
 body.home-page .story-modal .button.primary {
@@ -1204,4 +1316,30 @@ body.home-page .story-modal .button.secondary {
   border-color: rgba(120, 228, 221, 0.35);
   background: transparent;
   color: #e8e0cd;
+}
+
+/* EN / FR switch, in the menu bar and in the story modal. */
+.lang-switch {
+  --aoc-teal: #78e4dd;
+  display: inline-flex;
+  flex: none;
+  border: 1px solid rgba(120, 228, 221, 0.45);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.lang-switch button {
+  min-width: 2.75rem;
+  min-height: 2.25rem;
+  padding: 0 0.6rem;
+  border: 0;
+  background: transparent;
+  color: #e8e0cd;
+  font: 700 0.85rem "JetBrains Mono", ui-monospace, Consolas, monospace;
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--aoc-teal);
+  color: #07090c;
 }
