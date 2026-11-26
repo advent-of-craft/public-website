@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "files": {
+    ".gitattributes": "13a5f3a51b31aefae7d641f13dd0ff1cc935598f2fc1ddde0ed0ec237d541a78",
+    "app.js": "9ac6773d0ce73f660a38b298aead2ef1039d59477eeb70ec4530f02f88b64df6",
+    "days.json": "38a5fe07420387f20492b34b678926bb603f754ee139e742fdc813cc8aaef0be",
+    "img/av-fabrice.webp": "9c0cd488b6a5b6c75917bb33fa60b61a58fd33df43bea3ea49b66d193f07f918",
+    "img/av-laurent.webp": "bc2e1a71b78378ac8f03737156394c20064eebfffa998bd6794d4b878aeab797",
+    "img/av-yann.webp": "cbaefc7cd6afadc5754d1730c7924f49f8cdf809428071c4d0e083e1703e65fe",
+    "img/band-small.webp": "be438c42903e53500a9a63721ea6b13e9ba42c940cd6b15b7273dd76735bffe0",
+    "img/band.webp": "2d17e13c959cc040e4da68838d82fc197e19786e2abc9d6a8c36a918bbdbcbc0",
+    "img/day0-congrats.webp": "93cb450a9f52f9f756e9b5d77ab9d467e99a04c33b59af01122ac1c43474b003",
+    "img/office.webp": "fea250a942fd2ede3fd1615e498ba60b58cb76450f4b68648c7d7820a3e09c06",
+    "index.html": "13abb585dedc09e8083ac061833c82a5e2fd8ad6301463e54572b9cbf61ac39d",
+    "my.html": "6263c9d0c01f500e2b306ae04367b6ad1293a427e47df0f48f5e4698696f6338",
+    "style.css": "d7c1c5b0ac8af6432aaefadcf2171f2094f6e05433ec3098bd805978a0f7403b"
+  }
+}

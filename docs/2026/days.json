@@ -1,0 +1,148 @@
+{
+  "repoUrl": "https://github.com/advent-of-craft/2026",
+  "totalDays": 24,
+  "launch": {
+    "phase": "countdown",
+    "opensAt": "2026-12-01T00:00:00+01:00",
+    "door": {
+      "hash": "e8a4bfc528e22e41bc71ed02d95e2fc95ad5edb4e69a90dcc93d52b64b170b52"
+    }
+  },
+  "toolkit": [],
+  "categories": [
+    {
+      "id": "debugging",
+      "tone": "orange",
+      "name": {
+        "en": "Debugging",
+        "fr": "Debugging"
+      },
+      "meaning": {
+        "en": "Find the cause: a bug, a pipeline that does not pass, an injection",
+        "fr": "Trouver la cause : un bug, un pipeline qui échoue, une injection"
+      }
+    }
+  ],
+  "systems": [
+    {
+      "id": "factory",
+      "side": "left",
+      "revealed": true,
+      "name": {
+        "en": "Factory",
+        "fr": "Usine"
+      }
+    },
+    {
+      "id": "payroll",
+      "side": "right",
+      "revealed": true,
+      "name": {
+        "en": "Payroll",
+        "fr": "Paie"
+      }
+    },
+    {
+      "id": "s3",
+      "side": "left",
+      "revealed": false,
+      "name": {
+        "en": "?",
+        "fr": "?"
+      }
+    },
+    {
+      "id": "s4",
+      "side": "right",
+      "revealed": false,
+      "name": {
+        "en": "?",
+        "fr": "?"
+      }
+    },
+    {
+      "id": "s5",
+      "side": "left",
+      "revealed": false,
+      "name": {
+        "en": "?",
+        "fr": "?"
+      }
+    },
+    {
+      "id": "s6",
+      "side": "right",
+      "revealed": false,
+      "name": {
+        "en": "?",
+        "fr": "?"
+      }
+    }
+  ],
+  "days": [
+    {
+      "day": 0,
+      "status": "challenge",
+      "mode": "free",
+      "title": {
+        "en": "Alberon's test",
+        "fr": "Le test d’Alberon"
+      },
+      "mission": {
+        "en": "find Alberon's control center",
+        "fr": "trouver le centre de contrôle d’Alberon"
+      },
+      "hook": {
+        "en": "Can you follow one signal through the town's wiring and bring back the door code?",
+        "fr": "Saurez-vous suivre un signal dans le câblage de la ville et rapporter le code de la porte ?"
+      },
+      "goal": {
+        "en": "Follow a signal through the wiring and bring back the door code",
+        "fr": "Suivre un signal dans le câblage et rapporter le code de la porte"
+      },
+      "lesson": {
+        "en": "Follow one real message through the code, and let tests be your fastest feedback loop",
+        "fr": "Suivre un vrai message dans le code, et faire des tests votre boucle de feedback la plus rapide"
+      },
+      "summary": {
+        "en": "Alberon has set up a control center where every system in town can be watched, hidden from the striking elves. The wiring was “improved” by someone who no longer works here. Until 1 December, Alberon has hooked a message to it: send the right signal and it leads you to his door.",
+        "fr": "Alberon a installé un centre de contrôle d’où l’on voit tous les systèmes de la ville, à l’abri des elfes en grève. Le câblage a été « amélioré » par quelqu’un qui ne travaille plus ici. Jusqu’au 1er décembre, Alberon y a branché un message : envoyez le bon signal et il vous mène à sa porte."
+      },
+      "categories": [
+        {
+          "en": "Debugging",
+          "fr": "Debugging"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 22+",
+            "run": [
+              "npm install",
+              "npm test"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

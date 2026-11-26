@@ -7,6 +7,7 @@ This repository hosts the Advent of Craft public website as a static GitHub Page
 - `docs/index.html` for the homepage served by GitHub Pages.
 - `docs/craft-monthly/index.html` for the Craft Monthly season page.
 - `docs/2024/` and `docs/2025/` for locally served archive copies.
+- `docs/2026/` is generated from `admin-2026/publish/docs/`. **Do not edit it directly.** Change the admin source and run its `tooling/site-sync.js` (`--check`, then `--apply`). Commit the generated `.aoc-2026-sync.json` with the site. The edition links to the separate `advent-of-craft/2026` exercise repo.
 - `docs/assets/css/` for shared stylesheets.
 - `docs/assets/img/` for logos, banners, and other image assets.
 - `CNAME` at the repository root when deploying `adventofcraft.com`.
@@ -29,7 +30,7 @@ Keep shared CSS under `docs/assets/css/`. Avoid inline styles except for minimal
 
 ## Testing Guidelines
 
-No automated tests exist yet. Before opening a pull request, manually verify pages in desktop and mobile viewport sizes. Check internal links, external links, image paths, and anchor links such as `#may-2026`.
+The 2026 edition has exporter, sync-safety and browser tests in the admin repository (`node --test tooling/tests/*.test.js`). Its sync tests the public export at `/2026/` before copying; it never owns the hub, archives or CNAME. Other hub pages still require manual checks. Before opening a pull request, manually verify pages in desktop and mobile viewport sizes. Check internal links, external links, image paths, and anchor links such as `#may-2026`.
 
 Also verify basic accessibility concerns: heading order, alt text, keyboard focus states, and sufficient color contrast.
 

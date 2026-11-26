@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Advent of Craft #4 runs from 1 to 24 December 2026: help fix Xmas Town, one software crafting exercise a day. Calendars, Craft Monthly seasons, and workshops.">
   <title>Advent of Craft</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
@@ -23,7 +26,7 @@
         </span>
       </a>
       <div class="nav-links">
-        <a href="#story-2026" data-story>Advent 2026 <span class="nav-tag" data-i18n="nav_new">[new]</span></a>
+        <a href="#day0" data-modal="day0-2026">Advent 2026 <span class="nav-tag" data-i18n="nav_new">[new]</span></a>
         <a href="craft-monthly/">Craft Monthly</a>
         <a href="#calendars" data-i18n="nav_calendars">Calendars</a>
         <a href="#community" data-i18n="nav_community">Community</a>
@@ -47,7 +50,7 @@
              sizes="(min-width: 1700px) 1697px, 100vw"
              width="1584" height="672"
              data-i18n-alt="hero_alt"
-             alt="Xmas Town at night: the three organizers fly in on a propeller tandem bike, elves on strike wave their signs, and Santa waits by his workshop among nutcracker guards.">
+             alt="Xmas Town at night: the three organizers fly in on a propeller tandem bike, elves on strike wave their signs, and Santa waits by his workshop among his toy-soldier guards.">
       </div>
       <div class="hero-content">
         <div class="hero-heading">
@@ -58,11 +61,12 @@
         <div class="hero-pitch">
           <p class="hero-text" data-i18n="hero_text">Half of Santa's engineering team is gone and Xmas Town's systems are failing. Santa and Alberon are calling on crafters from around the world.</p>
           <div class="actions">
-            <a class="button primary" href="#story-2026" data-story data-i18n="read_story">Read the story</a>
+            <a class="button primary" href="#day0" data-modal="day0-2026" data-i18n="enter_town">Enter Xmas Town</a>
             <a class="button secondary" href="https://discord.gg/E5Z9s9UKTS" target="_blank" rel="noopener">
               <span class="button-label" data-i18n="discord_join">Join the Discord</span>
               <span class="button-sub" data-i18n="discord_sub">→ Crafters, hints and news</span>
             </a>
+            <a class="button secondary story-button" href="#story-2026" data-modal="story-2026" data-i18n="read_story">Read the story</a>
           </div>
         </div>
       </div>
@@ -77,7 +81,7 @@
       </div>
 
       <div class="tile-grid">
-        <a class="tile featured tile-2026" href="#story-2026" data-story>
+        <a class="tile featured tile-2026" href="#day0" data-modal="day0-2026">
           <span class="tag" data-i18n="dates">1–24 December</span>
           <h3><span>Advent of Craft #4</span> <span class="tile-year">2026</span></h3>
           <p data-i18n="tile_2026">The fourth edition. Xmas Town is falling apart: help Santa and Alberon fix it, one craft exercise a day.</p>
@@ -148,8 +152,7 @@
   </footer>
 
   <dialog class="story-modal" id="story-2026" aria-labelledby="story-2026-title" tabindex="-1">
-    <div class="story-modal-top">
-      <img class="story-modal-art" src="assets/img/aoc-2026-backstreet-small.webp" srcset="assets/img/aoc-2026-backstreet-small.webp 800w, assets/img/aoc-2026-backstreet.webp 1584w" sizes="(min-width: 46rem) 44rem, calc(100vw - 2rem)" width="800" height="339" alt="">
+    <div class="story-modal-top story-modal-top--bare">
       <div class="lang-switch story-lang" role="group" aria-label="Language / Langue">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="fr" aria-pressed="false">FR</button>
@@ -164,7 +167,6 @@
         <li data-i18n="claim_3">Learn with the community</li>
       </ul>
 
-      <p class="story-modal-live" data-i18n="live">The calendar goes live tomorrow</p>
 
       <h3 data-i18n="story_title">The story</h3>
       <p class="story-modal-call" data-i18n="story_call">Help Santa save Xmas.</p>
@@ -198,8 +200,57 @@
       </ul>
 
       <div class="actions">
-        <a class="button primary" href="https://discord.gg/E5Z9s9UKTS" target="_blank" rel="noopener" data-i18n="hub_discord">Join the community</a>
+        <a class="button primary" href="#day0" data-modal="day0-2026" data-i18n="enter_town">Enter Xmas Town</a>
+        <a class="button secondary" href="https://discord.gg/E5Z9s9UKTS" target="_blank" rel="noopener" data-i18n="hub_discord">Join the community</a>
         <a class="button secondary" href="https://www.linkedin.com/company/advent-of-craft" target="_blank" rel="noopener" data-i18n="hub_linkedin">Follow the news</a>
+        <form method="dialog"><button class="button secondary" type="submit" data-i18n="close">Close</button></form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="story-modal day0-modal" id="day0-2026" aria-labelledby="day0-2026-title" tabindex="-1">
+    <div class="story-modal-top">
+      <img class="story-modal-art" src="assets/img/aoc-2026-backstreet-small.webp" srcset="assets/img/aoc-2026-backstreet-small.webp 800w, assets/img/aoc-2026-backstreet.webp 1584w" sizes="(min-width: 46rem) 44rem, calc(100vw - 2rem)" width="800" height="339" alt="">
+      <div class="lang-switch story-lang" role="group" aria-label="Language / Langue">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+    </div>
+    <div class="story-modal-body">
+      <p class="story-modal-eyebrow" data-i18n="day0_eyebrow">Day 0 · before 1 December</p>
+      <h2 id="day0-2026-title" data-i18n="day0_title">Alberon’s test</h2>
+      <p class="story-modal-call" data-i18n="day0_lead">Alberon has set up a control center where every system in town can be watched. The elves are on strike and must not find it. Only crafters who can read the town’s wiring will.</p>
+      <p data-i18n="day0_story">The wiring was “improved” by someone who no longer works here. For the coming days, until 1 December, Alberon has hooked a message to it: send the right signal and it leads you to his door.</p>
+
+      <h3 data-i18n="day0_how_title">Your mission</h3>
+      <ol class="story-how">
+        <li data-i18n="day0_how_1">Get the code in your stack and run the tests.</li>
+        <li data-i18n="day0_how_2">Follow a signal through the wiring and run it.</li>
+        <li data-i18n="day0_how_3">Make the tests green: they give you the door code.</li>
+      </ol>
+      <p class="day0-time" data-i18n="day0_time">About 15 minutes, in any of our 4 stacks.</p>
+
+      <form class="door" id="door-form" autocomplete="off" novalidate>
+        <svg class="door-lock" viewBox="0 0 48 60" aria-hidden="true">
+          <path class="door-shackle" d="M13 28V17a11 11 0 0 1 22 0v11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <rect x="5" y="26" width="38" height="30" rx="5" fill="currentColor"/>
+          <circle cx="24" cy="38" r="4.5" fill="#0a111c"/>
+          <rect x="21.75" y="40" width="4.5" height="9" rx="2" fill="#0a111c"/>
+        </svg>
+        <div class="door-field">
+          <label for="door-code" data-i18n="door_label">Door code</label>
+          <div class="door-row">
+            <input id="door-code" name="code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="40" aria-describedby="door-msg">
+            <button class="button primary" type="submit" data-i18n="door_submit">Open</button>
+          </div>
+          <p class="door-msg" id="door-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <p class="day0-open" data-i18n="day0_open">On 1 December, the door opens for everyone.</p>
+
+      <div class="actions">
+        <a class="button secondary" href="https://github.com/advent-of-craft/2026" target="_blank" rel="noopener" data-i18n="day0_cta_code">Get the code</a>
         <form method="dialog"><button class="button secondary" type="submit" data-i18n="close">Close</button></form>
       </div>
     </div>

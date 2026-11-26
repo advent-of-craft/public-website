@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>/* /2026 without the closing slash: the page's files would be looked for one level up, so add it (the door code in the # is kept) */
+  if (location.protocol !== "file:" && !/[/]$|[.][a-z]+$/i.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advent of Craft 2026</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07090C">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2307090C%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%2378E4DD%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M10.5%2014.5V11a5.5%205.5%200%200%201%2011%200v3.5%22%20fill%3D%22none%22%20stroke%3D%22%2378E4DD%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%227.5%22%20y%3D%2214.5%22%20width%3D%2217%22%20height%3D%2211.5%22%20rx%3D%222.5%22%20fill%3D%22%2378E4DD%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2219.2%22%20r%3D%221.9%22%20fill%3D%22%2307090C%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2220%22%20width%3D%222%22%20height%3D%223.6%22%20rx%3D%22.8%22%20fill%3D%22%2307090C%22%2F%3E%3C%2Fsvg%3E">
+  <meta name="description" content="Help Santa and Alberon fix Xmas, one craft exercise a day.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="public" data-phase="loading">
+  <a class="skip" href="#main" data-i18n="skip"></a>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <p id="admin-banner" class="admin-banner" role="status" hidden></p>
+  <header class="hero">
+    <div class="page hero-grid">
+      <div class="hero-left">
+        <div class="hero-id">
+          <ul class="crew-av" aria-hidden="true">
+            <li><img src="img/av-laurent.webp" alt="" width="64" height="64"></li>
+            <li><img src="img/av-fabrice.webp" alt="" width="64" height="64"></li>
+            <li><img src="img/av-yann.webp" alt="" width="64" height="64"></li>
+          </ul>
+          <div class="hero-title">
+            <h1 translate="no"><span>Advent of Craft #4</span> <span class="h1-year">2026</span></h1>
+            <p class="tagline" data-i18n="tagline"></p>
+          </div>
+        </div>
+        <div class="foot-left">
+          <p class="catch" translate="no"><span>Still crafting</span> <span>Always sharing</span></p>
+          <ul class="hubs">
+            <li><a class="hub" href="https://discord.gg/qEVTkqD4E" target="_blank" rel="noopener"><span class="hub-name" translate="no">Discord</span><span class="hub-do" data-i18n="hub_discord"></span></a></li>
+            <li><a class="hub" href="https://www.linkedin.com/company/advent-of-craft" target="_blank" rel="noopener"><span class="hub-name" translate="no">LinkedIn</span><span class="hub-do" data-i18n="hub_linkedin"></span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="controls">
+          <button id="lang" type="button">FR</button>
+        </div>
+        <div id="band-status" class="band-status" hidden>
+          <div class="band-clock">
+            <div class="band-next">
+              <span id="band-lock" class="lock" aria-hidden="true"></span>
+              <p id="band-label" class="band-label"></p>
+            </div>
+            <div id="band-count" class="band-count"></div>
+          </div>
+          <div id="band-meters" class="band-meters" role="img"></div>
+          <form id="band-door" class="door-form" hidden novalidate>
+            <label for="door-input" data-i18n="door_label"></label>
+            <div class="door-row"><input id="door-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit" data-i18n="door_submit"></button></div>
+            <p id="door-msg" class="door-msg" role="status" aria-live="polite"></p>
+          </form>
+          <a class="navlink" href="my.html"><span class="nl-title" data-i18n="my_open"></span><span class="nl-sub" data-i18n="my_open_sub"></span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+  <h2 id="story-title" data-i18n="story_title"></h2>
+  <section id="story" class="story panel" aria-labelledby="story-title"></section>
+
+  <section id="holding" class="holding" aria-labelledby="holding-title" hidden>
+    <h2 id="holding-title" data-i18n="holding_title"></h2>
+    <div class="panel"><p class="holding-lead" data-i18n="holding_lead"></p><p data-i18n="holding_more"></p></div>
+  </section>
+
+  <main id="main" class="layout">
+    <div class="left">
+      <h2 id="today-title" data-i18n="today"></h2>
+      <section id="today" class="today"></section>
+
+      <h2 data-i18n="calendar"></h2>
+      <ol id="tiles" class="tiles"></ol>
+
+      <h2 id="practice-title" data-i18n="practice" hidden></h2>
+      <ol id="practice" class="tiles practice" hidden></ol>
+
+      <h2 id="how-title" data-i18n="how_title"></h2>
+      <section class="how panel" aria-labelledby="how-title">
+        <ul class="claims">
+          <li data-i18n="claim_1"></li>
+          <li data-i18n="claim_2"></li>
+          <li data-i18n="claim_3"></li>
+        </ul>
+        <ul class="how-list">
+          <li data-i18n="how_1"></li>
+          <li data-i18n="how_2"></li>
+          <li data-i18n="how_3"></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="side">
+      <h2 id="town-title" data-i18n="town"></h2>
+      <section class="town panel" aria-labelledby="town-title">
+        <dl id="town-stats" class="stats"></dl>
+      </section>
+
+      <h2 id="gauge-title" data-i18n="systems_restored"></h2>
+      <aside class="gauge-panel panel" aria-labelledby="gauge-title">
+        <div id="gauge" class="gauge"></div>
+        <p id="gauge-caption" class="caption"></p>
+      </aside>
+
+      <h2 id="learn-title" data-i18n="learn_title"></h2>
+      <section class="learn panel" aria-labelledby="learn-title">
+        <p class="note" data-i18n="learn_intro"></p>
+        <div id="learn"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="door-dialog" class="door-dialog" aria-labelledby="door-note-title">
+    <img id="door-img" class="door-img" src="img/day0-congrats.webp" alt="" width="960" height="536" loading="lazy" hidden>
+    <div class="door-body">
+      <h2 id="door-note-title"></h2>
+      <p id="door-note-text" class="door-text"></p>
+      <p id="door-note-ps" class="door-ps"></p>
+      <div class="actions"><button type="button" id="door-ok" class="btn"></button></div>
+    </div>
+  </dialog>
+
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-body"></div></dialog>
+
+
+  <footer>
+    <ul class="crew" translate="no">
+      <li><a href="https://www.linkedin.com/in/yanncourtel/" target="_blank" rel="noopener">Yann Courtel</a></li>
+      <li><a href="https://www.linkedin.com/in/laurentdecamps/" target="_blank" rel="noopener">Laurent Decamps</a></li>
+      <li><a href="https://www.linkedin.com/in/fabrice-bibonne-1729a1180/" target="_blank" rel="noopener">Fabrice Bibonne</a></li>
+    </ul>
+    <p data-i18n-html="footer"></p>
+  </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
