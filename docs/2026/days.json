@@ -140,6 +140,24 @@
               "npm install",
               "npm test"
             ]
+          },
+          "python": {
+            "requires": "Python 3.12+, uv or pip",
+            "run": [
+              "uv run pytest"
+            ]
+          },
+          "rust": {
+            "requires": "Rust 1.85+ (rustup)",
+            "run": [
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 17+, sbt 2.x",
+            "run": [
+              "sbt test"
+            ]
           }
         }
       }
