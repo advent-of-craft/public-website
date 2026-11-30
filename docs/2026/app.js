@@ -90,6 +90,7 @@ const I18N = {
     elves: "elves on shift",
     my_open: "My dashboard",
     my_open_sub: "Your challenges, journey and toolkit",
+    my_open_sub_notoolkit: "Your challenges and your journey",
     my_back: "Home",
     learn_title: "Learnings",
     learn_intro: "What the challenges released so far invite you to practise.",
@@ -231,6 +232,7 @@ const I18N = {
     elves: "elfes en service",
     my_open: "Mon tableau de bord",
     my_open_sub: "Vos défis, votre parcours, la boîte à outils",
+    my_open_sub_notoolkit: "Vos défis et votre parcours",
     my_back: "Accueil",
     learn_title: "Apprentissages",
     learn_intro: "Ce que les défis déjà publiés vous invitent à pratiquer.",
@@ -344,12 +346,12 @@ function cleanRepo(raw) {
 }
 const repoBase = () => cleanRepo(state.admin ? state.data.adminRepoUrl : state.data.repoUrl);
 const readme = () => (state.lang === "fr" ? "README.md" : "README_EN.md");
-function docUrl(kind, d) {
+function docUrl(kind, d, file = readme()) {
   const base = repoBase();
   if (!base) return null;
   // Admin mode opens the day folder (tree), the public mode opens the README (blob).
   if (state.admin) return `${base}/tree/main/${state.data.adminPath || "publish"}/${kind}/day${pad(d.day)}`;
-  return `${base}/blob/main/${kind}/day${pad(d.day)}/${readme()}`;
+  return `${base}/blob/main/${kind}/day${pad(d.day)}/${file}`;
 }
 function exerciseFileUrl(relPath) {
   const base = repoBase();
@@ -371,7 +373,9 @@ function toolkitUrl(rel) {
   return state.admin ? `${base}/tree/main/${state.data.adminPath || "publish"}/toolkit/${rel}` : `${base}/blob/main/toolkit/${rel}`;
 }
 const briefUrl = d => docUrl("challenges", d);
-const solutionUrl = d => docUrl("solutions", d);
+// A solution day opens its step-by-step (STEP-BY-STEP.md in French, STEP-BY-STEP_EN.md in English), not a README.
+const stepByStep = () => (state.lang === "fr" ? "STEP-BY-STEP.md" : "STEP-BY-STEP_EN.md");
+const solutionUrl = d => docUrl("solutions", d, stepByStep());
 
 const isReleased = d => d.status === "challenge" || d.status === "solution";
 // An organizer no longer sees unreleased days (no "Preview" tiles): the page shows what the public sees, and ?today=N (0 to 24) plays
@@ -657,6 +661,8 @@ function renderBand() {
   const inside = state.door === "open";
   const locked = !!(state.data.launch && state.data.launch.opensAt) && state.phase !== "advent" && !inside;
   box.hidden = false;
+  const sub = box.querySelector(".nl-sub");   // the dashboard tile only promises the toolkit once it is out
+  if (sub) sub.textContent = t((state.data.toolkit || []).length ? "my_open_sub" : "my_open_sub_notoolkit");
   box.classList.toggle("locked", locked);
   $("band-lock").replaceChildren(lockIcon(!locked));
   $("band-count").replaceChildren();

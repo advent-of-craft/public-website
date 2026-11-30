@@ -2,7 +2,7 @@
   "repoUrl": "https://github.com/advent-of-craft/2026",
   "totalDays": 24,
   "launch": {
-    "phase": "countdown",
+    "phase": "advent",
     "opensAt": "2026-12-01T00:00:00+01:00",
     "door": {
       "hash": "e8a4bfc528e22e41bc71ed02d95e2fc95ad5edb4e69a90dcc93d52b64b170b52"
@@ -10,6 +10,30 @@
   },
   "toolkit": [],
   "categories": [
+    {
+      "id": "testing",
+      "tone": "green",
+      "name": {
+        "en": "Testing",
+        "fr": "Testing"
+      },
+      "meaning": {
+        "en": "Golden master, tests by hand, TDD, mutation, end to end",
+        "fr": "Golden master, tests à la main, TDD, mutation, de bout en bout"
+      }
+    },
+    {
+      "id": "refactoring",
+      "tone": "pink",
+      "name": {
+        "en": "Refactoring",
+        "fr": "Refactoring"
+      },
+      "meaning": {
+        "en": "Pay down debt in small safe steps, continuous improvement",
+        "fr": "Rembourser la dette par petits pas sûrs, amélioration continue"
+      }
+    },
     {
       "id": "debugging",
       "tone": "orange",
@@ -158,6 +182,106 @@
             "run": [
               "sbt test"
             ]
+          }
+        }
+      }
+    },
+    {
+      "day": 1,
+      "status": "challenge",
+      "mode": "free",
+      "title": {
+        "en": "The Gift Allocator That Kept Breaking",
+        "fr": "Le répartiteur de cadeaux qui n’arrêtait pas de casser"
+      },
+      "mission": {
+        "en": "refactor the allocator without changing a single gift count",
+        "fr": "refactorez le répartiteur. Chaque enfant doit recevoir autant de cadeaux qu’avant."
+      },
+      "hook": {
+        "en": "Six attempts. Six rollbacks. How will you know yours worked?",
+        "fr": "Six tentatives. Six rollbacks. Comment saurez-vous que vous n’avez rien cassé ?"
+      },
+      "goal": {
+        "en": "Pin what the allocator does, then make it readable",
+        "fr": "Figer ce que fait le répartiteur, puis le rendre lisible"
+      },
+      "lesson": {
+        "en": "Trust what the code does, not its comments: pin it with a test, then break it on purpose to see the test notice",
+        "fr": "Se fier à ce que fait le code, pas à ses commentaires : le figer par un test, puis le casser exprès pour voir le test réagir"
+      },
+      "summary": {
+        "en": "For years, Xmas Town’s Gift Allocation Engine has decided how many gifts each child gets on delivery night. For the last six months, the team asked an AI assistant to “clean it up”. Every time, the result seemed better but broke Christmas in pre-production. Six attempts. Six rollbacks. Alberon wants a proper test suite before anyone touches it again.",
+        "fr": "Depuis des années, le moteur de répartition des cadeaux de Xmas Town décide combien de cadeaux reçoit chaque enfant. Depuis 6 mois, un assistant IA tente de « le nettoyer » : le résultat semblait meilleur, mais a cassé Noël en préproduction. Six tentatives. Six rollbacks. Alberon veut une vraie suite de tests avant que quiconque y touche."
+      },
+      "categories": [
+        {
+          "en": "Testing",
+          "fr": "Testing"
+        },
+        {
+          "en": "Refactoring",
+          "fr": "Refactoring"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 22.18+",
+            "run": [
+              "npm install",
+              "npm test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "GiftAllocator.java",
+            "path": "day01/java/src/main/java/com/christmastown/gifts/GiftAllocator.java",
+            "from": 15,
+            "to": 28,
+            "code": "// kids under 18 get a safety toy\nif (age < 13) {\n    gifts += 1;\n}\n\n// special handling\nif (childName.equals(\"Timmy\")) {\n    gifts = gifts * 2;\n}\n\n// temporary: remove after the holiday season\nif (nice && age < 10) {\n    gifts += 1;\n}"
+          },
+          "csharp": {
+            "file": "GiftAllocator.cs",
+            "path": "day01/csharp/src/GiftAllocation/GiftAllocator.cs",
+            "from": 17,
+            "to": 33,
+            "code": "// kids under 18 get a safety toy\nif (age < 13)\n{\n    gifts += 1;\n}\n\n// special handling\nif (childName == \"Timmy\")\n{\n    gifts = gifts * 2;\n}\n\n// temporary: remove after the holiday season\nif (nice && age < 10)\n{\n    gifts += 1;\n}"
+          },
+          "kotlin": {
+            "file": "GiftAllocator.kt",
+            "path": "day01/kotlin/src/main/kotlin/com/christmastown/gifts/GiftAllocator.kt",
+            "from": 12,
+            "to": 25,
+            "code": "// kids under 18 get a safety toy\nif (age < 13) {\n    gifts += 1\n}\n\n// special handling\nif (childName == \"Timmy\") {\n    gifts = gifts * 2\n}\n\n// temporary: remove after the holiday season\nif (nice && age < 10) {\n    gifts += 1\n}"
+          },
+          "typescript": {
+            "file": "giftAllocator.ts",
+            "path": "day01/typescript/src/giftAllocator.ts",
+            "from": 12,
+            "to": 25,
+            "code": "// kids under 18 get a safety toy\nif (age < 13) {\n  gifts += 1;\n}\n\n// special handling\nif (childName === \"Timmy\") {\n  gifts = gifts * 2;\n}\n\n// temporary: remove after the holiday season\nif (nice && age < 10) {\n  gifts += 1;\n}"
           }
         }
       }
