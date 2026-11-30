@@ -82,7 +82,7 @@
   "days": [
     {
       "day": 0,
-      "status": "challenge",
+      "status": "solution",
       "mode": "free",
       "title": {
         "en": "Alberon's test",
