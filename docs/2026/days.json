@@ -35,6 +35,18 @@
       }
     },
     {
+      "id": "design",
+      "tone": "yellow",
+      "name": {
+        "en": "Design",
+        "fr": "Design"
+      },
+      "meaning": {
+        "en": "Specs, names, architecture, hotspots, applying a new design",
+        "fr": "Specs, nommage, architecture, points chauds, appliquer une nouvelle conception"
+      }
+    },
+    {
       "id": "debugging",
       "tone": "orange",
       "name": {
@@ -321,6 +333,141 @@
             "from": 11,
             "to": 21,
             "code": "// kids under 18 get a safety toy\nif age < 13 then\n  gifts += 1\n\n// special handling\nif childName == \"Timmy\" then\n  gifts = gifts * 2\n\n// temporary: remove after the holiday season\nif nice && age < 10 then\n  gifts += 1"
+          }
+        }
+      }
+    },
+    {
+      "day": 2,
+      "status": "challenge",
+      "mode": "free",
+      "title": {
+        "en": "Three departments, one train",
+        "fr": "Trois services, un seul train"
+      },
+      "mission": {
+        "en": "give every concept one name",
+        "fr": "nommez chaque concept une seule fois"
+      },
+      "hook": {
+        "en": "Two departments write \"Order\" about the same train. Do they mean the same thing?",
+        "fr": "Deux services écrivent « Order » à propos du même train. Parlent-ils de la même chose ?"
+      },
+      "goal": {
+        "en": "Build one model from three forms and write its glossary",
+        "fr": "Construire un modèle à partir des trois formulaires et rédiger son glossaire"
+      },
+      "lesson": {
+        "en": "Before you reuse a name, ask what it means to each department.",
+        "fr": "Avant de reprendre un nom, demandez-vous ce qu’il désigne pour chaque service."
+      },
+      "summary": {
+        "en": "Mia writes to Santa for a wooden train. The Letter Office reads her letter, Workshop 3 makes the train and Dispatch delivers it. Each department fills in its own form. Alberon hands you all three. He wants a model the whole town can speak.",
+        "fr": "Mia écrit au Père Noël pour lui demander un train en bois. Le Bureau des lettres lit sa lettre, l’Atelier 3 fabrique le train et l’Expédition le livre. Chacun remplit son formulaire. Alberon vous confie les trois : il veut un modèle qui parle la langue de toute la ville."
+      },
+      "categories": [
+        {
+          "en": "Design",
+          "fr": "Design"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+ (Maven optional)",
+            "run": [
+              "mvn compile"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet build"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew build"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 22+",
+            "run": [
+              "npm install",
+              "npm run build"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.12+, uv or pip",
+            "run": [
+              "uv sync"
+            ]
+          },
+          "rust": {
+            "requires": "Rust 1.85+ (rustup)",
+            "run": [
+              "cargo build"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt 2.x",
+            "run": [
+              "sbt compile"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "1-letter-office.txt",
+            "path": "day02/java/documents/1-letter-office.txt",
+            "from": 1,
+            "to": 7,
+            "code": "LETTER OFFICE · Order 88231\nReceived: 2 Nov · Read by: Juniper\nFrom: Mia, 7\nHome: 14 Linnu tee, Tallinn\nWish: a wooden train\nStatus: Accepted\nRule: one wish per letter."
+          },
+          "csharp": {
+            "file": "1-letter-office.txt",
+            "path": "day02/csharp/documents/1-letter-office.txt",
+            "from": 1,
+            "to": 7,
+            "code": "LETTER OFFICE · Order 88231\nReceived: 2 Nov · Read by: Juniper\nFrom: Mia, 7\nHome: 14 Linnu tee, Tallinn\nWish: a wooden train\nStatus: Accepted\nRule: one wish per letter."
+          },
+          "kotlin": {
+            "file": "1-letter-office.txt",
+            "path": "day02/kotlin/documents/1-letter-office.txt",
+            "from": 1,
+            "to": 7,
+            "code": "LETTER OFFICE · Order 88231\nReceived: 2 Nov · Read by: Juniper\nFrom: Mia, 7\nHome: 14 Linnu tee, Tallinn\nWish: a wooden train\nStatus: Accepted\nRule: one wish per letter."
+          },
+          "typescript": {
+            "file": "1-letter-office.txt",
+            "path": "day02/typescript/documents/1-letter-office.txt",
+            "from": 1,
+            "to": 7,
+            "code": "LETTER OFFICE · Order 88231\nReceived: 2 Nov · Read by: Juniper\nFrom: Mia, 7\nHome: 14 Linnu tee, Tallinn\nWish: a wooden train\nStatus: Accepted\nRule: one wish per letter."
+          },
+          "python": {
+            "file": "1-letter-office.txt",
+            "path": "day02/python/documents/1-letter-office.txt",
+            "from": 1,
+            "to": 7,
+            "code": "LETTER OFFICE · Order 88231\nReceived: 2 Nov · Read by: Juniper\nFrom: Mia, 7\nHome: 14 Linnu tee, Tallinn\nWish: a wooden train\nStatus: Accepted\nRule: one wish per letter."
+          },
+          "rust": {
+            "file": "1-letter-office.txt",
+            "path": "day02/rust/documents/1-letter-office.txt",
+            "from": 1,
+            "to": 7,
+            "code": "LETTER OFFICE · Order 88231\nReceived: 2 Nov · Read by: Juniper\nFrom: Mia, 7\nHome: 14 Linnu tee, Tallinn\nWish: a wooden train\nStatus: Accepted\nRule: one wish per letter."
+          },
+          "scala": {
+            "file": "1-letter-office.txt",
+            "path": "day02/scala/documents/1-letter-office.txt",
+            "from": 1,
+            "to": 7,
+            "code": "LETTER OFFICE · Order 88231\nReceived: 2 Nov · Read by: Juniper\nFrom: Mia, 7\nHome: 14 Linnu tee, Tallinn\nWish: a wooden train\nStatus: Accepted\nRule: one wish per letter."
           }
         }
       }
