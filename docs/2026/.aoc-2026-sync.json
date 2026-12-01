@@ -2,7 +2,7 @@
   "version": 1,
   "files": {
     ".gitattributes": "13a5f3a51b31aefae7d641f13dd0ff1cc935598f2fc1ddde0ed0ec237d541a78",
-    "app.js": "3694286c8639ab1d0e313f8b305b5a055a07fe2e43a088d0d1c8cee4d5f52e59",
+    "app.js": "c11b92eb9089dbae8c096daad8eaab01df807e4108db7b8269cfab207580e3cd",
     "days.json": "2ae80d1ca8971c3e93bfc77edc7546234a314fd1f23f89b3501a98e3b71eaf3c",
     "img/av-fabrice.webp": "9c0cd488b6a5b6c75917bb33fa60b61a58fd33df43bea3ea49b66d193f07f918",
     "img/av-laurent.webp": "bc2e1a71b78378ac8f03737156394c20064eebfffa998bd6794d4b878aeab797",
@@ -13,6 +13,6 @@
     "img/office.webp": "fea250a942fd2ede3fd1615e498ba60b58cb76450f4b68648c7d7820a3e09c06",
     "index.html": "13abb585dedc09e8083ac061833c82a5e2fd8ad6301463e54572b9cbf61ac39d",
     "my.html": "6263c9d0c01f500e2b306ae04367b6ad1293a427e47df0f48f5e4698696f6338",
-    "style.css": "d7c1c5b0ac8af6432aaefadcf2171f2094f6e05433ec3098bd805978a0f7403b"
+    "style.css": "24eb7b1a6759dd492d5bf02cdeb0c47773e1c5102ed76f760b1b2c9631c38b1c"
   }
 }

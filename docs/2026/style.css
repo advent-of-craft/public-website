@@ -275,6 +275,11 @@ button.tile { font-size: .85rem; width: 100%; cursor: pointer; font-weight: 400;
 .tile.open { border-color: var(--status-open); background: linear-gradient(160deg, rgb(242 163 55 / .10), var(--panel) 70%); box-shadow: 0 0 18px rgb(242 163 55 / .16); }
 .tile.open .state { color: var(--status-open); }
 .tile.open::after { width: 9px; height: 9px; top: 9px; right: 9px; background: var(--status-open); box-shadow: 0 0 8px var(--status-open); opacity: 1; }
+/* Contained: a later challenge is out and this one waits for its solution at noon. Amber like the incident, but a steady light. */
+.tile.contained { border-color: var(--status-open); }
+.tile.contained .state { color: var(--status-open); }
+.tile.contained::after { background: var(--status-open); opacity: .85; }
+.actions .soon { margin: 0; align-self: center; font-size: .85rem; color: var(--status-open); }
 .tile.stabilised { border-color: var(--teal); }
 .tile.stabilised .state { color: var(--teal); }
 .tile.stabilised strong { color: var(--teal); }

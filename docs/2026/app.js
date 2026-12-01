@@ -104,6 +104,9 @@ const I18N = {
     tile_stabilised: "Stabilised",
     tile_unassessed: "Unassessed",
     tile_preview: "Preview",
+    tile_contained: "Contained",
+    solution_noon: "Solution at noon (Paris time).",
+    today_evening: "Evening of day N: day N+1 is out too, day N waits for its solution.",
     my_systems: "My systems",
     my_caption: (r, n) => `You have restored ${r} of ${n} systems.`,
     my_backup: "Keep my journey",
@@ -246,6 +249,9 @@ const I18N = {
     tile_stabilised: "Stabilisé",
     tile_unassessed: "Non évalué",
     tile_preview: "Aperçu",
+    tile_contained: "Maîtrisé",
+    solution_noon: "Solution à midi (heure de Paris).",
+    today_evening: "Soir du jour N : le jour N+1 est sorti aussi, le jour N attend sa solution.",
     my_systems: "Mes systèmes",
     my_caption: (r, n) => `Vous avez rétabli ${r} système${r > 1 ? "s" : ""} sur ${n}.`,
     my_backup: "Garder mon parcours",
@@ -319,6 +325,7 @@ const state = {
   timer: 0,
   doorFresh: false,   // the door was just opened (link or form): the message of Alberon pops up once
   door: "off",   // the door code page: off | closed | wrong | open (only before the calendar opens, and only if the data has a door or an organizer previews it)
+  evening: false,   // admin only, from ?today=N+: the evening of day N, once day N+1 is out
   today: null,   // admin only, from ?today=N (0 plays day 0, the first practice): play the calendar as it looks on day N (set once the data is loaded)
   motion: !prefersReducedMotion(),   // the snow and the ticking numbers follow the system setting, there is no switch
   done: new Set(store.get("aoc26.done", [])),
@@ -389,6 +396,9 @@ const countdownActive = () => !!(state.data && state.data.launch && state.data.l
 // Day 0 is the first practice, shown on its own card under the calendar. The challenge of the day is day 1 and after.
 const isChallengeDay = d => d.day >= 1;
 const hasSolution = d => d.status === "solution";
+// The next challenge comes out at 21:00 and the solution of this one at noon the next day: in between, two challenges are out.
+// Only the newest is the open incident; an older one without its solution is contained. Derived, not a status in the data.
+const isContained = d => d.status === "challenge" && state.data.days.some(x => x.day > d.day && isVisible(x));
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -576,6 +586,7 @@ function fillModal(d) {
     el("div", { class: "actions" },
       linkOrLabel(briefUrl(d), { class: "btn primary", target: "_blank", rel: "noopener" }, t("open_brief")),
       hasSolution(d) || previewsUnreleased() ? linkOrLabel(solutionUrl(d), { class: "btn", target: "_blank", rel: "noopener" }, t("open_solution")) : null,
+      isContained(d) ? el("p", { class: "soon", text: t("solution_noon") }) : null,
       doneBtn)
   );
 }
@@ -720,11 +731,12 @@ function renderPractice() {
   if (show) box.append(el("li", {}, visibleTile(d0)));
 }
 
-// A calendar tile of a day that is visible: stabilised (solution out), open (challenge out) or preview (admin only).
+// A calendar tile of a day that is visible: stabilised (solution out), contained (a later challenge is out, its solution is not),
+// open (the newest challenge) or preview (admin only).
 function visibleTile(d) {
   const badge = (glyph, text) => el("span", { class: "state" }, el("span", { "aria-hidden": "true", text: glyph + " " }), bracketed(text));
-  const kind = d.status === "solution" ? "stabilised" : d.status === "challenge" ? "open" : "preview";
-  const state_ = kind === "stabilised" ? badge("✓", t("tile_stabilised")) : kind === "open" ? badge("●", t("tile_open")) : badge("○", t("tile_preview"));
+  const kind = d.status === "solution" ? "stabilised" : isContained(d) ? "contained" : d.status === "challenge" ? "open" : "preview";
+  const state_ = kind === "stabilised" ? badge("✓", t("tile_stabilised")) : kind === "contained" ? badge("◐", t("tile_contained")) : kind === "open" ? badge("●", t("tile_open")) : badge("○", t("tile_preview"));
   const tile = el("button", { type: "button", class: `tile ${kind}`, "data-fkey": "tile-" + d.day, title: pick(d.title) }, el("strong", { text: pad(d.day) }), el("span", { class: "t", text: pick(d.title) }), state_);
   tile.addEventListener("click", () => openModal(d));
   return tile;
@@ -1134,9 +1146,9 @@ function renderStatic() {
   }
   const banner = document.getElementById("admin-banner");
   banner.hidden = !state.admin;
-  banner.textContent = t("admin_banner") + (state.today !== null ? " " + t("today_banner").replace(/\bN\b/g, String(state.today)) : "");
+  banner.textContent = t("admin_banner") + (state.today !== null ? " " + t("today_banner").replace(/\bN\b/g, String(state.today)) + (state.evening ? " " + t("today_evening").replace(/\bN\+1\b/g, String(state.today + 1)).replace(/\bN\b/g, String(state.today)) : "") : "");
   // The simulated date follows the visitor from one page to the other.
-  const carried = { today: state.today !== null ? String(state.today) : null, phase: state.admin ? new URLSearchParams(location.search).get("phase") : null };
+  const carried = { today: state.today !== null ? String(state.today) + (state.evening ? "+" : "") : null, phase: state.admin ? new URLSearchParams(location.search).get("phase") : null };
   for (const a of document.querySelectorAll("a.navlink")) {
     const u = new URL(a.getAttribute("href"), "http://x/");
     for (const [k, v] of Object.entries(carried)) { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); }
@@ -1238,10 +1250,14 @@ function tuneBand() {
 
 function applyToday(data) {
   const raw = new URLSearchParams(location.search).get("today");
-  const n = raw === null || raw.trim() === "" ? NaN : Number(raw);   // today=0 is a day: the first practice
-  if (!state.admin || !Number.isInteger(n) || n < 0 || n > data.totalDays) return;
+  // today=N+ plays the evening of day N (after 21:00): day N+1 is out too, and day N still waits for its solution.
+  // A typed ?today=1+ reaches us as "1 " (a + in a query is a space); the links we write carry %2B. Both mean the evening.
+  const evening = raw !== null && /[+ ]$/.test(raw);
+  const n = raw === null || raw.trim() === "" ? NaN : Number(evening ? raw.slice(0, -1) : raw);   // today=0 is a day: the first practice
+  if (!state.admin || !Number.isInteger(n) || n < 0 || n > data.totalDays || (evening && n >= data.totalDays)) return;
   state.today = n;
-  for (const d of data.days) d.status = d.day < n ? "solution" : d.day === n ? "challenge" : "upcoming";
+  state.evening = evening;
+  for (const d of data.days) d.status = d.day < n ? "solution" : d.day === n || (evening && d.day === n + 1) ? "challenge" : "upcoming";
 }
 
 function render() {
