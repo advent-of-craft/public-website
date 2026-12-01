@@ -250,6 +250,24 @@
               "npm install",
               "npm test"
             ]
+          },
+          "python": {
+            "requires": "Python 3.12+, uv or pip",
+            "run": [
+              "uv run pytest"
+            ]
+          },
+          "rust": {
+            "requires": "Rust 1.85+ (rustup)",
+            "run": [
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 17+, sbt 2.x",
+            "run": [
+              "sbt test"
+            ]
           }
         }
       },
@@ -282,6 +300,27 @@
             "from": 12,
             "to": 25,
             "code": "// kids under 18 get a safety toy\nif (age < 13) {\n  gifts += 1;\n}\n\n// special handling\nif (childName === \"Timmy\") {\n  gifts = gifts * 2;\n}\n\n// temporary: remove after the holiday season\nif (nice && age < 10) {\n  gifts += 1;\n}"
+          },
+          "python": {
+            "file": "gift_allocator.py",
+            "path": "day01/python/gift_allocation/gift_allocator.py",
+            "from": 11,
+            "to": 21,
+            "code": "# kids under 18 get a safety toy\nif age < 13:\n    gifts += 1\n\n# special handling\nif child_name == \"Timmy\":\n    gifts = gifts * 2\n\n# temporary: remove after the holiday season\nif nice and age < 10:\n    gifts += 1"
+          },
+          "rust": {
+            "file": "gift_allocator.rs",
+            "path": "day01/rust/src/gift_allocator.rs",
+            "from": 21,
+            "to": 34,
+            "code": "// kids under 18 get a safety toy\nif age < 13 {\n    gifts += 1;\n}\n\n// special handling\nif child_name == \"Timmy\" {\n    gifts = gifts * 2;\n}\n\n// temporary: remove after the holiday season\nif nice && age < 10 {\n    gifts += 1;\n}"
+          },
+          "scala": {
+            "file": "GiftAllocator.scala",
+            "path": "day01/scala/src/main/scala/com/christmastown/gifts/GiftAllocator.scala",
+            "from": 11,
+            "to": 21,
+            "code": "// kids under 18 get a safety toy\nif age < 13 then\n  gifts += 1\n\n// special handling\nif childName == \"Timmy\" then\n  gifts = gifts * 2\n\n// temporary: remove after the holiday season\nif nice && age < 10 then\n  gifts += 1"
           }
         }
       }
