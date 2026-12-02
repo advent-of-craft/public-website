@@ -79,12 +79,12 @@
       }
     },
     {
-      "id": "s3",
+      "id": "frost-reservoir",
       "side": "left",
       "revealed": false,
       "name": {
-        "en": "?",
-        "fr": "?"
+        "en": "Frost Reservoir",
+        "fr": "Réservoir de givre"
       }
     },
     {
@@ -475,6 +475,7 @@
     {
       "day": 3,
       "status": "challenge",
+      "restores": "frost-reservoir",
       "mode": "without-ai",
       "title": {
         "en": "The Frost Golem",
