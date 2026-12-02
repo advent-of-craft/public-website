@@ -200,7 +200,7 @@
     },
     {
       "day": 1,
-      "status": "challenge",
+      "status": "solution",
       "mode": "free",
       "title": {
         "en": "The Gift Allocator That Kept Breaking",
