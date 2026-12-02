@@ -471,6 +471,119 @@
           }
         }
       }
+    },
+    {
+      "day": 3,
+      "status": "challenge",
+      "mode": "without-ai",
+      "title": {
+        "en": "The Frost Golem",
+        "fr": "Le Golem de givre"
+      },
+      "mission": {
+        "en": "bring the Golem back to its normal size",
+        "fr": "rendre au Golem sa taille normale"
+      },
+      "hook": {
+        "en": "Can you predict what each move does to the code's complexity, before you play it?",
+        "fr": "Saurez-vous prédire l'effet de chaque changement sur la complexité du code, avant de jouer ?"
+      },
+      "goal": {
+        "en": "Refactor the frost map and predict the Golem's size after each move.",
+        "fr": "Refactorez le code et prédisez la taille du Golem à chaque coup."
+      },
+      "lesson": {
+        "en": "I can predict how a refactoring will change cognitive complexity and check my prediction without changing what the code does.",
+        "fr": "Je sais estimer l'effet d'un refactoring sur la complexité cognitive et vérifier ma prédiction sans changer le comportement du code."
+      },
+      "summary": {
+        "en": "Every night the Golem feeds on the frost map. We let the code grow tangled, and the Golem grew with it. Now even the reservoir pumps have stopped. Nobody touches the real Great Frost: Alberon built a simulation where you can play your moves.",
+        "fr": "Chaque nuit, le Golem se nourrit de la carte du givre. Nous avons laissé le code s'emmêler et le Golem a grandi avec lui. Même les pompes du réservoir se sont arrêtées. Personne ne touche au vrai Grand Givre : c'est dans la simulation d'Alberon que vous jouez vos coups."
+      },
+      "categories": [
+        {
+          "en": "Refactoring",
+          "fr": "Refactoring"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+, git",
+            "run": [
+              "mvn verify",
+              "java Golem.java look"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK, git",
+            "run": [
+              "dotnet test",
+              "dotnet run Golem.cs look"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+, git",
+            "run": [
+              "./gradlew test",
+              "java Golem.java look"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 24+, git",
+            "run": [
+              "npm install",
+              "node golem.ts look"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.12+, uv, git",
+            "run": [
+              "uv sync",
+              "uv run golem.py look"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "FrostMap.java",
+            "path": "day03/java/src/main/java/xmastown/greatfrost/FrostMap.java",
+            "from": 18,
+            "to": 28,
+            "code": "int cracks = 0;\nfor (int dy = -1; dy <= 1; dy++) {\n    for (int dx = -1; dx <= 1; dx++) {\n        if (dy != 0 || dx != 0) {\n            int ny = y + dy;\n            int nx = x + dx;\n            if (ny >= 0 && ny < frost.length) {\n                if (nx >= 0 && nx < frost[ny].length) {\n                    if (frost[ny][nx] == 'X') {\n                        cracks++;\n                    }"
+          },
+          "csharp": {
+            "file": "FrostMap.cs",
+            "path": "day03/csharp/src/XmasTown.GreatFrost/FrostMap.cs",
+            "from": 27,
+            "to": 43,
+            "code": "var cracks = 0;\nfor (var dy = -1; dy <= 1; dy++)\n{\n    for (var dx = -1; dx <= 1; dx++)\n    {\n        if (dy != 0 || dx != 0)\n        {\n            var ny = y + dy;\n            var nx = x + dx;\n            if (ny >= 0 && ny < frost.Length)\n            {\n                if (nx >= 0 && nx < frost[ny].Length)\n                {\n                    if (frost[ny][nx] == 'X')\n                    {\n                        cracks++;\n                    }"
+          },
+          "kotlin": {
+            "file": "FrostMap.kt",
+            "path": "day03/kotlin/src/main/kotlin/xmastown/greatfrost/FrostMap.kt",
+            "from": 16,
+            "to": 26,
+            "code": "var cracks = 0\nfor (dy in -1..1) {\n    for (dx in -1..1) {\n        if (dy != 0 || dx != 0) {\n            val ny = y + dy\n            val nx = x + dx\n            if (ny >= 0 && ny < frost.size) {\n                if (nx >= 0 && nx < frost[ny].size) {\n                    if (frost[ny][nx] == 'X') {\n                        cracks++\n                    }"
+          },
+          "typescript": {
+            "file": "frostMap.ts",
+            "path": "day03/typescript/src/frostMap.ts",
+            "from": 14,
+            "to": 24,
+            "code": "let cracks = 0;\nfor (let dy = -1; dy <= 1; dy++) {\n  for (let dx = -1; dx <= 1; dx++) {\n    if (dy !== 0 || dx !== 0) {\n      const ny = y + dy;\n      const nx = x + dx;\n      if (ny >= 0 && ny < frost.length) {\n        if (nx >= 0 && nx < frost[ny].length) {\n          if (frost[ny][nx] === 'X') {\n            cracks++;\n          }"
+          },
+          "python": {
+            "file": "frost_map.py",
+            "path": "day03/python/frost_map/frost_map.py",
+            "from": 15,
+            "to": 24,
+            "code": "cracks = 0\nfor dy in range(-1, 2):\n    for dx in range(-1, 2):\n        if dy != 0 or dx != 0:\n            ny = y + dy\n            nx = x + dx\n            if ny >= 0 and ny < len(frost):\n                if nx >= 0 and nx < len(frost[ny]):\n                    if frost[ny][nx] == \"X\":\n                        cracks += 1"
+          }
+        }
+      }
     }
   ]
 }
