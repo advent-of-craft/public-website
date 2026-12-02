@@ -9,6 +9,7 @@ const I18N = {
     skip: "Skip to content",
     done: "done",
     sys_restored: "restored",
+    sys_progress: "in progress",
     sys_pending: "not restored yet",
     sys_hidden: "System not revealed yet",
     water_level: "Water level",
@@ -154,6 +155,7 @@ const I18N = {
     skip: "Aller au contenu",
     done: "fait",
     sys_restored: "rétabli",
+    sys_progress: "en cours",
     sys_pending: "pas encore rétabli",
     sys_hidden: "Système pas encore révélé",
     water_level: "Niveau d’eau",
@@ -684,14 +686,15 @@ function renderBand() {
   // the meters: one segment per day, one light per system
   const unlockedDays = new Set(state.data.days.filter(d => isChallengeDay(d) && isVisible(d)).map(d => d.day));
   const systems = state.data.systems;
-  const back = new Set(state.data.days.filter(isVisible).map(d => d.restores).filter(Boolean));
+  const back = new Set(state.data.days.filter(d => isVisible(d) && hasSolution(d)).map(d => d.restores).filter(Boolean));
+  const working = new Set(state.data.days.filter(d => isVisible(d) && !hasSolution(d)).map(d => d.restores).filter(Boolean));
   const meters = $("band-meters");
   meters.replaceChildren();
   meters.setAttribute("aria-label", I18N[state.lang].band_aria(unlockedDays.size, state.data.totalDays, back.size, systems.length));
   const row = (label, cells, value) => el("div", { class: "meter", "aria-hidden": "true" },
     el("span", { class: "meter-label", text: label }), el("span", { class: "segs" }, ...cells), el("span", { class: "meter-val", text: value }));
   const days = Array.from({ length: state.data.totalDays }, (_, i) => el("i", { class: unlockedDays.has(i + 1) ? "on" : "" }));
-  const lights = systems.map(sy => el("i", { class: "sys" + (back.has(sy.id) ? " on" : "") }));
+  const lights = systems.map(sy => el("i", { class: "sys" + (back.has(sy.id) ? " on" : working.has(sy.id) ? " wip" : "") }));
   meters.append(
     row(t("band_days"), days, `${unlockedDays.size}/${state.data.totalDays}`),
     row(t("band_systems"), lights, `${back.size}/${systems.length}`));
@@ -1089,17 +1092,18 @@ function renderTown(level) {
 // marking a day done on the dashboard visibly fills the tube.
 const gaugeLevels = {};
 
-function drawGauge(box, captionEl, restored, captionText, key) {
+function drawGauge(box, captionEl, restored, captionText, key, inProgress = new Set()) {
   const { systems } = state.data;
   box.replaceChildren();
   const col = side => {
     const c = el("div", { class: `col ${side}` });
     for (const s of systems.filter(s => s.side === side)) {
       const ok = restored.has(s.id);
-      const shown = s.revealed || ok;
-      const status = ok ? t("sys_restored") : shown ? t("sys_pending") : t("sys_hidden");
-      c.append(el("div", { class: "system" + (ok ? " restored" : "") },
-        el("div", { class: "dot", "aria-hidden": "true", text: ok ? "✓" : "?" }),
+      const wip = !ok && inProgress.has(s.id);
+      const shown = s.revealed || ok || wip;
+      const status = ok ? t("sys_restored") : wip ? t("sys_progress") : shown ? t("sys_pending") : t("sys_hidden");
+      c.append(el("div", { class: "system" + (ok ? " restored" : wip ? " progress" : "") },
+        el("div", { class: "dot", "aria-hidden": "true", text: ok ? "✓" : wip ? "…" : "?" }),
         shown ? el("span", { text: pick(s.name) }) : null,
         el("span", { class: "sr-only", text: shown ? ", " + status : status })));
     }
@@ -1118,18 +1122,21 @@ function drawGauge(box, captionEl, restored, captionText, key) {
 function renderGauge() {
   const box = $("gauge");
   if (!box) return;
-  // Story progress only: a system is restored once the day that restores it is released.
-  const restored = new Set(state.data.days.filter(isVisible).map(d => d.restores).filter(Boolean));
-  const level = drawGauge(box, $("gauge-caption"), restored, I18N[state.lang].caption, "public");
+  // Story progress only: a system is in progress while its day's challenge is open, restored once its solution is out.
+  const restored = new Set(state.data.days.filter(d => isVisible(d) && hasSolution(d)).map(d => d.restores).filter(Boolean));
+  const inProgress = new Set(state.data.days.filter(d => isVisible(d) && !hasSolution(d)).map(d => d.restores).filter(Boolean));
+  const level = drawGauge(box, $("gauge-caption"), restored, I18N[state.lang].caption, "public", inProgress);
   renderTown(level / 100);
 }
 
-// Dashboard: a system comes back on when the student marks the day that restores it as done.
+// Dashboard: a system comes back on when the student marks the day that restores it as done; until then it is in
+// progress while that day's challenge is open.
 function renderMyGauge() {
   const box = $("my-gauge");
   if (!box) return;
   const restored = new Set(state.data.days.filter(d => isVisible(d) && state.done.has(d.day)).map(d => d.restores).filter(Boolean));
-  drawGauge(box, $("my-gauge-caption"), restored, I18N[state.lang].my_caption, "my");
+  const inProgress = new Set(state.data.days.filter(d => isVisible(d) && !hasSolution(d) && !state.done.has(d.day)).map(d => d.restores).filter(Boolean));
+  drawGauge(box, $("my-gauge-caption"), restored, I18N[state.lang].my_caption, "my", inProgress);
 }
 
 function renderStatic() {

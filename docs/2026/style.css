@@ -132,6 +132,7 @@ h1 span::after { content: "]" / ""; }
 .segs i { width: 5px; height: 12px; border: 1px solid var(--teal-35); border-radius: 2px; background: transparent; }
 .segs i.on { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 6px rgb(120 228 221 / .55); }
 .segs i.sys { width: 12px; border-radius: 50%; }
+.segs i.sys.wip { border-color: var(--teal); background: linear-gradient(90deg, var(--teal) 50%, transparent 50%); }
 /* Below 1100 px (the French labels are the widest) the two columns no longer fit: the band stacks in this order, identity with the language
    button, catchphrase and tiles, then the status as a full-width, left-aligned strip (clock, meters, dashboard tile at the right end). */
 @media (max-width: 1099px) {
@@ -329,6 +330,8 @@ button.linklike:hover { text-decoration-color: var(--teal); }
 .system.restored { color: var(--text-body); font-weight: 600; }
 .system.restored .dot { border-color: var(--teal); background: var(--teal); color: var(--bg-page); box-shadow: 0 0 12px rgb(120 228 221 / .5); }
 .system.restored::after, .system.restored::before { background: var(--teal); opacity: 1; }
+.system.progress { color: var(--text-body); }
+.system.progress .dot { border-color: var(--teal); border-style: dashed; color: var(--teal); }
 
 .tube {
   position: relative; overflow: hidden; border: 2px solid var(--text-body); border-radius: 38px 38px 14px 14px; background-color: var(--bg-page);
