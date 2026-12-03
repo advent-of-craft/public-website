@@ -339,7 +339,7 @@
     },
     {
       "day": 2,
-      "status": "challenge",
+      "status": "solution",
       "mode": "free",
       "title": {
         "en": "Three departments, one train",
