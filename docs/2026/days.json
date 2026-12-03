@@ -11,6 +11,18 @@
   "toolkit": [],
   "categories": [
     {
+      "id": "green-it",
+      "tone": "lime",
+      "name": {
+        "en": "Green IT",
+        "fr": "Green IT"
+      },
+      "meaning": {
+        "en": "The physical cost of AI, and the water",
+        "fr": "Le coût physique de l’IA, et l’eau"
+      }
+    },
+    {
       "id": "testing",
       "tone": "green",
       "name": {
@@ -88,12 +100,12 @@
       }
     },
     {
-      "id": "s4",
+      "id": "water-network",
       "side": "right",
       "revealed": false,
       "name": {
-        "en": "?",
-        "fr": "?"
+        "en": "Water network",
+        "fr": "Réseau d’eau"
       }
     },
     {
@@ -582,6 +594,126 @@
             "from": 15,
             "to": 24,
             "code": "cracks = 0\nfor dy in range(-1, 2):\n    for dx in range(-1, 2):\n        if dy != 0 or dx != 0:\n            ny = y + dy\n            nx = x + dx\n            if ny >= 0 and ny < len(frost):\n                if nx >= 0 and nx < len(frost[ny]):\n                    if frost[ny][nx] == \"X\":\n                        cracks += 1"
+          }
+        }
+      }
+    },
+    {
+      "day": 4,
+      "status": "challenge",
+      "restores": "water-network",
+      "mode": "free",
+      "title": {
+        "en": "Measure the impact of a remote call on water network monitoring",
+        "fr": "Mesurer l'impact d'un appel distant sur l'application de surveillance du réseau d'eau"
+      },
+      "mission": {
+        "en": "measure the report’s performance",
+        "fr": "mesurer la performance du rapport"
+      },
+      "hook": {
+        "en": "Why does the report take longer as the number of stations grows?",
+        "fr": "Pourquoi le rapport prend-il plus de temps quand le nombre de stations augmente ?"
+      },
+      "goal": {
+        "en": "Speed up the report and verify that its results stay identical.",
+        "fr": "Accélérer le rapport et vérifier que ses résultats restent identiques."
+      },
+      "lesson": {
+        "en": "Compare duration and call counts before and after a change, and check that the report still gives the same values.",
+        "fr": "Comparer la durée et le nombre d’appels avant et après une modification, puis vérifier que le rapport donne toujours les mêmes valeurs."
+      },
+      "summary": {
+        "en": "Christmas Town’s pumping-station report gives the right pressures and dates. With 10 stations it’s quick; with 1,000 it keeps people waiting.",
+        "fr": "Le rapport des stations de pompage de Christmas Town donne les bonnes pressions et les bonnes dates. Avec 10 stations, il est rapide ; avec 1 000, il se fait attendre."
+      },
+      "categories": [
+        {
+          "en": "Green IT",
+          "fr": "Green IT"
+        },
+        {
+          "en": "Refactoring",
+          "fr": "Refactoring"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+, git",
+            "run": [
+              "mvn test",
+              "mvn -q compile exec:java -Dexec.mainClass=town.xmas.water.MeasureBaseline -Dexec.args=10"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK, git",
+            "run": [
+              "dotnet test tests/WaterNetwork.Tests/WaterNetwork.Tests.csproj",
+              "dotnet run --project tools/MeasureBaseline/MeasureBaseline.csproj -- 10"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+, git",
+            "run": [
+              "./gradlew test",
+              "./gradlew run --args=10"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 24+, git",
+            "run": [
+              "npm ci",
+              "npm test",
+              "npm run measure -- 10"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.12+, uv, git",
+            "run": [
+              "uv sync --locked",
+              "uv run pytest",
+              "uv run python measure_baseline.py 10"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "StationHealthService.java",
+            "path": "day04/java/src/main/java/town/xmas/water/StationHealthService.java",
+            "from": 14,
+            "to": 23,
+            "code": "var stations = repository.getAll();\nvar result = new ArrayList<StationHealth>();\n\nfor (var station : stations) {\n    var latest = repository.getLatestMeasurement(station.id());\n    result.add(new StationHealth(\n        station.name(),\n        latest != null ? latest.pressure() : 0,\n        latest != null ? latest.recordedAt() : null));\n}"
+          },
+          "csharp": {
+            "file": "StationHealthService.cs",
+            "path": "day04/csharp/src/WaterNetwork/StationHealthService.cs",
+            "from": 7,
+            "to": 18,
+            "code": "var stations = repository.GetAll();\nvar result = new List<StationHealth>();\n\nforeach (var station in stations)\n{\n    var latest = repository.GetLatestMeasurement(station.Id);\n\n    result.Add(new StationHealth(\n        station.Name,\n        latest?.Pressure ?? 0,\n        latest?.RecordedAt));\n}"
+          },
+          "kotlin": {
+            "file": "StationHealthService.kt",
+            "path": "day04/kotlin/src/main/kotlin/town/xmas/water/StationHealthService.kt",
+            "from": 4,
+            "to": 7,
+            "code": "fun getHealthReport(): List<StationHealth> = repository.getAll().map { station ->\n    val latest = repository.getLatestMeasurement(station.id)\n    StationHealth(station.name, latest?.pressure ?: 0.0, latest?.recordedAt)\n}"
+          },
+          "typescript": {
+            "file": "stationHealthService.ts",
+            "path": "day04/typescript/src/stationHealthService.ts",
+            "from": 8,
+            "to": 19,
+            "code": "const stations = await this.repository.getAll();\nconst result: StationHealth[] = [];\n\nfor (const station of stations) {\n  const latest = await this.repository.getLatestMeasurement(station.id);\n\n  result.push({\n    stationName: station.name,\n    pressure: latest?.pressure ?? 0,\n    recordedAt: latest?.recordedAt ?? null,\n  });\n}"
+          },
+          "python": {
+            "file": "service.py",
+            "path": "day04/python/water_network/service.py",
+            "from": 5,
+            "to": 13,
+            "code": "def get_health_report(repository: StationRepository) -> list[StationHealth]:\n    report = []\n    for station in repository.get_all():\n        latest = repository.get_latest_measurement(station.id)\n        report.append(StationHealth(\n            station.name,\n            latest.pressure if latest is not None else 0.0,\n            latest.recorded_at if latest is not None else None,\n        ))"
           }
         }
       }

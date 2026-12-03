@@ -111,7 +111,7 @@ const I18N = {
     my_systems: "My systems",
     my_caption: (r, n) => `You have restored ${r} of ${n} systems.`,
     my_backup: "Keep my journey",
-    my_backup_note: "Your journey lives in this browser, and in a file called journey.md if you keep one. Save it to get that file. Open it again when it changed somewhere else, for example after your assistant wrote your reflections in it. Opening a file replaces what is here.",
+    my_backup_note: "This notebook lives in this browser only. Save it to keep a copy (notebook.md), and open that file to bring your notes back, here or in another browser. Opening a file replaces what is here. It is separate from the journey.md that /reflect writes for each day in your fork.",
     my_export: "Save my journey",
     my_import: "Open my journey",
     my_copy: "Copy as markdown",
@@ -257,7 +257,7 @@ const I18N = {
     my_systems: "Mes systèmes",
     my_caption: (r, n) => `Vous avez rétabli ${r} système${r > 1 ? "s" : ""} sur ${n}.`,
     my_backup: "Garder mon parcours",
-    my_backup_note: "Votre parcours vit dans ce navigateur, et dans un fichier journey.md si vous en gardez un. Enregistrez-le pour obtenir ce fichier. Ouvrez-le à nouveau quand il a changé ailleurs, par exemple après que votre assistant y a écrit vos réflexions. Ouvrir un fichier remplace ce qui est ici.",
+    my_backup_note: "Ce carnet vit uniquement dans ce navigateur. Enregistrez-le pour en garder une copie (notebook.md), et ouvrez ce fichier pour retrouver vos notes, ici ou dans un autre navigateur. Ouvrir un fichier remplace ce qui est ici. Il est indépendant du journey.md que /reflect écrit pour chaque jour dans votre fork.",
     my_export: "Enregistrer mon parcours",
     my_import: "Ouvrir mon parcours",
     my_copy: "Copier en markdown",
@@ -398,6 +398,16 @@ const countdownActive = () => !!(state.data && state.data.launch && state.data.l
 // Day 0 is the first practice, shown on its own card under the calendar. The challenge of the day is day 1 and after.
 const isChallengeDay = d => d.day >= 1;
 const hasSolution = d => d.status === "solution";
+// A system can need several incidents (days that restore it). It is back only once the author confirmed it at
+// /release-solution (systemRestored, on a day whose solution is out); every other released day that touches it keeps it
+// in progress. `back` and `touched` pick the days for each gauge; the result is two sets of system ids.
+function systemStates(back, touched) {
+  const days = state.data.days.filter(d => isVisible(d) && d.restores);
+  const restored = new Set(days.filter(back).map(d => d.restores));
+  const inProgress = new Set(days.filter(touched).map(d => d.restores).filter(id => !restored.has(id)));
+  return { restored, inProgress };
+}
+const teamSystems = () => systemStates(d => hasSolution(d) && d.systemRestored === true, () => true);
 // The next challenge comes out at 21:00 and the solution of this one at noon the next day: in between, two challenges are out.
 // Only the newest is the open incident; an older one without its solution is contained. Derived, not a status in the data.
 const isContained = d => d.status === "challenge" && state.data.days.some(x => x.day > d.day && isVisible(x));
@@ -686,8 +696,7 @@ function renderBand() {
   // the meters: one segment per day, one light per system
   const unlockedDays = new Set(state.data.days.filter(d => isChallengeDay(d) && isVisible(d)).map(d => d.day));
   const systems = state.data.systems;
-  const back = new Set(state.data.days.filter(d => isVisible(d) && hasSolution(d)).map(d => d.restores).filter(Boolean));
-  const working = new Set(state.data.days.filter(d => isVisible(d) && !hasSolution(d)).map(d => d.restores).filter(Boolean));
+  const { restored: back, inProgress: working } = teamSystems();
   const meters = $("band-meters");
   meters.replaceChildren();
   meters.setAttribute("aria-label", I18N[state.lang].band_aria(unlockedDays.size, state.data.totalDays, back.size, systems.length));
@@ -813,9 +822,10 @@ function renderHere() {
 
 
 // ---- Journey: the days done, the stack and the student's private notes ----
-// One truth: journey.md (format in publish/toolkit/reflect/SKILL.md). The browser keeps a working copy in state.notes
-// ({ "7": { surprise: "...", ... } }), saved as you type and never sent anywhere. "Save" writes journey.md, "Open"
-// reads it back (for instance after the student's assistant added the reflections) and replaces the working copy.
+// The student's notebook, independent of the per-day exercises/dayNN/journey.md that the reflect skill writes in the
+// fork (nothing syncs between them, see tooling/CONVENTIONS.md). The browser keeps it in state.notes
+// ({ "7": { surprise: "...", ... } }), saved as you type and never sent anywhere. "Save" downloads notebook.md, "Open"
+// reads such a file back (an older journey.md too) and replaces the working copy.
 const PROMPTS = ["surprise", "learned", "next"];
 const NOTE_MAX = 2000;
 const JOURNEY_MAX_CHARS = 200000;
@@ -968,7 +978,7 @@ function setupBackup() {
   const msg = $("my-msg"), exp = $("my-export"), imp = $("my-import"), copy = $("my-copy");
   if (!msg || !exp || !imp) return;
   exp.addEventListener("click", () => {
-    const a = el("a", { href: URL.createObjectURL(new Blob([journeyMarkdown()], { type: "text/markdown;charset=utf-8" })), download: "journey.md" });
+    const a = el("a", { href: URL.createObjectURL(new Blob([journeyMarkdown()], { type: "text/markdown;charset=utf-8" })), download: "notebook.md" });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
@@ -1122,20 +1132,21 @@ function drawGauge(box, captionEl, restored, captionText, key, inProgress = new 
 function renderGauge() {
   const box = $("gauge");
   if (!box) return;
-  // Story progress only: a system is in progress while its day's challenge is open, restored once its solution is out.
-  const restored = new Set(state.data.days.filter(d => isVisible(d) && hasSolution(d)).map(d => d.restores).filter(Boolean));
-  const inProgress = new Set(state.data.days.filter(d => isVisible(d) && !hasSolution(d)).map(d => d.restores).filter(Boolean));
+  // Story progress only: a system is in progress from its first released incident, restored once the author confirmed
+  // it with a solution (systemRestored).
+  const { restored, inProgress } = teamSystems();
   const level = drawGauge(box, $("gauge-caption"), restored, I18N[state.lang].caption, "public", inProgress);
   renderTown(level / 100);
 }
 
-// Dashboard: a system comes back on when the student marks the day that restores it as done; until then it is in
-// progress while that day's challenge is open.
+// Dashboard: a system comes back on when the student marks done the day whose solution brought it back
+// (systemRestored); it is in progress while one of its challenges is open or once the student marked one of its days done.
 function renderMyGauge() {
   const box = $("my-gauge");
   if (!box) return;
-  const restored = new Set(state.data.days.filter(d => isVisible(d) && state.done.has(d.day)).map(d => d.restores).filter(Boolean));
-  const inProgress = new Set(state.data.days.filter(d => isVisible(d) && !hasSolution(d) && !state.done.has(d.day)).map(d => d.restores).filter(Boolean));
+  const { restored, inProgress } = systemStates(
+    d => state.done.has(d.day) && hasSolution(d) && d.systemRestored === true,
+    d => !hasSolution(d) || state.done.has(d.day));
   drawGauge(box, $("my-gauge-caption"), restored, I18N[state.lang].my_caption, "my", inProgress);
 }
 
