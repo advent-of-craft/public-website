@@ -486,8 +486,9 @@
     },
     {
       "day": 3,
-      "status": "challenge",
+      "status": "solution",
       "restores": "frost-reservoir",
+      "systemRestored": true,
       "mode": "without-ai",
       "title": {
         "en": "The Frost Golem",
