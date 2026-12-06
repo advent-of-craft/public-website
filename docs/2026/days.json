@@ -733,7 +733,7 @@
     },
     {
       "day": 5,
-      "status": "challenge",
+      "status": "solution",
       "restores": "factory",
       "mode": "free",
       "title": {
