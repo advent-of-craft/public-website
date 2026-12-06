@@ -23,6 +23,18 @@
       }
     },
     {
+      "id": "agentic-engineering",
+      "tone": "indigo",
+      "name": {
+        "en": "Agentic Engineering",
+        "fr": "Agentic Engineering"
+      },
+      "meaning": {
+        "en": "Engineering what the agent works in: harness, gates, workflows, feedback loops",
+        "fr": "Concevoir l’environnement de l’agent : cadre, garde-fous, workflows, boucles de retour"
+      }
+    },
+    {
       "id": "green-it",
       "tone": "lime",
       "name": {
@@ -1028,6 +1040,143 @@
             "from": 1,
             "to": 4,
             "code": "object RationCalculator:\n  private val LitresPerShift = 3.0\n\n  def dailyRationLitres(elf: Elf, workshop: Workshop, stockLitres: Int): Double = LitresPerShift"
+          }
+        }
+      }
+    },
+    {
+      "day": 7,
+      "status": "challenge",
+      "restores": "factory",
+      "mode": "with-ai",
+      "title": {
+        "en": "Pair with an agent",
+        "fr": "Faire du pair avec un agent"
+      },
+      "mission": {
+        "en": "pair up with your AI agent",
+        "fr": "faire équipe avec votre agent IA"
+      },
+      "goal": {
+        "en": "Give each side of a pair a role and one shared rule",
+        "fr": "Donner à chaque côté du pair un rôle et une règle commune"
+      },
+      "lesson": {
+        "en": "Pair with an agent: explicit driver and navigator roles, one shared rule written down as a skill",
+        "fr": "Faire du pair avec un agent : rôles explicites (driver, navigator), une règle commune écrite sous forme de skill"
+      },
+      "summary": {
+        "en": "Santa wants to onboard newcomers with AI. Alberon wants two months of pairing, the way it has always been done. Settle the argument on the Sleigh Loading Bay: the weight limit must now depend on the number of reindeer. You will not take the keyboard alone, and you will not hand it over either. You pair with an agent.",
+        "fr": "Le Père Noël veut intégrer les nouveaux avec l’IA. Alberon veut deux mois de pair, comme on l’a toujours fait. Tranchez sur le quai de chargement des traîneaux : la limite de poids doit désormais dépendre du nombre de rennes. Vous ne prendrez pas le clavier seul, et vous ne le céderez pas non plus. Vous ferez du pair avec un agent."
+      },
+      "categories": [
+        {
+          "en": "AI Mindset",
+          "fr": "AI Mindset"
+        },
+        {
+          "en": "Agentic Engineering",
+          "fr": "Agentic Engineering"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 20+",
+            "run": [
+              "npm install",
+              "npm test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+, pytest",
+            "run": [
+              "pip install pytest",
+              "pytest"
+            ]
+          },
+          "rust": {
+            "requires": "Rust (stable), Cargo",
+            "run": [
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt",
+            "run": [
+              "sbt test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "SleighLoad.java",
+            "path": "day07/java/src/main/java/com/christmastown/loadingbay/SleighLoad.java",
+            "from": 7,
+            "to": 18,
+            "code": "static void printLoad(List<Gift> gifts) {\n    double total = 0;\n    for (Gift g : gifts) {\n        total += g.kg();\n        System.out.println(g.name() + \" \" + g.kg() + \"kg\");\n    }\n    if (total > 500) {\n        System.out.println(\"OVERLOAD\");\n    } else {\n        System.out.println(\"OK \" + total);\n    }\n}"
+          },
+          "csharp": {
+            "file": "SleighLoad.cs",
+            "path": "day07/csharp/src/SleighLoadingBay/SleighLoad.cs",
+            "from": 7,
+            "to": 23,
+            "code": "internal static void PrintLoad(IReadOnlyList<Gift> gifts)\n{\n    double total = 0;\n    foreach (var g in gifts)\n    {\n        total += g.Kg;\n        Console.WriteLine(g.Name + \" \" + Format(g.Kg) + \"kg\");\n    }\n    if (total > 500)\n    {\n        Console.WriteLine(\"OVERLOAD\");\n    }\n    else\n    {\n        Console.WriteLine(\"OK \" + Format(total));\n    }\n}"
+          },
+          "kotlin": {
+            "file": "SleighLoad.kt",
+            "path": "day07/kotlin/src/main/kotlin/com/christmastown/loadingbay/SleighLoad.kt",
+            "from": 5,
+            "to": 16,
+            "code": "internal fun printLoad(gifts: List<Gift>) {\n    var total = 0.0\n    for (g in gifts) {\n        total += g.kg\n        println(g.name + \" \" + g.kg + \"kg\")\n    }\n    if (total > 500) {\n        println(\"OVERLOAD\")\n    } else {\n        println(\"OK \" + total)\n    }\n}"
+          },
+          "typescript": {
+            "file": "sleighLoad.ts",
+            "path": "day07/typescript/src/sleighLoad.ts",
+            "from": 3,
+            "to": 14,
+            "code": "export function printLoad(gifts: Gift[]): void {\n  let total = 0;\n  for (const g of gifts) {\n    total += g.kg;\n    console.log(g.name + \" \" + format(g.kg) + \"kg\");\n  }\n  if (total > 500) {\n    console.log(\"OVERLOAD\");\n  } else {\n    console.log(\"OK \" + format(total));\n  }\n}"
+          },
+          "python": {
+            "file": "sleigh_load.py",
+            "path": "day07/python/src/sleigh_loading_bay/sleigh_load.py",
+            "from": 4,
+            "to": 12,
+            "code": "def print_load(gifts: list[Gift]) -> None:\n    total = 0.0\n    for g in gifts:\n        total += g.kg\n        print(g.name + \" \" + str(g.kg) + \"kg\")\n    if total > 500:\n        print(\"OVERLOAD\")\n    else:\n        print(\"OK \" + str(total))"
+          },
+          "rust": {
+            "file": "sleigh_load.rs",
+            "path": "day07/rust/src/sleigh_load.rs",
+            "from": 5,
+            "to": 16,
+            "code": "pub fn print_load(gifts: &[Gift], out: &mut impl Write) {\n    let mut total = 0.0;\n    for g in gifts {\n        total += g.kg;\n        writeln!(out, \"{} {:?}kg\", g.name, g.kg).unwrap();\n    }\n    if total > 500.0 {\n        writeln!(out, \"OVERLOAD\").unwrap();\n    } else {\n        writeln!(out, \"OK {:?}\", total).unwrap();\n    }\n}"
+          },
+          "scala": {
+            "file": "SleighLoad.scala",
+            "path": "day07/scala/src/main/scala/com/christmastown/loadingbay/SleighLoad.scala",
+            "from": 5,
+            "to": 11,
+            "code": "def printLoad(gifts: List[Gift]): Unit =\n  var total = 0.0\n  for g <- gifts do\n    total += g.kg\n    println(g.name + \" \" + g.kg + \"kg\")\n  if total > 500 then println(\"OVERLOAD\")\n  else println(\"OK \" + total)"
           }
         }
       }
