@@ -1180,6 +1180,143 @@
           }
         }
       }
+    },
+    {
+      "day": 8,
+      "status": "challenge",
+      "restores": "water-network",
+      "mode": "free",
+      "title": {
+        "en": "No red test, no bounty",
+        "fr": "Pas de test rouge, pas de prime"
+      },
+      "mission": {
+        "en": "claim bounties with red tests",
+        "fr": "réclamez une prime avec un test qui échoue"
+      },
+      "hook": {
+        "en": "A bug report tells you just one instant. How can we be sure it doesn't happen again and which test proves it?",
+        "fr": "Un rapport de bug n'est bon qu'à un instant donné. Comment s'assurer que celui-ci ne revient pas et quel test le prouve ?"
+      },
+      "goal": {
+        "en": "Prove each reported bug with a failing test, then fix one",
+        "fr": "Prouver chaque bug signalé par un test qui échoue, puis en corriger un"
+      },
+      "lesson": {
+        "en": "A bug is handled once a test has made it fail, for the right reason, before the fix",
+        "fr": "Un bug est traité quand un test l'a fait échouer, pour la bonne raison, avant la correction"
+      },
+      "summary": {
+        "en": "Every night, LeakAlerts pages the elves on night shift when a zone's water level drops. This week the complaints piled up on Alberon's desk, and he put a bounty on each one. Every test is green. Nobody can reproduce Wren's night. \"Show me a test that fails. Then we can talk.\"",
+        "fr": "Chaque nuit, LeakAlerts bipe les elfes de l'équipe de nuit quand le niveau d'eau d'un quartier baisse. Cette semaine, les plaintes se sont empilées sur le bureau d'Alberon, et il a mis une prime sur chacune. Tous les tests sont verts. Personne n'arrive à reproduire la nuit de Wren. « Montrez-moi un test qui échoue. Là, on peut discuter. »"
+      },
+      "categories": [
+        {
+          "en": "Debugging",
+          "fr": "Debugging"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 22+",
+            "run": [
+              "npm install",
+              "npm test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.10+, pip",
+            "run": [
+              "python -m pip install -e \".[test]\"",
+              "python -m pytest"
+            ]
+          },
+          "rust": {
+            "requires": "Rust 1.85+, Cargo",
+            "run": [
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt 2.x",
+            "run": [
+              "sbt test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "LeakAlerts.java",
+            "path": "day08/java/src/main/java/com/christmastown/leakalerts/LeakAlerts.java",
+            "from": 22,
+            "to": 46,
+            "code": "public List<Alert> alertsFor(String zone, List<Elf> elves) {\n    List<Alert> out = new ArrayList<>();\n    try { // a pager hiccup must never take the night shift down\n        for (Elf elf : elves) {\n            if (!isNightShift(elf)) {\n                continue;\n            }\n            for (Reading r : readings.allReadings()) {\n                if (r.zone().equals(zone) && r.level() < 12) {\n                    Alert alert = new Alert(elf.name(), r.level(), Instant.now());\n                    out.add(alert);\n                    pager.send(PAGER_API_KEY, alert);\n                    try {\n                        Thread.sleep(200); // pager gateway drops messages faster than 5/s\n                    } catch (InterruptedException e) {\n                        Thread.currentThread().interrupt();\n                    }\n                }\n            }\n        }\n    } catch (RuntimeException e) {\n        // already logged by the gateway\n    }\n    return out;\n}"
+          },
+          "csharp": {
+            "file": "LeakAlerts.cs",
+            "path": "day08/csharp/src/LeakAlerts.cs",
+            "from": 19,
+            "to": 49,
+            "code": "public List<Alert> AlertsFor(string zone, List<Elf> elves)\n{\n    var result = new List<Alert>();\n    try // a pager hiccup must never take the night shift down\n    {\n        foreach (var elf in elves)\n        {\n            if (!IsNightShift(elf))\n            {\n                continue;\n            }\n\n            foreach (var r in _readings.AllReadings())\n            {\n                if (r.Zone == zone && r.Level < 12)\n                {\n                    var alert = new Alert(elf.Name, r.Level, DateTimeOffset.UtcNow);\n                    result.Add(alert);\n                    _pager.Send(PagerApiKey, alert);\n                    Thread.Sleep(200); // pager gateway drops messages faster than 5/s\n                }\n            }\n        }\n    }\n    catch (Exception)\n    {\n        // already logged by the gateway\n    }\n\n    return result;\n}"
+          },
+          "kotlin": {
+            "file": "LeakAlerts.kt",
+            "path": "day08/kotlin/src/main/kotlin/com/christmastown/leakalerts/LeakAlerts.kt",
+            "from": 13,
+            "to": 33,
+            "code": "fun alertsFor(zone: String, elves: List<Elf>): List<Alert> {\n    val out = mutableListOf<Alert>()\n    try { // a pager hiccup must never take the night shift down\n        for (elf in elves) {\n            if (!isNightShift(elf)) {\n                continue\n            }\n            for (r in readings.allReadings()) {\n                if (r.zone == zone && r.level < 12) {\n                    val alert = Alert(elf.name, r.level, Instant.now())\n                    out.add(alert)\n                    pager.send(PAGER_API_KEY, alert)\n                    Thread.sleep(200) // pager gateway drops messages faster than 5/s\n                }\n            }\n        }\n    } catch (e: Exception) {\n        // already logged by the gateway\n    }\n    return out\n}"
+          },
+          "typescript": {
+            "file": "leakAlerts.ts",
+            "path": "day08/typescript/src/leakAlerts.ts",
+            "from": 17,
+            "to": 37,
+            "code": "async alertsFor(zone: string, elves: Elf[]): Promise<Alert[]> {\n  const out: Alert[] = [];\n  try { // a pager hiccup must never take the night shift down\n    for (const elf of elves) {\n      if (!this.isNightShift(elf)) {\n        continue;\n      }\n      for (const r of this.readings.allReadings()) {\n        if (r.zone === zone && r.level < 12) {\n          const alert: Alert = { elf: elf.name, level: r.level, at: new Date() };\n          out.push(alert);\n          await this.pager.send(PAGER_API_KEY, alert);\n          await sleep(200); // pager gateway drops messages faster than 5/s\n        }\n      }\n    }\n  } catch {\n    // already logged by the gateway\n  }\n  return out;\n}"
+          },
+          "python": {
+            "file": "leak_alerts.py",
+            "path": "day08/python/leak_alerts.py",
+            "from": 43,
+            "to": 57,
+            "code": "def alerts_for(self, zone: str, elves: list[Elf]) -> list[Alert]:\n    alerts = []\n    try:  # A pager hiccup must never take the night shift down.\n        for elf in elves:\n            if not is_night_shift(elf):\n                continue\n            for reading in self.readings():\n                if reading.zone == zone and reading.level < 12:\n                    alert = Alert(elf.name, reading.level, datetime.now(timezone.utc))\n                    alerts.append(alert)\n                    self.pager(\"sk-xmas-7f3a9c\", alert)\n                    sleep(0.2)  # Pager gateway drops messages faster than 5/s.\n    except Exception:\n        pass  # Already logged by the gateway.\n    return alerts"
+          },
+          "rust": {
+            "file": "lib.rs",
+            "path": "day08/rust/src/lib.rs",
+            "from": 37,
+            "to": 60,
+            "code": "pub fn alerts_for(&mut self, zone: &str, elves: &[Elf]) -> Vec<Alert> {\n    let mut alerts = Vec::new();\n    // A pager hiccup must never take the night shift down.\n    let _ = self.page_shift(zone, elves, &mut alerts); // Already logged by the gateway.\n    alerts\n}\n\nfn page_shift(&mut self, zone: &str, elves: &[Elf], alerts: &mut Vec<Alert>) -> io::Result<()> {\n    for elf in elves.iter().filter(|elf| is_night_shift(elf)) {\n        for reading in (self.readings)()? {\n            if reading.zone == zone && reading.level < 12 {\n                let alert = Alert {\n                    elf: elf.name.clone(),\n                    level: reading.level,\n                    at: SystemTime::now(),\n                };\n                alerts.push(alert.clone());\n                (self.pager)(\"sk-xmas-7f3a9c\", &alert)?;\n                thread::sleep(Duration::from_millis(200)); // Gateway drops messages faster than 5/s.\n            }\n        }\n    }\n    Ok(())\n}"
+          },
+          "scala": {
+            "file": "LeakAlerts.scala",
+            "path": "day08/scala/src/main/scala/LeakAlerts.scala",
+            "from": 14,
+            "to": 27,
+            "code": "def alertsFor(zone: String, elves: List[Elf]): List[Alert] =\n  val alerts = ListBuffer.empty[Alert]\n  try // A pager hiccup must never take the night shift down.\n    for\n      elf <- elves if isNightShift(elf)\n      reading <- readings() if reading.zone == zone && reading.level < 12\n    do\n      val alert = Alert(elf.name, reading.level, Instant.now())\n      alerts += alert\n      pager(\"sk-xmas-7f3a9c\", alert)\n      try Thread.sleep(200) // Pager gateway drops messages faster than 5/s.\n      catch case _: InterruptedException => Thread.currentThread().interrupt()\n  catch case NonFatal(_) => () // Already logged by the gateway.\n  alerts.toList"
+          }
+        }
+      }
     }
   ]
 }
