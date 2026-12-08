@@ -1374,6 +1374,142 @@
           }
         }
       }
+    },
+    {
+      "day": 9,
+      "status": "challenge",
+      "mode": "with-ai",
+      "title": {
+        "en": "The Delivery Harness",
+        "fr": "Le harnais de livraison"
+      },
+      "mission": {
+        "en": "give your agent the team's rules",
+        "fr": "donner à votre agent les règles de l'équipe"
+      },
+      "hook": {
+        "en": "Your agent forgets everything between sessions: which of the team's rules can't it find in the code?",
+        "fr": "Votre agent oublie tout d'une session à l'autre : quelles règles de l'équipe ne trouve-t-il pas dans le code ?"
+      },
+      "goal": {
+        "en": "Watch a bare agent, build its harness from the inbox, replay",
+        "fr": "Observer un agent nu, construire son harnais depuis la boîte de réception, rejouer"
+      },
+      "lesson": {
+        "en": "A harness is curated team knowledge: give your agent what it can't find in the code, leave out what it already finds",
+        "fr": "Un harnais, c'est le savoir de l'équipe trié : donner à votre agent ce qu'il ne trouve pas dans le code, laisser de côté ce qu'il trouve déjà"
+      },
+      "summary": {
+        "en": "Santa wants drones this Christmas. Alberon agrees, on one condition: no agent touches the Delivery Service again unless it knows the team's rules first. The team that knew them is gone, and what they knew is scattered in an inbox. Watch your agent take the ticket bare, build its harness, then replay the very same prompt.",
+        "fr": "Le Père Noël veut des drones pour ce Noël. Alberon accepte, à une condition : plus aucun agent ne touche au Service de livraison sans connaître d'abord les règles de l'équipe. L'équipe est partie, et ce qu'elle savait est éparpillé dans une boîte de réception. Regardez votre agent prendre le ticket à nu, construisez son harnais, puis rejouez le même prompt."
+      },
+      "categories": [
+        {
+          "en": "Agentic Engineering",
+          "fr": "Agentic Engineering"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 22.18+",
+            "run": [
+              "npm install",
+              "npm test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+, pip",
+            "run": [
+              "pip install -e \".[dev]\"",
+              "pytest"
+            ]
+          },
+          "rust": {
+            "requires": "Rust (stable, edition 2024), Cargo",
+            "run": [
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt",
+            "run": [
+              "sbt test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "DeliveryPlanner.java",
+            "path": "day09/java/src/main/java/xmastown/delivery/DeliveryPlanner.java",
+            "from": 24,
+            "to": 34,
+            "code": "if (destination != null) {\n    if (destination.getDistanceKm() <= DeliveryManagerHelper.NEAR_LIMIT_KM) {\n        if (DeliveryManagerHelper.isHeavy(gift)) {\n            ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.MAGIC_SLEIGH));\n        } else {\n            ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.CLASSIC_SLEIGH));\n        }\n    }\n    if (DeliveryManagerHelper.isWater(destination)) {\n        ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.MAGIC_SLEIGH));\n    }"
+          },
+          "csharp": {
+            "file": "DeliveryPlanner.cs",
+            "path": "day09/csharp/src/XmasTown.Delivery/DeliveryPlanner.cs",
+            "from": 26,
+            "to": 42,
+            "code": "if (destination != null)\n{\n    if (destination.DistanceKm <= DeliveryManagerHelper.NEAR_LIMIT_KM)\n    {\n        if (DeliveryManagerHelper.IsHeavy(gift))\n        {\n            _ledger.Record(gift, DeliveryManagerHelper.CodeFor(DeliveryManagerHelper.MAGIC_SLEIGH));\n        }\n        else\n        {\n            _ledger.Record(gift, DeliveryManagerHelper.CodeFor(DeliveryManagerHelper.CLASSIC_SLEIGH));\n        }\n    }\n    if (DeliveryManagerHelper.IsWater(destination))\n    {\n        _ledger.Record(gift, DeliveryManagerHelper.CodeFor(DeliveryManagerHelper.MAGIC_SLEIGH));\n    }"
+          },
+          "kotlin": {
+            "file": "DeliveryPlanner.kt",
+            "path": "day09/kotlin/src/main/kotlin/xmastown/delivery/DeliveryPlanner.kt",
+            "from": 15,
+            "to": 25,
+            "code": "if (destination != null) {\n    if (destination.distanceKm <= DeliveryManagerHelper.NEAR_LIMIT_KM) {\n        if (DeliveryManagerHelper.isHeavy(gift)) {\n            ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.MAGIC_SLEIGH))\n        } else {\n            ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.CLASSIC_SLEIGH))\n        }\n    }\n    if (DeliveryManagerHelper.isWater(destination)) {\n        ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.MAGIC_SLEIGH))\n    }"
+          },
+          "typescript": {
+            "file": "deliveryPlanner.ts",
+            "path": "day09/typescript/src/deliveryPlanner.ts",
+            "from": 22,
+            "to": 32,
+            "code": "if (destination != null) {\n  if (destination.getDistanceKm() <= DeliveryManagerHelper.NEAR_LIMIT_KM) {\n    if (DeliveryManagerHelper.isHeavy(gift)) {\n      this.ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.MAGIC_SLEIGH));\n    } else {\n      this.ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.CLASSIC_SLEIGH));\n    }\n  }\n  if (DeliveryManagerHelper.isWater(destination)) {\n    this.ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.MAGIC_SLEIGH));\n  }"
+          },
+          "python": {
+            "file": "delivery_planner.py",
+            "path": "day09/python/src/xmastown_delivery/delivery_planner.py",
+            "from": 17,
+            "to": 24,
+            "code": "if destination is not None:\n    if destination.get_distance_km() <= DeliveryManagerHelper.NEAR_LIMIT_KM:\n        if DeliveryManagerHelper.is_heavy(gift):\n            self._ledger.record(gift, DeliveryManagerHelper.code_for(DeliveryManagerHelper.MAGIC_SLEIGH))\n        else:\n            self._ledger.record(gift, DeliveryManagerHelper.code_for(DeliveryManagerHelper.CLASSIC_SLEIGH))\n    if DeliveryManagerHelper.is_water(destination):\n        self._ledger.record(gift, DeliveryManagerHelper.code_for(DeliveryManagerHelper.MAGIC_SLEIGH))"
+          },
+          "rust": {
+            "file": "delivery_planner.rs",
+            "path": "day09/rust/src/delivery_planner.rs",
+            "from": 34,
+            "to": 43,
+            "code": "if destination.get_distance_km() <= DeliveryManagerHelper::NEAR_LIMIT_KM {\n    if DeliveryManagerHelper::is_heavy(gift) {\n        self.ledger.record(gift, DeliveryManagerHelper::code_for(Some(DeliveryManagerHelper::MAGIC_SLEIGH)));\n    } else {\n        self.ledger.record(gift, DeliveryManagerHelper::code_for(Some(DeliveryManagerHelper::CLASSIC_SLEIGH)));\n    }\n}\nif DeliveryManagerHelper::is_water(destination) {\n    self.ledger.record(gift, DeliveryManagerHelper::code_for(Some(DeliveryManagerHelper::MAGIC_SLEIGH)));\n}"
+          },
+          "scala": {
+            "file": "DeliveryPlanner.scala",
+            "path": "day09/scala/src/main/scala/xmastown/delivery/DeliveryPlanner.scala",
+            "from": 13,
+            "to": 20,
+            "code": "if destination != null then\n  if destination.getDistanceKm <= DeliveryManagerHelper.NEAR_LIMIT_KM then\n    if DeliveryManagerHelper.isHeavy(gift) then\n      ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.MAGIC_SLEIGH))\n    else\n      ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.CLASSIC_SLEIGH))\n  if DeliveryManagerHelper.isWater(destination) then\n    ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.MAGIC_SLEIGH))"
+          }
+        }
+      }
     }
   ]
 }
