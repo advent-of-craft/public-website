@@ -100,6 +100,20 @@ const I18N = {
     kit_off: "Some days are without AI. On those days the kit stays quiet.",
     kit_more: "Install the toolkit",
     kit_view: "Read the skill",
+    rack_title: "Earned",
+    rack_state: { earned: "Earned", claim: "Ready to claim", reach: "Within reach", locked: "Still to come" },
+    rack_hidden: "A reward is waiting",
+    claim: "Claim",
+    prize_tip: { locked: n => `Day ${n} comes with a skill to earn`, reach: n => `Day ${n} comes with a skill to earn`, claim: n => `Claim the skill of day ${n}`, earned: n => `Skill of day ${n} earned` },
+    rack_reach: n => `Mark day ${n} as done to earn it.`,
+    reward_kicker: "Skill earned",
+    reward_open: "Open the skill",
+    reward_close: "Back to my challenges",
+    reward_added: "It is now in the rack of your toolkit. Read it, keep what you prefer from yours, and install it.",
+    reward_pending_kicker: "A skill is waiting",
+    reward_pending_title: "It opens with the solution",
+    reward_pending_text: n => `This day comes with a skill. It goes into your rack when the solution of day ${n} is out, at noon (Paris time).`,
+    reward_later: "I'll come back",
     mission_label: "Your mission:",
     tile_open: "Incident open",
     tile_stabilised: "Stabilised",
@@ -246,6 +260,20 @@ const I18N = {
     kit_off: "Certains jours sont sans IA. Ces jours-là, le kit reste silencieux.",
     kit_more: "Installer la boîte à outils",
     kit_view: "Lire le skill",
+    rack_title: "Gagnés",
+    rack_state: { earned: "Gagné", claim: "À réclamer", reach: "À portée", locked: "À venir" },
+    rack_hidden: "Une récompense vous attend",
+    claim: "Réclamer",
+    prize_tip: { locked: n => `Le jour ${n} apporte un skill à gagner`, reach: n => `Le jour ${n} apporte un skill à gagner`, claim: n => `Réclamer le skill du jour ${n}`, earned: n => `Skill du jour ${n} gagné` },
+    rack_reach: n => `Marquez le jour ${n} comme fait pour le gagner.`,
+    reward_kicker: "Skill gagné",
+    reward_open: "Ouvrir le skill",
+    reward_close: "Retour à mes défis",
+    reward_added: "Il est maintenant dans le râtelier de votre boîte à outils. Lisez-le, gardez ce que vous préférez du vôtre, et installez-le.",
+    reward_pending_kicker: "Un skill vous attend",
+    reward_pending_title: "Il s’ouvre avec la solution",
+    reward_pending_text: n => `Ce jour apporte un skill. Il rejoint votre râtelier quand la solution du jour ${n} sort, à midi (heure de Paris).`,
+    reward_later: "Je reviendrai",
     mission_label: "Votre mission\u00A0:",
     tile_open: "Incident ouvert",
     tile_stabilised: "Stabilisé",
@@ -331,6 +359,7 @@ const state = {
   today: null,   // admin only, from ?today=N (0 plays day 0, the first practice): play the calendar as it looks on day N (set once the data is loaded)
   motion: !prefersReducedMotion(),   // the snow and the ticking numbers follow the system setting, there is no switch
   done: new Set(store.get("aoc26.done", [])),
+  claimed: new Set(store.get("aoc26.claimed", [])),   // earned skills whose reward chest was opened
   notes: (() => { const n = store.get("aoc26.journey", {}); return n && typeof n === "object" && !Array.isArray(n) ? n : {}; })(),
   reflectOpen: new Set()
 };
@@ -598,6 +627,7 @@ function fillModal(d) {
     el("div", { class: "actions" },
       linkOrLabel(briefUrl(d), { class: "btn primary", target: "_blank", rel: "noopener" }, t("open_brief")),
       hasSolution(d) || previewsUnreleased() ? linkOrLabel(solutionUrl(d), { class: "btn", target: "_blank", rel: "noopener" }, t("open_solution")) : null,
+      PAGE === "my" && (hasSolution(d) || previewsUnreleased()) ? linkOrLabel(folderUrl("solutions", d), { class: "btn", "data-fkey": "modal-solution-code", target: "_blank", rel: "noopener" }, `${t("my_solution_code")} (${(STACKS.find(([k]) => k === state.stack) || [])[1]})`) : null,
       isContained(d) ? el("p", { class: "soon", text: t("solution_noon") }) : null,
       doneBtn)
   );
@@ -625,9 +655,80 @@ function openModal(d) {
 }
 
 function toggleDone(day) {
-  state.done.has(day) ? state.done.delete(day) : state.done.add(day);
+  const marking = !state.done.has(day);
+  marking ? state.done.add(day) : state.done.delete(day);
   store.set("aoc26.done", [...state.done]);
   render();
+  if (marking && PAGE === "my") rewardFor(day);
+}
+
+// Earned skills: a toolkit entry with earnedOn: N belongs to day N. It is within reach once day N's solution is out
+// (before that the public export carries only its day number: a silhouette). Once day N is done the skill waits in a
+// closed chest ("claim") until the student opens it, then it is earned: a skill released after the student finished the
+// day, or a day done before its solution, gets its chest later. "Earned" is framing, not enforcement: the repo is public.
+const earnedEntries = () => (state.data.toolkit || []).filter(k => k.earnedOn !== undefined).sort((a, b) => a.earnedOn - b.earnedOn);
+function earnedState(k) {
+  const d = state.data.days.find(x => x.day === k.earnedOn);
+  if (!k.id || !d || !isVisible(d) || !hasSolution(d)) return "locked";
+  if (!state.done.has(k.earnedOn)) return "reach";
+  return state.claimed.has(k.id) ? "earned" : "claim";
+}
+
+function claimReward(k) {
+  showReward(k, false);
+  state.claimed.add(k.id);
+  store.set("aoc26.claimed", [...state.claimed]);
+  render();
+}
+
+function rewardFor(day) {
+  const k = earnedEntries().find(x => x.earnedOn === day);
+  const d = state.data.days.find(x => x.day === day);
+  if (!k || !d || !isVisible(d)) return;
+  const st = earnedState(k);
+  if (st === "claim") claimReward(k);
+  else if (st === "locked") showReward(k, true);
+}
+
+function svgNode(tag, attrs) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+}
+
+// The chest of the reward: a lid that opens over a glow, and a few sparks. Purely visual.
+function chestIcon(pending, mini = false) {
+  const svg = svgNode("svg", { viewBox: "0 0 120 100", width: mini ? "22" : "132", height: mini ? "18" : "110", class: "chest" + (pending ? " pending" : "") + (mini ? " mini" : ""), "aria-hidden": "true",
+    fill: "none", stroke: "currentColor", "stroke-width": "3", "stroke-linejoin": "round", "stroke-linecap": "round" });
+  svg.append(
+    svgNode("ellipse", { class: "glow", cx: "60", cy: "54", rx: "34", ry: "16" }),
+    svgNode("rect", { class: "box", x: "22", y: "52", width: "76", height: "38", rx: "4" }),
+    svgNode("path", { class: "band", d: "M22 66h76" }),
+    svgNode("rect", { class: "lock", x: "54", y: "60", width: "12", height: "12", rx: "2" }),
+    svgNode("path", { class: "lid", d: "M22 52v-10a12 12 0 0 1 12-12h52a12 12 0 0 1 12 12v10z" }));
+  if (!pending && !mini) for (const [x, y, s] of [[30, 22, 0], [60, 10, 1], [90, 20, 2], [44, 6, 3], [78, 4, 4]]) {
+    svg.append(svgNode("path", { class: "spark s" + s, d: `M${x} ${y - 5}v10M${x - 5} ${y}h10` }));
+  }
+  return svg;
+}
+
+function showReward(k, pending) {
+  const dlg = $("reward");
+  if (!dlg) return;
+  const body = $("reward-body");
+  body.replaceChildren();
+  const close = el("button", { type: "button", class: "btn", "data-fkey": "reward-close", text: t(pending ? "reward_later" : "reward_close") });
+  close.addEventListener("click", () => dlg.close());
+  appendAll(body,
+    chestIcon(pending),
+    el("p", { class: "reward-kicker" }, bracketed(t(pending ? "reward_pending_kicker" : "reward_kicker"))),
+    pending ? el("h2", { id: "reward-title", text: t("reward_pending_title") }) : el("h2", { id: "reward-title" }, el("code", { translate: "no", text: "/" + k.id })),
+    el("p", { class: "reward-text", text: pending ? I18N[state.lang].reward_pending_text(pad(k.earnedOn)) : pick(k.what) }),
+    pending ? null : el("p", { class: "note", text: t("reward_added") }),
+    el("div", { class: "actions" },
+      pending ? null : linkOrLabel(toolkitUrl(`${k.id}/SKILL.md`), { class: "btn primary", "data-fkey": "reward-skill", target: "_blank", rel: "noopener" }, t("reward_open")),
+      close));
+  dlg.showModal();
 }
 
 
@@ -905,7 +1006,7 @@ function parseJourney(raw) {
   flush();
   if (!front && !sections) throw new Error("not a journey");
   const max = state.data.totalDays;
-  const dayOk = n => Number.isInteger(n) && n >= 1 && n <= max;
+  const dayOk = n => Number.isInteger(n) && n >= 0 && n <= max;   // 0 is the first practice, Day 0
   const done = [...new Set(String(meta.done || "").match(/\d+/g) || [])].map(Number);
   if (!done.every(dayOk) || !Object.keys(notes).every(k => dayOk(Number(k)))) throw new Error("day out of range");
   return { done, stack: stackOk((meta.stack || "").trim()) ? meta.stack.trim() : null, notes };
@@ -945,7 +1046,7 @@ function renderJourney() {
   const ul = $("journey");
   if (!ul) return;
   ul.replaceChildren();
-  const mine = state.data.days.filter(d => state.done.has(d.day));
+  const mine = state.data.days.filter(d => state.done.has(d.day) || state.notes[d.day]);   // notes stay visible on a day not marked done
   if (!mine.length) { ul.append(el("li", { class: "empty", text: t("journey_empty") })); return; }
   for (const d of mine) {
     const sys = state.data.systems.find(x => x.id === d.restores);
@@ -959,15 +1060,48 @@ function renderKit() {
   const ul = $("kit");
   if (!ul) return;
   ul.replaceChildren();
-  const entries = state.data.toolkit || [];
-  $("kit-title").hidden = entries.length === 0;
-  ul.closest("section").hidden = entries.length === 0;
+  const all = state.data.toolkit || [];
+  const entries = all.filter(k => k.earnedOn === undefined);
+  $("kit-title").hidden = all.length === 0;
+  ul.closest("section").hidden = all.length === 0;
+  const skillLink = k => linkOrLabel(toolkitUrl(`${k.id}/SKILL.md`), { class: "rowlink", target: "_blank", rel: "noopener" }, [t("kit_view"), el("span", { class: "sr-only", text: ` /${k.id}` })]);
   for (const k of entries) {
     ul.append(el("li", {},
       el("div", { class: "kit-head" }, el("code", { translate: "no", text: "/" + k.id }), el("span", { class: "kit-when", text: pick(k.when) })),
       el("p", { text: pick(k.what) }),
-      linkOrLabel(toolkitUrl(`${k.id}/SKILL.md`), { class: "rowlink", target: "_blank", rel: "noopener" }, [t("kit_view"), el("span", { class: "sr-only", text: ` /${k.id}` })])));
+      skillLink(k)));
   }
+  // The rack of earned skills: lit once earned, dimmed within reach, a silhouette until the day's solution is out.
+  const rack = $("kit-earned");
+  const earned = earnedEntries();
+  rack.closest(".rack").hidden = earned.length === 0;
+  rack.replaceChildren();
+  const states = earned.map(earnedState);
+  $("kit-earned-count").textContent = `${states.filter(s => s === "earned").length} / ${earned.length}`;
+  earned.forEach((k, i) => {
+    const st = states[i];
+    const d = state.data.days.find(x => x.day === k.earnedOn);
+    const sys = d && state.data.systems.find(s => s.id === d.restores);
+    const from = `${t("day")} ${pad(k.earnedOn)}${st !== "locked" && sys && sys.name.en !== "?" ? " · " + pick(sys.name) : ""}`;
+    const mark = el("span", { class: "rack-mark", "aria-hidden": "true", text: { earned: "✦", claim: "✦", reach: "◇", locked: "◌" }[st] });
+    const label = el("span", { class: "sr-only", text: t("rack_state")[st] + ". " });
+    if (st === "claim") {
+      const btn = el("button", { type: "button", class: "btn claim", "data-fkey": "claim-" + k.id }, chestIcon(true, true), t("claim"));
+      btn.addEventListener("click", () => claimReward(k));
+      rack.append(el("li", { class: "claim" }, mark, el("div", {},
+        el("div", { class: "kit-head" }, label, el("span", { class: "rack-hidden", text: t("rack_hidden") }), el("span", { class: "kit-when", text: from })),
+        btn)));
+      return;
+    }
+    if (st === "locked") {
+      rack.append(el("li", { class: "locked" }, mark, el("div", {}, label, el("span", { class: "rack-blank", "aria-hidden": "true" }), el("span", { class: "kit-when", text: from }))));
+      return;
+    }
+    rack.append(el("li", { class: st }, mark, el("div", {},
+      el("div", { class: "kit-head" }, label, el("code", { translate: "no", text: "/" + k.id }), el("span", { class: "kit-when", text: from })),
+      el("p", { text: st === "earned" ? pick(k.what) : I18N[state.lang].rack_reach(pad(k.earnedOn)) }),
+      st === "earned" ? skillLink(k) : null)));
+  });
   const more = $("kit-more");
   const url = toolkitUrl(state.lang === "fr" ? "README.md" : "README_EN.md");
   more.textContent = t("kit_more");
@@ -1015,33 +1149,39 @@ function renderMyStack() {
   }
 }
 
+// The mark of a day that comes with a skill, next to its title: a muted chest (a skill to earn), a lit chest to click
+// (a reward waiting to be claimed), or a star (earned).
+function prizeMark(d) {
+  const k = earnedEntries().find(x => x.earnedOn === d.day);
+  if (!k) return null;
+  const st = earnedState(k);
+  const tip = I18N[state.lang].prize_tip[st](pad(d.day));
+  if (st === "claim") {
+    const btn = el("button", { type: "button", class: "row-prize claim", "data-fkey": "prize-" + d.day, "aria-label": tip, title: tip }, chestIcon(true, true));
+    btn.addEventListener("click", () => claimReward(k));
+    return btn;
+  }
+  if (st === "earned") return el("span", { class: "row-prize earned", title: tip }, el("span", { "aria-hidden": "true", text: "✦" }), el("span", { class: "sr-only", text: tip }));
+  return el("span", { class: "row-prize", title: tip }, chestIcon(true, true), el("span", { class: "sr-only", text: tip }));
+}
+
 function renderMyDays() {
   const list = $("my-days");
   if (!list) return;
   list.replaceChildren();
   const days = state.data.days.filter(isVisible);
   if (!days.length) { list.append(el("li", { class: "empty", text: t("none_yet") })); return; }
-  const stackLabel = (STACKS.find(([k]) => k === state.stack) || [])[1];
-  for (const d of days) {
-    const suffix = () => el("span", { class: "sr-only", text: `, ${t("day")} ${pad(d.day)}` });
-    const link = (url, text) => linkOrLabel(url, { class: "rowlink", target: "_blank", rel: "noopener" }, [text, suffix()]);
+  for (const d of days) {   // a row is the day, its title (opens the modal with every resource) and "done"
     const isDone = state.done.has(d.day);
     const title = el("button", { type: "button", class: "linklike", "data-fkey": "row-" + d.day, text: pick(d.title) });
     title.addEventListener("click", () => openModal(d));
+    const prize = prizeMark(d);
     const toggle = el("button", { type: "button", class: "btn", "data-fkey": "row-done-" + d.day,
       "aria-label": `${isDone ? t("unmark_done") : t("mark_done")}, ${t("day")} ${pad(d.day)}`, text: isDone ? t("unmark_done") : t("mark_done") });
     toggle.addEventListener("click", () => toggleDone(d.day));
-    const startBtn = el("button", { type: "button", class: "linklike rowlink", "data-fkey": "row-start-" + d.day }, t("gs_title"), suffix());
-    startBtn.addEventListener("click", () => openModal(d));
-    const links = appendAll(el("div", { class: "rowlinks" }),
-      startBtn,
-      link(briefUrl(d), t("my_brief")),
-      link(folderUrl("exercises", d), `${t("my_code")} (${stackLabel})`),
-      hasSolution(d) || previewsUnreleased() ? link(solutionUrl(d), t("my_solution")) : null,
-      hasSolution(d) || previewsUnreleased() ? link(folderUrl("solutions", d), `${t("my_solution_code")} (${stackLabel})`) : null);
     list.append(el("li", { class: "row" + (isDone ? " done" : "") },
       numBlock(d, true),
-      el("div", { class: "rowmain" }, title, isDone ? el("span", { class: "tick", "aria-hidden": "true", text: " \u2713" }) : null, links),
+      el("div", { class: "rowmain" }, title, isDone ? el("span", { class: "tick", "aria-hidden": "true", text: " \u2713" }) : null, prize),
       toggle));
   }
 }

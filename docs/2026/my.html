@@ -72,6 +72,10 @@
       <section class="kit panel" aria-labelledby="kit-title">
         <p class="note" data-i18n="kit_intro"></p>
         <ul id="kit" class="kit-list"></ul>
+        <div class="rack">
+          <h3 class="rack-title"><span data-i18n="rack_title"></span> <span id="kit-earned-count" class="rack-count"></span></h3>
+          <ul id="kit-earned" class="kit-list rack-list"></ul>
+        </div>
         <p class="note" data-i18n="kit_off"></p>
         <p class="kit-more"><a id="kit-more" class="rowlink" target="_blank" rel="noopener"></a></p>
       </section>
@@ -79,6 +83,7 @@
   </main>
 
   <dialog id="modal" aria-labelledby="modal-title"><div id="modal-body"></div></dialog>
+  <dialog id="reward" class="reward-dialog" aria-labelledby="reward-title"><div id="reward-body"></div></dialog>
 
 
   <footer data-i18n-html="footer"></footer>

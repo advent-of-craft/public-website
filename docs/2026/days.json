@@ -8,7 +8,64 @@
       "hash": "e8a4bfc528e22e41bc71ed02d95e2fc95ad5edb4e69a90dcc93d52b64b170b52"
     }
   },
-  "toolkit": [],
+  "toolkit": [
+    {
+      "id": "where-am-i",
+      "when": {
+        "en": "You start",
+        "fr": "Vous démarrez"
+      },
+      "what": {
+        "en": "Finds the brief and your stack, restates the goal and the constraints, runs the starting code.",
+        "fr": "Trouve l’énoncé et votre stack, rappelle l’objectif et les contraintes, lance le code de départ."
+      }
+    },
+    {
+      "id": "hint",
+      "when": {
+        "en": "You are stuck",
+        "fr": "Vous êtes bloqué"
+      },
+      "what": {
+        "en": "Hints in four levels, from a nudge to a small example. Never the answer.",
+        "fr": "Des indices en quatre niveaux, du coup de pouce au petit exemple. Jamais la réponse."
+      }
+    },
+    {
+      "id": "am-i-done",
+      "when": {
+        "en": "You think you are done",
+        "fr": "Vous pensez avoir fini"
+      },
+      "what": {
+        "en": "Reviews all your changes since the start against what the brief intended, and says what it checked. Green tests are not always done.",
+        "fr": "Relit tous vos changements depuis le début par rapport à l’intention de l’énoncé, et dit ce qu’il a vérifié. Des tests au vert, ce n’est pas toujours fini."
+      }
+    },
+    {
+      "id": "reflect",
+      "when": {
+        "en": "You stop",
+        "fr": "Vous vous arrêtez"
+      },
+      "what": {
+        "en": "Three questions, your own words, saved in the day’s journey.md in your fork. You say whether the day is done.",
+        "fr": "Trois questions, avec vos mots, enregistrées dans le journey.md du jour, dans votre fork. C’est vous qui dites si le jour est fini."
+      }
+    },
+    {
+      "id": "pair-with-agent",
+      "earnedOn": 7,
+      "when": {
+        "en": "You pair",
+        "fr": "Vous travaillez en binôme"
+      },
+      "what": {
+        "en": "Driver and navigator roles said out loud, agreed swaps, explicit handoffs. Compare it with the one you wrote on day 7.",
+        "fr": "Les rôles de driver et de navigator dits à voix haute, des échanges de rôle convenus, des passations explicites. Comparez-le avec celui que vous avez écrit le jour 7."
+      }
+    }
+  ],
   "categories": [
     {
       "id": "ai-mindset",

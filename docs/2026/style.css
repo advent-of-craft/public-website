@@ -222,7 +222,8 @@ button:hover, a.btn:hover { border-color: var(--teal); background: var(--teal-06
 a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: rgb(120 228 221 / .18); }
 .btn.primary { background: var(--teal); border-color: var(--teal); color: var(--bg-page); }
 .btn.primary:hover { background: var(--teal-90); }
-.controls { display: flex; gap: 8px; }
+.controls { display: flex; gap: 8px; flex-shrink: 0; }
+[data-page="my"] .top { flex-wrap: wrap; }   /* on a phone the Home and FR buttons go under the title instead of off the edge */
 #lang { min-width: 48px; padding: 8px 12px; }
 
 /* Layout */
@@ -435,7 +436,6 @@ body[data-page="my"] .navlink::before { content: "\2190" / ""; }   /* ← */
 .row .num { font: 700 1.3rem/1 var(--font-head); color: var(--teal); min-width: 2ch; }
 .row .tick { color: var(--teal); font-weight: 700; }
 .row.empty { grid-template-columns: 1fr; border-bottom: 0; color: var(--text-muted); border-left-color: var(--teal-35); }
-.rowlinks { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
 .rowlink { color: var(--teal); font-size: .92rem; text-underline-offset: 3px; text-decoration-color: var(--teal-35); text-decoration-thickness: 2px; padding: 6px 0; }
 .rowlink.disabled { color: var(--text-muted); text-decoration: none; }
 @media (max-width: 560px) { .row { grid-template-columns: auto minmax(0, 1fr); } .row .btn { grid-column: 1 / -1; justify-self: start; } }
@@ -473,6 +473,67 @@ pre.cmd { margin: 6px 0 0; padding: 8px 12px; background: var(--bg-code); border
 .kit-when { font-size: .82rem; color: var(--text-muted); }
 .kit-list li .rowlink { padding: 2px 0; font-size: .88rem; }
 .kit-more { margin: 8px 0 0; }
+
+/* The rack of earned skills: lit, within reach, or a silhouette */
+.rack { margin: 4px 0 12px; padding: 10px 12px 2px; border: 1px solid var(--teal-35); border-radius: 10px; background: var(--teal-06); }
+.rack-title { margin: 0; display: flex; justify-content: space-between; align-items: baseline; font: 700 .95rem var(--font-head); color: var(--teal); }
+.rack-title::before, .rack-title::after { content: none; }
+.rack-count { font-size: .82rem; color: var(--text-muted); }
+.rack-list { margin: 8px 0 0; }
+.rack-list li { display: grid; grid-template-columns: 22px 1fr; gap: 0 8px; align-items: start; }
+.rack-mark { font-size: 1.1rem; line-height: 1.5; text-align: center; color: var(--text-muted); }
+.rack-list li.earned .rack-mark { color: var(--teal); text-shadow: 0 0 6px rgb(120 228 221 / .8), 0 0 16px rgb(120 228 221 / .45); }
+.rack-list li.earned code { text-shadow: 0 0 8px rgb(120 228 221 / .45); }
+.rack-list li.reach code { color: var(--text-muted); }
+.rack-list li.reach p { color: var(--text-muted); }
+.rack-blank { display: inline-block; width: 9em; height: .8em; margin-right: 12px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--teal-25) 0 6px, transparent 6px 10px); vertical-align: middle; }
+
+.rack-list li.claim .rack-mark { color: var(--teal); }
+.rack-hidden { font: 700 .92rem var(--font-head); color: var(--text-body); }
+.btn.claim { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 8px; padding: 6px 14px; border-color: var(--teal); box-shadow: 0 0 12px rgb(120 228 221 / .35); }
+.btn.claim .chest.mini { color: var(--teal); }
+
+/* The mark of a day with a skill, next to its title in "My challenges" */
+.row-prize { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: 8px; color: var(--text-muted); }
+.row-prize .chest.mini { display: block; }
+.row-prize.earned { color: var(--teal); font-size: 1rem; text-shadow: 0 0 6px rgb(120 228 221 / .8); }
+button.row-prize.claim { min-width: 32px; min-height: 32px; padding: 0 4px; border: 1px solid var(--teal); border-radius: 8px; background: var(--teal-06); color: var(--teal); box-shadow: 0 0 10px rgb(120 228 221 / .45); cursor: pointer; }
+.chest.mini .box, .chest.mini .lid { fill: none; }
+.chest.mini { stroke-width: 7; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn.claim, button.row-prize.claim { animation: beckon 2.4s ease-in-out infinite; }
+  @keyframes beckon { 50% { box-shadow: 0 0 2px rgb(120 228 221 / .15); } }
+}
+
+/* The reward: a chest that opens */
+.reward-dialog { width: min(480px, calc(100% - 32px)); border-color: var(--teal); text-align: center; box-shadow: 0 0 40px rgb(120 228 221 / .25); }
+#reward-body { padding: 26px 28px 24px; }
+#reward-body .actions { justify-content: center; }
+.reward-kicker { margin: 6px 0 4px; font: 700 .95rem var(--font-head); color: var(--teal); letter-spacing: .04em; }
+#reward-title { margin: 0; font: 700 1.6rem/1.2 var(--font-head); color: var(--text-body); }
+#reward-title::before, #reward-title::after { content: none; }
+#reward-title code { color: var(--teal); text-shadow: 0 0 8px rgb(120 228 221 / .6), 0 0 22px rgb(120 228 221 / .35); }
+.reward-text { margin: 12px auto 0; max-width: 40ch; }
+#reward-body .note { margin: 10px auto 0; max-width: 42ch; font-size: .88rem; color: var(--text-muted); }
+.chest { display: block; margin: 0 auto; color: var(--teal); overflow: visible; }
+.chest .box, .chest .lid { fill: var(--bg-page); }
+.chest .glow { fill: rgb(120 228 221 / .55); stroke: none; filter: blur(6px); }
+.chest .lid { transform-box: fill-box; transform-origin: 0% 100%; transform: rotate(-24deg) translate(-4px, -6px); }
+.chest .spark { stroke-width: 2; }
+.chest.pending { color: var(--text-muted); }
+.chest.pending .glow { display: none; }
+.chest.pending .lid { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .reward-dialog[open] .chest:not(.pending) .lid { animation: lid-open .7s cubic-bezier(.3, 1.4, .5, 1) both .15s; }
+  .reward-dialog[open] .chest:not(.pending) .glow { animation: glow-in .6s ease-out both .3s; }
+  .reward-dialog[open] .chest .spark { animation: spark 1.6s ease-out both; }
+  .chest .s1 { animation-delay: .45s !important; } .chest .s2 { animation-delay: .6s !important; } .chest .s3 { animation-delay: .75s !important; } .chest .s4 { animation-delay: .9s !important; }
+  .reward-dialog[open] .chest:not(.pending) .s0 { animation-delay: .35s; }
+  @keyframes lid-open { from { transform: none; } }
+  @keyframes glow-in { from { opacity: 0; transform: scale(.4); transform-origin: center; } }
+  @keyframes spark { 0% { opacity: 0; transform: scale(.2); } 40% { opacity: 1; transform: scale(1.1); } 100% { opacity: .85; transform: scale(1); } }
+  .chest .spark { transform-box: fill-box; transform-origin: center; }
+}
 
 /* The crew, as on the cover */
 .crew { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font: 400 .92rem var(--font-head); color: var(--text-body); }
