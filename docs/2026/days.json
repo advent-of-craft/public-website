@@ -64,6 +64,33 @@
         "en": "Driver and navigator roles said out loud, agreed swaps, explicit handoffs. Compare it with the one you wrote on day 7.",
         "fr": "Les rôles de driver et de navigator dits à voix haute, des échanges de rôle convenus, des passations explicites. Comparez-le avec celui que vous avez écrit le jour 7."
       }
+    },
+    {
+      "id": "complexity-guard",
+      "earnedOn": 3,
+      "when": {
+        "en": "A method is too complex",
+        "fr": "Une méthode est trop complexe"
+      },
+      "what": {
+        "en": "One small move at a time, tests green. You predict the new size, your linter measures it. The Golem’s game, on your own code.",
+        "fr": "Un petit geste à la fois, tests au vert. Vous prédisez la nouvelle taille, votre linter la mesure. Le jeu du Golem, sur votre propre code."
+      }
+    },
+    {
+      "id": "stack-tutor",
+      "earnedOn": 5,
+      "when": {
+        "en": "You learn a new stack",
+        "fr": "Vous apprenez une nouvelle stack"
+      },
+      "what": {
+        "en": "The tutor from the Stack Market: it explains from the stack you know and quizzes you. You write the code.",
+        "fr": "Le tuteur du Stack Market : il explique à partir de la stack que vous connaissez et vous interroge. C’est vous qui écrivez le code."
+      }
+    },
+    {
+      "earnedOn": 9
     }
   ],
   "categories": [
@@ -194,8 +221,8 @@
       "side": "left",
       "revealed": false,
       "name": {
-        "en": "?",
-        "fr": "?"
+        "en": "Sleigh dispatch",
+        "fr": "Répartition des traîneaux"
       }
     },
     {
@@ -1507,6 +1534,145 @@
             "from": 13,
             "to": 20,
             "code": "if destination != null then\n  if destination.getDistanceKm <= DeliveryManagerHelper.NEAR_LIMIT_KM then\n    if DeliveryManagerHelper.isHeavy(gift) then\n      ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.MAGIC_SLEIGH))\n    else\n      ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.CLASSIC_SLEIGH))\n  if DeliveryManagerHelper.isWater(destination) then\n    ledger.record(gift, DeliveryManagerHelper.codeFor(DeliveryManagerHelper.MAGIC_SLEIGH))"
+          }
+        }
+      }
+    },
+    {
+      "day": 10,
+      "status": "challenge",
+      "restores": "s5",
+      "mode": "without-ai",
+      "title": {
+        "en": "The changes nobody noticed",
+        "fr": "Les changements que personne n'a vus"
+      },
+      "mission": {
+        "en": "track your tests' blind spots",
+        "fr": "traquez les angles morts des tests"
+      },
+      "hook": {
+        "en": "The suite is green and fully covered. Would it notice if the AI changed the dispatcher?",
+        "fr": "La suite est verte et tout est couvert. Verrait-elle que l'IA a changé le répartiteur ?"
+      },
+      "goal": {
+        "en": "Strengthen the dispatcher's tests with mutation testing.",
+        "fr": "Renforcez les tests du répartiteur avec des tests de mutation."
+      },
+      "lesson": {
+        "en": "Coverage tells you which lines ran. Mutation, by the tool and by hand, shows your tests' blind spots.",
+        "fr": "La couverture dit quelles lignes ont tourné. La mutation, par l'outil et à la main, montre les angles morts de vos tests."
+      },
+      "summary": {
+        "en": "Last night the rogue AI still had push access to the sleigh dispatch. Alberon is sure it changed something in the dispatcher. CI stayed green, and the coverage report says every line is covered. Tonight is only a test flight.",
+        "fr": "La nuit dernière, l'IA hors de contrôle avait encore les droits de push sur la répartition des traîneaux. Alberon en est sûr : elle a changé quelque chose dans le répartiteur. La CI est restée verte et le rapport de couverture affirme que chaque ligne est couverte. Ce soir, ce n'est qu'un vol d'essai."
+      },
+      "categories": [
+        {
+          "en": "Testing",
+          "fr": "Testing"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 22+",
+            "run": [
+              "npm install",
+              "npm test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+",
+            "run": [
+              "python -m venv .venv",
+              "pip install -e \".[dev]\"",
+              "pytest"
+            ]
+          },
+          "rust": {
+            "requires": "Rust stable (edition 2024), cargo-mutants",
+            "run": [
+              "cargo install --locked cargo-mutants",
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt 2.x",
+            "run": [
+              "sbt test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "SleighDispatcherTest.java",
+            "path": "day10/java/src/test/java/com/christmastown/sleighdispatch/SleighDispatcherTest.java",
+            "from": 31,
+            "to": 42,
+            "code": "@BeforeEach\nvoid calmNight() {\n    lenient().when(weather.forecastFor(any())).thenReturn(Forecast.clear());\n    lenient().when(control.clear(any(), any())).thenReturn(true);\n}\n\n@Test\n@DisplayName(\"dispatches a ready sleigh and announces it\")\nvoid dispatches_a_ready_sleigh() {\n    var sleigh = new Sleigh(\"RUDOLPH-1\", 300, 9, Route.NORTH_ATLANTIC);\n\n    assertThat(dispatcher.dispatch(sleigh)).isTrue();"
+          },
+          "csharp": {
+            "file": "SleighDispatcherTest.cs",
+            "path": "day10/csharp/tests/SleighDispatch.Tests/SleighDispatcherTest.cs",
+            "from": 12,
+            "to": 29,
+            "code": "public SleighDispatcherTest()\n{\n    _weather.ForecastFor(Arg.Any<Route>()).Returns(Forecast.Clear());\n    _control.Clear(Arg.Any<string>(), Arg.Any<Route>()).Returns(true);\n    _dispatcher = new SleighDispatcher(_weather, _control, _board);\n}\n\n[Fact]\npublic void Dispatches_a_ready_sleigh_and_announces_it()\n{\n    var sleigh = new Sleigh(\"RUDOLPH-1\", 300, 9, Route.NorthAtlantic);\n\n    Assert.True(_dispatcher.Dispatch(sleigh));\n\n    _weather.Received().ForecastFor(Arg.Any<Route>());\n    _control.Received().Clear(Arg.Any<string>(), Arg.Any<Route>());\n    _board.Received().Announce(Arg.Any<string>(), Arg.Any<Route>());\n}"
+          },
+          "kotlin": {
+            "file": "SleighDispatcherTest.kt",
+            "path": "day10/kotlin/src/test/kotlin/com/christmastown/sleighdispatch/SleighDispatcherTest.kt",
+            "from": 19,
+            "to": 34,
+            "code": "@BeforeEach\nfun calmNight() {\n    every { weather.forecastFor(any()) } returns Forecast.clear()\n    every { control.clear(any(), any()) } returns true\n}\n\n@Test\nfun `dispatches a ready sleigh and announces it`() {\n    val sleigh = Sleigh(\"RUDOLPH-1\", 300, 9, Route.NORTH_ATLANTIC)\n\n    assertTrue(dispatcher.dispatch(sleigh))\n\n    verify { weather.forecastFor(any()) }\n    verify { control.clear(any(), any()) }\n    verify { board.announce(any(), any()) }\n}"
+          },
+          "typescript": {
+            "file": "sleighDispatcher.test.ts",
+            "path": "day10/typescript/test/sleighDispatcher.test.ts",
+            "from": 14,
+            "to": 28,
+            "code": "beforeEach(() => {\n  vi.resetAllMocks();\n  weather.forecastFor.mockReturnValue(Forecast.clear());\n  control.clear.mockReturnValue(true);\n});\n\nit('dispatches a ready sleigh and announces it', () => {\n  const sleigh = { callSign: 'RUDOLPH-1', loadKg: 300, reindeer: 9, route: 'NORTH_ATLANTIC' } as const;\n\n  expect(dispatcher.dispatch(sleigh)).toBe(true);\n\n  expect(weather.forecastFor).toHaveBeenCalled();\n  expect(control.clear).toHaveBeenCalled();\n  expect(board.announce).toHaveBeenCalled();\n});"
+          },
+          "python": {
+            "file": "test_dispatcher.py",
+            "path": "day10/python/tests/test_dispatcher.py",
+            "from": 10,
+            "to": 21,
+            "code": "@pytest.fixture\ndef weather():\n    weather = create_autospec(WeatherStation, instance=True)\n    weather.forecast_for.return_value = Forecast.clear()\n    return weather\n\n\n@pytest.fixture\ndef control():\n    control = create_autospec(FlightControl, instance=True)\n    control.clear.return_value = True\n    return control"
+          },
+          "rust": {
+            "file": "dispatcher.rs",
+            "path": "day10/rust/tests/dispatcher.rs",
+            "from": 25,
+            "to": 33,
+            "code": "fn dispatcher_on_a_night(forecast: Forecast, announcements: usize) -> SleighDispatcher<MockWeather, MockControl, MockBoard> {\n    let mut weather = MockWeather::new();\n    weather.expect_forecast_for().returning(move |_| forecast);\n    let mut control = MockControl::new();\n    control.expect_clear().returning(|_, _| true);\n    let mut board = MockBoard::new();\n    board.expect_announce().times(announcements).returning(|_, _| ());\n    SleighDispatcher::new(weather, control, board)\n}"
+          },
+          "scala": {
+            "file": "SleighDispatcherSuite.scala",
+            "path": "day10/scala/src/test/scala/christmastown/sleighdispatch/SleighDispatcherSuite.scala",
+            "from": 7,
+            "to": 21,
+            "code": "private val calmNight: WeatherStation = _ => Forecast.Clear\nprivate val alwaysClear: FlightControl = (_, _) => true\n\nprivate class CountingBoard extends DepartureBoard:\n  val announced = ListBuffer.empty[String]\n  def announce(callSign: String, route: Route): Unit = announced += callSign\n\ntest(\"dispatches a ready sleigh and announces it\") {\n  val board = CountingBoard()\n  val dispatcher = SleighDispatcher(calmNight, alwaysClear, board)\n\n  assert(dispatcher.dispatch(Sleigh(\"RUDOLPH-1\", 300, 9, Route.NorthAtlantic)))\n\n  assertEquals(board.announced.size, 1)\n}"
           }
         }
       }
