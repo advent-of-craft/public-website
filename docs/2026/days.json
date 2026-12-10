@@ -66,16 +66,7 @@
       }
     },
     {
-      "id": "complexity-guard",
-      "earnedOn": 3,
-      "when": {
-        "en": "A method is too complex",
-        "fr": "Une méthode est trop complexe"
-      },
-      "what": {
-        "en": "One small move at a time, tests green. You predict the new size, your linter measures it. The Golem’s game, on your own code.",
-        "fr": "Un petit geste à la fois, tests au vert. Vous prédisez la nouvelle taille, votre linter la mesure. Le jeu du Golem, sur votre propre code."
-      }
+      "earnedOn": 3
     },
     {
       "id": "stack-tutor",
@@ -90,7 +81,16 @@
       }
     },
     {
-      "earnedOn": 9
+      "id": "harness-review",
+      "earnedOn": 9,
+      "when": {
+        "en": "You tidy your harness",
+        "fr": "Vous faites le tri dans votre harness"
+      },
+      "what": {
+        "en": "Three questions per line: where does it come from, does the code already say it, is it still true? Keep what your agent can’t find on its own.",
+        "fr": "Trois questions par ligne : d’où vient-elle, le code le dit-il déjà, est-elle toujours vraie ? Gardez ce que votre agent ne trouve pas seul."
+      }
     }
   ],
   "categories": [
@@ -1404,7 +1404,7 @@
     },
     {
       "day": 9,
-      "status": "challenge",
+      "status": "solution",
       "mode": "with-ai",
       "title": {
         "en": "The Delivery Harness",
