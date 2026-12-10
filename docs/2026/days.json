@@ -1676,6 +1676,148 @@
           }
         }
       }
+    },
+    {
+      "day": 11,
+      "status": "challenge",
+      "restores": "payroll",
+      "mode": "with-ai",
+      "title": {
+        "en": "Elf Payroll",
+        "fr": "La paie des elfes"
+      },
+      "mission": {
+        "en": "fix the elf payroll",
+        "fr": "réparer la paie des elfes"
+      },
+      "hook": {
+        "en": "Are you going to be able to implement the union change without breaking the code?",
+        "fr": "Saurez-vous mettre en œuvre le changement du syndicat sans casser le code ?"
+      },
+      "goal": {
+        "en": "Ship the on-call rule and leave the payroll simpler for the next one",
+        "fr": "Livrer la règle d’astreinte et laisser la paie plus simple pour la suivante"
+      },
+      "lesson": {
+        "en": "When a flag fights the change, go WET, read the flat code, then re-abstract",
+        "fr": "Quand un flag résiste au changement, passer en WET, lire le code à plat, puis ré-abstraire"
+      },
+      "summary": {
+        "en": "Payslips go out in two days and the elves’ union wants on-call pay for Christmas Eve. Santa says to ask the agent: it is a small change. Alberon says nobody touches this rusty code until it is simpler, and the union is still negotiating, so more rules are coming. Ship the rule, then leave the payroll in a state where Alberon can sleep at night.",
+        "fr": "Les fiches de paie partent dans deux jours et le syndicat des elfes réclame une prime d’astreinte pour la veille de Noël. Santa dit de demander à l’agent : c’est une petite modification. Pour Alberon, personne ne touche à ce code rouillé tant qu’il n’est pas plus simple, et le syndicat négocie encore : d’autres règles vont arriver. Livrez la règle, puis laissez la paie dans un état qui permette à Alberon de dormir la nuit."
+      },
+      "categories": [
+        {
+          "en": "AI Mindset",
+          "fr": "AI Mindset"
+        },
+        {
+          "en": "Refactoring",
+          "fr": "Refactoring"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 20+",
+            "run": [
+              "npm install",
+              "npm test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+",
+            "run": [
+              "python -m venv .venv",
+              "pip install -e \".[dev]\"",
+              "pytest"
+            ]
+          },
+          "rust": {
+            "requires": "Rust stable (edition 2024)",
+            "run": [
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt 2.x",
+            "run": [
+              "sbt test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "PayCalculator.java",
+            "path": "day11/java/src/main/java/com/christmastown/payroll/PayCalculator.java",
+            "from": 7,
+            "to": 27,
+            "code": "public Pay computePay(Elf e, Week w, boolean overtime, boolean nightShift, boolean seasonal) {\n    checkContract(e);\n    if (!overtime) {\n        checkWeeklyCap(e);\n    }\n    WorkCalendar cal = overtime\n            ? WorkCalendar.workshop()\n            : (seasonal ? WorkCalendar.peak() : WorkCalendar.standard());\n    double hours = cal.hoursWorked(e);\n    double rate = e.baseRate();\n    if (overtime) {\n        rate *= nightShift ? 2.0 : 1.5;\n    }\n    if (seasonal && !overtime) {\n        rate *= 1.1;\n    }\n    if (nightShift && !overtime) {\n        rate += 0.8;\n    }\n    return new Pay(e.id(), w, round(hours * rate), overtime ? \"OT\" : \"REG\");\n}"
+          },
+          "csharp": {
+            "file": "PayCalculator.cs",
+            "path": "day11/csharp/src/ElfPayroll/PayCalculator.cs",
+            "from": 7,
+            "to": 32,
+            "code": "public Pay ComputePay(Elf e, Week w, bool overtime, bool nightShift, bool seasonal)\n{\n    CheckContract(e);\n    if (!overtime)\n    {\n        CheckWeeklyCap(e);\n    }\n    var cal = overtime\n        ? WorkCalendar.Workshop()\n        : (seasonal ? WorkCalendar.Peak() : WorkCalendar.Standard());\n    var hours = cal.HoursWorked(e);\n    var rate = e.BaseRate;\n    if (overtime)\n    {\n        rate *= nightShift ? 2.0 : 1.5;\n    }\n    if (seasonal && !overtime)\n    {\n        rate *= 1.1;\n    }\n    if (nightShift && !overtime)\n    {\n        rate += 0.8;\n    }\n    return new Pay(e.Id, w, Round(hours * rate), overtime ? \"OT\" : \"REG\");\n}"
+          },
+          "kotlin": {
+            "file": "PayCalculator.kt",
+            "path": "day11/kotlin/src/main/kotlin/com/christmastown/payroll/PayCalculator.kt",
+            "from": 5,
+            "to": 29,
+            "code": "fun computePay(e: Elf, w: Week, overtime: Boolean, nightShift: Boolean, seasonal: Boolean): Pay {\n    checkContract(e)\n    if (!overtime) {\n        checkWeeklyCap(e)\n    }\n    val cal = if (overtime) {\n        WorkCalendar.workshop()\n    } else if (seasonal) {\n        WorkCalendar.peak()\n    } else {\n        WorkCalendar.standard()\n    }\n    val hours = cal.hoursWorked(e)\n    var rate = e.baseRate\n    if (overtime) {\n        rate *= if (nightShift) 2.0 else 1.5\n    }\n    if (seasonal && !overtime) {\n        rate *= 1.1\n    }\n    if (nightShift && !overtime) {\n        rate += 0.8\n    }\n    return Pay(e.id, w, round(hours * rate), if (overtime) \"OT\" else \"REG\")\n}"
+          },
+          "typescript": {
+            "file": "payCalculator.ts",
+            "path": "day11/typescript/src/payCalculator.ts",
+            "from": 9,
+            "to": 31,
+            "code": "computePay(e: Elf, w: Week, overtime: boolean, nightShift: boolean, seasonal: boolean): Pay {\n  this.checkContract(e);\n  if (!overtime) {\n    this.checkWeeklyCap(e);\n  }\n  const cal = overtime\n    ? WorkCalendar.workshop()\n    : seasonal\n      ? WorkCalendar.peak()\n      : WorkCalendar.standard();\n  const hours = cal.hoursWorked(e);\n  let rate = e.baseRate;\n  if (overtime) {\n    rate *= nightShift ? 2.0 : 1.5;\n  }\n  if (seasonal && !overtime) {\n    rate *= 1.1;\n  }\n  if (nightShift && !overtime) {\n    rate += 0.8;\n  }\n  return { elfId: e.id, week: w, amount: this.round(hours * rate), kind: overtime ? \"OT\" : \"REG\" };\n}"
+          },
+          "python": {
+            "file": "pay_calculator.py",
+            "path": "day11/python/src/elf_payroll/pay_calculator.py",
+            "from": 10,
+            "to": 27,
+            "code": "def compute_pay(self, e: Elf, w: Week, overtime: bool, night_shift: bool, seasonal: bool) -> Pay:\n    self._check_contract(e)\n    if not overtime:\n        self._check_weekly_cap(e)\n    cal = (\n        WorkCalendar.workshop()\n        if overtime\n        else (WorkCalendar.peak() if seasonal else WorkCalendar.standard())\n    )\n    hours = cal.hours_worked(e)\n    rate = e.base_rate\n    if overtime:\n        rate *= 2.0 if night_shift else 1.5\n    if seasonal and not overtime:\n        rate *= 1.1\n    if night_shift and not overtime:\n        rate += 0.8\n    return Pay(e.id, w, self._round(hours * rate), \"OT\" if overtime else \"REG\")"
+          },
+          "rust": {
+            "file": "pay_calculator.rs",
+            "path": "day11/rust/src/pay_calculator.rs",
+            "from": 12,
+            "to": 48,
+            "code": "pub fn compute_pay(\n    &self,\n    e: &Elf,\n    w: &Week,\n    overtime: bool,\n    night_shift: bool,\n    seasonal: bool,\n) -> Result<Pay, String> {\n    self.check_contract(e)?;\n    if !overtime {\n        self.check_weekly_cap(e)?;\n    }\n    let cal = if overtime {\n        WorkCalendar::workshop()\n    } else if seasonal {\n        WorkCalendar::peak()\n    } else {\n        WorkCalendar::standard()\n    };\n    let hours = cal.hours_worked(e);\n    let mut rate = e.base_rate;\n    if overtime {\n        rate *= if night_shift { 2.0 } else { 1.5 };\n    }\n    if seasonal && !overtime {\n        rate *= 1.1;\n    }\n    if night_shift && !overtime {\n        rate += 0.8;\n    }\n    Ok(Pay {\n        elf_id: e.id.clone(),\n        week: *w,\n        amount: self.round(hours * rate),\n        kind: if overtime { \"OT\" } else { \"REG\" },\n    })\n}"
+          },
+          "scala": {
+            "file": "PayCalculator.scala",
+            "path": "day11/scala/src/main/scala/christmastown/payroll/PayCalculator.scala",
+            "from": 7,
+            "to": 19,
+            "code": "def computePay(e: Elf, w: Week, overtime: Boolean, nightShift: Boolean, seasonal: Boolean): Pay =\n  checkContract(e)\n  if !overtime then checkWeeklyCap(e)\n  val cal =\n    if overtime then WorkCalendar.workshop()\n    else if seasonal then WorkCalendar.peak()\n    else WorkCalendar.standard()\n  val hours = cal.hoursWorked(e)\n  var rate = e.baseRate\n  if overtime then rate *= (if nightShift then 2.0 else 1.5)\n  if seasonal && !overtime then rate *= 1.1\n  if nightShift && !overtime then rate += 0.8\n  Pay(e.id, w, round(hours * rate), if overtime then \"OT\" else \"REG\")"
+          }
+        }
+      }
     }
   ]
 }
