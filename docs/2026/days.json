@@ -1540,7 +1540,7 @@
     },
     {
       "day": 10,
-      "status": "challenge",
+      "status": "solution",
       "restores": "s5",
       "mode": "without-ai",
       "title": {
