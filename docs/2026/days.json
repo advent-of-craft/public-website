@@ -1818,6 +1818,147 @@
           }
         }
       }
+    },
+    {
+      "day": 12,
+      "status": "challenge",
+      "mode": "free",
+      "title": {
+        "en": "Santa's Workshop Credit Bureau",
+        "fr": "Le bureau de crédit de l'atelier du Père Noël"
+      },
+      "mission": {
+        "en": "fix the bureau's decisions",
+        "fr": "corrigez les décisions du bureau"
+      },
+      "hook": {
+        "en": "When the tests are green, which changes did the bureau actually need?",
+        "fr": "Une fois les tests au vert, quels changements étaient vraiment nécessaires ?"
+      },
+      "goal": {
+        "en": "Add probation and explain budget caps in one TDD mode.",
+        "fr": "Ajoutez la période d'essai et expliquez les plafonds en TDD."
+      },
+      "lesson": {
+        "en": "Let one failing test set the scope of the next change, whoever writes the code.",
+        "fr": "Laissez un test rouge délimiter le prochain changement, que vous écriviez le code ou que votre agent s'en charge."
+      },
+      "summary": {
+        "en": "After a failed AI automation experiment, the workshop rehired elves who had left. They kept their old delivery record, but their years of service went back to zero. Santa wants them to prove themselves first. Then a letter arrived: some elves asked for 350, got 200, and nobody told them why.",
+        "fr": "Après l'échec de l'automatisation par l'IA, l'atelier a réembauché des lutins. Ils gardent leur historique de livraisons, mais leur ancienneté repart de zéro. Le Père Noël veut qu'ils fassent d'abord leurs preuves. Une lettre lui apprend aussi que des lutins ont demandé 350, reçu 200, et que personne ne leur a dit pourquoi."
+      },
+      "categories": [
+        {
+          "en": "AI Mindset",
+          "fr": "AI Mindset"
+        },
+        {
+          "en": "Testing",
+          "fr": "Testing"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 24 LTS (npm)",
+            "run": [
+              "npm ci",
+              "npm test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+, pip",
+            "run": [
+              "python -m venv .venv",
+              "python -m pip install -e \".[dev]\"",
+              "python -m pytest"
+            ]
+          },
+          "rust": {
+            "requires": "stable Rust (2024 edition), Cargo",
+            "run": [
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt 2.x",
+            "run": [
+              "sbt test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "CreditBureau.java",
+            "path": "day12/java/src/main/java/com/christmastown/creditbureau/CreditBureau.java",
+            "from": 24,
+            "to": 33,
+            "code": "String riskLevel;\nif (performanceScore >= 0.8 && request.requestedBudget().compareTo(MAX_BUDGET_FOR_LOW_RISK) <= 0) {\n    riskLevel = \"LOW\";\n} else {\n    if (performanceScore >= 0.5) {\n        riskLevel = \"MEDIUM\";\n    } else {\n        riskLevel = \"HIGH\";\n    }\n}"
+          },
+          "csharp": {
+            "file": "CreditBureau.cs",
+            "path": "day12/csharp/src/SantasWorkshopCreditBureau/CreditBureau.cs",
+            "from": 41,
+            "to": 52,
+            "code": "string? riskLevel;\nif (performanceScore >= 0.8 && request.RequestedBudget <= MaxBudgetForLowRisk)\n    riskLevel = \"LOW\";\nelse\n{\n    if (performanceScore >= 0.5)\n        riskLevel = \"MEDIUM\";\n    else\n    {\n        riskLevel = \"HIGH\";\n    }\n}"
+          },
+          "kotlin": {
+            "file": "CreditBureau.kt",
+            "path": "day12/kotlin/src/main/kotlin/com/christmastown/creditbureau/CreditBureau.kt",
+            "from": 32,
+            "to": 41,
+            "code": "var riskLevel: String?\nif (performanceScore >= 0.8 && request.requestedBudget <= MAX_BUDGET_FOR_LOW_RISK) {\n    riskLevel = \"LOW\"\n} else {\n    if (performanceScore >= 0.5) {\n        riskLevel = \"MEDIUM\"\n    } else {\n        riskLevel = \"HIGH\"\n    }\n}"
+          },
+          "typescript": {
+            "file": "creditBureau.ts",
+            "path": "day12/typescript/src/creditBureau.ts",
+            "from": 38,
+            "to": 47,
+            "code": "let riskLevel: string;\nif (performanceScore >= 0.8 && request.requestedBudget.lte(MAX_BUDGET_FOR_LOW_RISK)) {\n    riskLevel = \"LOW\";\n} else {\n    if (performanceScore >= 0.5) {\n        riskLevel = \"MEDIUM\";\n    } else {\n        riskLevel = \"HIGH\";\n    }\n}"
+          },
+          "python": {
+            "file": "credit_bureau.py",
+            "path": "day12/python/src/credit_bureau.py",
+            "from": 46,
+            "to": 52,
+            "code": "if performance_score >= 0.8 and request.requested_budget <= MAX_BUDGET_FOR_LOW_RISK:\n    risk_level = \"LOW\"\nelse:\n    if performance_score >= 0.5:\n        risk_level = \"MEDIUM\"\n    else:\n        risk_level = \"HIGH\""
+          },
+          "rust": {
+            "file": "lib.rs",
+            "path": "day12/rust/src/lib.rs",
+            "from": 59,
+            "to": 68,
+            "code": "let risk_level: &str;\nif performance_score >= 0.8 && request.requested_budget <= MAX_BUDGET_FOR_LOW_RISK {\n    risk_level = \"LOW\";\n} else {\n    if performance_score >= 0.5 {\n        risk_level = \"MEDIUM\";\n    } else {\n        risk_level = \"HIGH\";\n    }\n}"
+          },
+          "scala": {
+            "file": "CreditBureau.scala",
+            "path": "day12/scala/src/main/scala/christmastown/creditbureau/CreditBureau.scala",
+            "from": 34,
+            "to": 38,
+            "code": "var riskLevel: String = null\nif performanceScore >= 0.8 && request.requestedBudget <= MaxBudgetForLowRisk then riskLevel = \"LOW\"\nelse\n  if performanceScore >= 0.5 then riskLevel = \"MEDIUM\"\n  else riskLevel = \"HIGH\""
+          }
+        }
+      }
     }
   ]
 }
