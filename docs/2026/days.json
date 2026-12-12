@@ -1959,6 +1959,147 @@
           }
         }
       }
+    },
+    {
+      "day": 13,
+      "status": "challenge",
+      "mode": "with-ai",
+      "title": {
+        "en": "Can Dasher Fly Again?",
+        "fr": "Dasher peut-il repartir ?"
+      },
+      "mission": {
+        "en": "compare the reviews, then decide",
+        "fr": "comparez les revues, puis tranchez"
+      },
+      "hook": {
+        "en": "The checks are green. What do you learn when you compare your review with an agent's?",
+        "fr": "Les checks sont verts. Que découvrez-vous en comparant votre revue à celle d'un agent ?"
+      },
+      "goal": {
+        "en": "Compare your review with an agent's and make the merge decision.",
+        "fr": "Comparez les deux revues et décidez si la PR peut être mergée."
+      },
+      "lesson": {
+        "en": "Judge review findings against what the ticket asks and what the code actually does.",
+        "fr": "Évaluez les constats de la revue au regard du ticket et du comportement réel du code."
+      },
+      "summary": {
+        "en": "Dasher flew 9 hours on a test tour, then was harnessed again for the next one. SonnyOat opened a pull request for the rest rule, written with an agent. The checks are green. Before merging, Alberon wants to see what your review and the agent's bring to the decision.",
+        "fr": "Dasher a volé 9 heures lors d'une tournée d'essai, puis a été attelé de nouveau pour la suivante. SonnyOat a ouvert une pull request pour ajouter la règle de repos, écrite avec un agent. Les checks sont verts. Avant de merger, Alberon veut voir ce que votre revue et celle d'un agent apportent à la décision."
+      },
+      "categories": [
+        {
+          "en": "AI Mindset",
+          "fr": "AI Mindset"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+, git",
+            "run": [
+              "git switch feat/sleigh-42-java",
+              "git diff main...feat/sleigh-42-java"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK, git",
+            "run": [
+              "git switch feat/sleigh-42-csharp",
+              "git diff main...feat/sleigh-42-csharp"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+, git",
+            "run": [
+              "git switch feat/sleigh-42-kotlin",
+              "git diff main...feat/sleigh-42-kotlin"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 22+, git",
+            "run": [
+              "git switch feat/sleigh-42-typescript",
+              "git diff main...feat/sleigh-42-typescript"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+, git",
+            "run": [
+              "git switch feat/sleigh-42-python",
+              "git diff main...feat/sleigh-42-python"
+            ]
+          },
+          "rust": {
+            "requires": "Rust stable (edition 2024), git",
+            "run": [
+              "git switch feat/sleigh-42-rust",
+              "git diff main...feat/sleigh-42-rust"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt (the project pins sbt 2.1.1), git",
+            "run": [
+              "git switch feat/sleigh-42-scala",
+              "git diff main...feat/sleigh-42-scala"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "ReindeerFitness.java",
+            "path": "day13/java/src/main/java/com/christmastown/sleighteam/ReindeerFitness.java",
+            "from": 3,
+            "to": 8,
+            "code": "public class ReindeerFitness {\n\n    public boolean canFly(Reindeer r) {\n        return r.healthy();\n    }\n}"
+          },
+          "csharp": {
+            "file": "ReindeerFitness.cs",
+            "path": "day13/csharp/src/SleighTeam/ReindeerFitness.cs",
+            "from": 3,
+            "to": 6,
+            "code": "public class ReindeerFitness\n{\n    public bool CanFly(Reindeer r) => r.Healthy;\n}"
+          },
+          "kotlin": {
+            "file": "ReindeerFitness.kt",
+            "path": "day13/kotlin/src/main/kotlin/com/christmastown/sleighteam/ReindeerFitness.kt",
+            "from": 3,
+            "to": 5,
+            "code": "class ReindeerFitness {\n    fun canFly(r: Reindeer): Boolean = r.healthy\n}"
+          },
+          "typescript": {
+            "file": "reindeerFitness.ts",
+            "path": "day13/typescript/src/reindeerFitness.ts",
+            "from": 3,
+            "to": 7,
+            "code": "export class ReindeerFitness {\n  canFly(r: Reindeer): boolean {\n    return r.healthy;\n  }\n}"
+          },
+          "python": {
+            "file": "fitness.py",
+            "path": "day13/python/src/sleigh_team/fitness.py",
+            "from": 4,
+            "to": 6,
+            "code": "class ReindeerFitness:\n    def can_fly(self, r: Reindeer) -> bool:\n        return r.healthy"
+          },
+          "rust": {
+            "file": "fitness.rs",
+            "path": "day13/rust/src/fitness.rs",
+            "from": 3,
+            "to": 9,
+            "code": "pub struct ReindeerFitness;\n\nimpl ReindeerFitness {\n    pub fn can_fly(&self, r: &Reindeer) -> bool {\n        r.healthy\n    }\n}"
+          },
+          "scala": {
+            "file": "ReindeerFitness.scala",
+            "path": "day13/scala/src/main/scala/christmastown/sleighteam/ReindeerFitness.scala",
+            "from": 3,
+            "to": 4,
+            "code": "class ReindeerFitness:\n  def canFly(r: Reindeer): Boolean = r.healthy"
+          }
+        }
+      }
     }
   ]
 }
