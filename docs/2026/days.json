@@ -2100,6 +2100,147 @@
           }
         }
       }
+    },
+    {
+      "day": 14,
+      "status": "challenge",
+      "restores": "s5",
+      "mode": "free",
+      "title": {
+        "en": "Reindeer Scheduling Service",
+        "fr": "Le planificateur des rennes"
+      },
+      "mission": {
+        "en": "simplify the code and tests",
+        "fr": "simplifiez le code et les tests"
+      },
+      "hook": {
+        "en": "Can you simplify the code and tests without changing the order of the reindeer?",
+        "fr": "Pouvez-vous simplifier le code et les tests sans changer l'ordre des rennes ?"
+      },
+      "goal": {
+        "en": "Simplify the code and tests without changing tonight's formation.",
+        "fr": "Simplifiez le code et les tests sans changer la formation."
+      },
+      "lesson": {
+        "en": "YAGNI: Can the next elf find each rule in your code and tests on their first day?",
+        "fr": "YAGNI : le prochain elfe pourra-t-il retrouver chaque règle dans votre code et vos tests dès son premier jour ?"
+      },
+      "summary": {
+        "en": "Alberon has invited the stable master to check the reindeer formation. Alberon: \"Look at this. Every pattern in the book, just to sort nine reindeer.\" The stable master: \"But otherwise, it works?\" Alberon: \"It works. Until someone has to change it.\"",
+        "fr": "Alberon a invité le maître d'écurie à vérifier la formation des rennes. Alberon : « Regardez-moi ça. Tout le catalogue des patterns, juste pour trier neuf rennes. » Le maître d'écurie : « Mais ça marche sinon ? » Alberon : « Ça marche. Jusqu'au jour où il faut le changer. »"
+      },
+      "categories": [
+        {
+          "en": "Refactoring",
+          "fr": "Refactoring"
+        },
+        {
+          "en": "Design",
+          "fr": "Design"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 22.18+ (npm)",
+            "run": [
+              "npm install",
+              "npm test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+, pip",
+            "run": [
+              "python -m pip install -e \".[dev]\"",
+              "python -m pytest"
+            ]
+          },
+          "rust": {
+            "requires": "Rust 1.85+, Cargo",
+            "run": [
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt",
+            "run": [
+              "sbt test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "ReindeerBuilderTest.java",
+            "path": "day14/java/src/test/java/com/christmastown/scheduling/ReindeerBuilderTest.java",
+            "from": 13,
+            "to": 25,
+            "code": "@Test\nvoid shouldBuildReindeerWithIdentifier() {\n    Reindeer reindeer = ReindeerBuilder.aReindeer()\n            .withIdentifier(\"R-001\").withName(\"Dasher\").withSpeedRating(42.5).build();\n    assertEquals(\"R-001\", reindeer.getIdentifier());\n}\n\n@Test\nvoid shouldBuildReindeerWithName() {\n    Reindeer reindeer = ReindeerBuilder.aReindeer()\n            .withIdentifier(\"R-001\").withName(\"Dasher\").withSpeedRating(42.5).build();\n    assertEquals(\"Dasher\", reindeer.getName());\n}"
+          },
+          "csharp": {
+            "file": "ReindeerBuilderTests.cs",
+            "path": "day14/csharp/tests/ReindeerScheduling.Tests/ReindeerBuilderTests.cs",
+            "from": 5,
+            "to": 19,
+            "code": "[Fact]\npublic void ShouldBuildReindeerWithIdentifier()\n{\n    var reindeer = ReindeerBuilder.AReindeer()\n        .WithIdentifier(\"R-001\").WithName(\"Dasher\").WithSpeedRating(42.5).Build();\n    Assert.Equal(\"R-001\", reindeer.Identifier);\n}\n\n[Fact]\npublic void ShouldBuildReindeerWithName()\n{\n    var reindeer = ReindeerBuilder.AReindeer()\n        .WithIdentifier(\"R-001\").WithName(\"Dasher\").WithSpeedRating(42.5).Build();\n    Assert.Equal(\"Dasher\", reindeer.Name);\n}"
+          },
+          "kotlin": {
+            "file": "ReindeerBuilderTest.kt",
+            "path": "day14/kotlin/src/test/kotlin/com/christmastown/scheduling/ReindeerBuilderTest.kt",
+            "from": 12,
+            "to": 24,
+            "code": "@Test\nfun shouldBuildReindeerWithIdentifier() {\n    val reindeer = ReindeerBuilder.aReindeer()\n        .withIdentifier(\"R-001\").withName(\"Dasher\").withSpeedRating(42.5).build()\n    assertEquals(\"R-001\", reindeer.identifier)\n}\n\n@Test\nfun shouldBuildReindeerWithName() {\n    val reindeer = ReindeerBuilder.aReindeer()\n        .withIdentifier(\"R-001\").withName(\"Dasher\").withSpeedRating(42.5).build()\n    assertEquals(\"Dasher\", reindeer.name)\n}"
+          },
+          "typescript": {
+            "file": "reindeerBuilder.test.ts",
+            "path": "day14/typescript/test/reindeerBuilder.test.ts",
+            "from": 6,
+            "to": 16,
+            "code": "it('should build reindeer with identifier', () => {\n  const reindeer = ReindeerBuilder.aReindeer()\n    .withIdentifier('R-001').withName('Dasher').withSpeedRating(42.5).build();\n  expect(reindeer.identifier).toBe('R-001');\n});\n\nit('should build reindeer with name', () => {\n  const reindeer = ReindeerBuilder.aReindeer()\n    .withIdentifier('R-001').withName('Dasher').withSpeedRating(42.5).build();\n  expect(reindeer.name).toBe('Dasher');\n});"
+          },
+          "python": {
+            "file": "test_reindeer_builder.py",
+            "path": "day14/python/tests/test_reindeer_builder.py",
+            "from": 7,
+            "to": 14,
+            "code": "def test_should_build_reindeer_with_identifier():\n    reindeer = ReindeerBuilder.a_reindeer().with_identifier(\"R-001\").with_name(\"Dasher\").with_speed_rating(42.5).build()\n    assert reindeer.identifier == \"R-001\"\n\n\ndef test_should_build_reindeer_with_name():\n    reindeer = ReindeerBuilder.a_reindeer().with_identifier(\"R-001\").with_name(\"Dasher\").with_speed_rating(42.5).build()\n    assert reindeer.name == \"Dasher\""
+          },
+          "rust": {
+            "file": "reindeer_builder.rs",
+            "path": "day14/rust/tests/reindeer_builder.rs",
+            "from": 4,
+            "to": 16,
+            "code": "#[test]\nfn should_build_reindeer_with_identifier() {\n    let reindeer = ReindeerBuilder::a_reindeer()\n        .with_identifier(\"R-001\").with_name(\"Dasher\").with_speed_rating(42.5).build().unwrap();\n    assert_eq!(reindeer.identifier(), \"R-001\");\n}\n\n#[test]\nfn should_build_reindeer_with_name() {\n    let reindeer = ReindeerBuilder::a_reindeer()\n        .with_identifier(\"R-001\").with_name(\"Dasher\").with_speed_rating(42.5).build().unwrap();\n    assert_eq!(reindeer.name(), \"Dasher\");\n}"
+          },
+          "scala": {
+            "file": "ReindeerBuilderSuite.scala",
+            "path": "day14/scala/src/test/scala/christmastown/scheduling/ReindeerBuilderSuite.scala",
+            "from": 5,
+            "to": 13,
+            "code": "test(\"should build reindeer with identifier\") {\n  val reindeer = ReindeerBuilder.aReindeer().withIdentifier(\"R-001\").withName(\"Dasher\").withSpeedRating(42.5).build()\n  assertEquals(reindeer.identifier, \"R-001\")\n}\n\ntest(\"should build reindeer with name\") {\n  val reindeer = ReindeerBuilder.aReindeer().withIdentifier(\"R-001\").withName(\"Dasher\").withSpeedRating(42.5).build()\n  assertEquals(reindeer.name, \"Dasher\")\n}"
+          }
+        }
+      }
     }
   ]
 }
