@@ -2241,6 +2241,117 @@
           }
         }
       }
+    },
+    {
+      "day": 15,
+      "status": "challenge",
+      "restores": "water-network",
+      "mode": "free",
+      "title": {
+        "en": "The valve in the wrong place",
+        "fr": "La vanne au mauvais endroit"
+      },
+      "mission": {
+        "en": "trace the water distribution",
+        "fr": "suivez le trajet de l’eau"
+      },
+      "hook": {
+        "en": "When the water system changes, what should remain clear?",
+        "fr": "Quand le réseau change, que doit-on comprendre du service ?"
+      },
+      "goal": {
+        "en": "Trace the HTTP-to-adapter flow and propose a test for the priority rule.",
+        "fr": "Tracez le flux et proposez un test pour protéger la priorité métier."
+      },
+      "lesson": {
+        "en": "An unclear port contract can let an adapter decide a business rule implicitly.",
+        "fr": "Un contrat de port imprécis peut laisser un adaptateur décider implicitement d’une règle métier."
+      },
+      "summary": {
+        "en": "After AI-run systems damaged Xmas Town, water is rationed. The distribution service works: it allocates water, operates valves, and updates the dashboard. Alberon’s priority is clear: the network repair workshop comes before non-essential uses. Follow the request through the system and propose an architecture that protects the rule.",
+        "fr": "Après les dégâts des systèmes pilotés par l’IA, Xmas Town rationne l’eau. Le service fonctionne : il répartit l’eau, commande les vannes et prévient le tableau de bord. La priorité d’Alberon est claire : l’atelier qui répare le réseau passe avant les usages non essentiels. Suivez la requête et proposez une architecture qui protège la règle."
+      },
+      "categories": [
+        {
+          "en": "Design",
+          "fr": "Design"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test XmasTown.sln"
+            ]
+          },
+          "java": {
+            "requires": "JDK 21, Maven 3.9+",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.12+, uv",
+            "run": [
+              "uv sync",
+              "uv run pytest"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 24+, npm",
+            "run": [
+              "npm ci",
+              "npm test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "csharp": {
+            "file": "DistributeWaterService.cs",
+            "path": "day15/csharp/src/XmasTown.Application/DistributeWaterService.cs",
+            "from": 15,
+            "to": 22,
+            "code": "var candidates = await zones.ListDemandingZonesAsync(cancellationToken);\nvar allocations = DistributionRule.Plan(candidates, request.AvailableLitres);\n\nawait zones.SaveAllocationsAsync(allocations, cancellationToken);\nawait valves.ApplyAsync(allocations, cancellationToken);\nawait dashboard.NotifyAsync(allocations, cancellationToken);\n\nreturn allocations;"
+          },
+          "java": {
+            "file": "DistributeWaterService.java",
+            "path": "day15/java/src/main/java/town/xmas/application/DistributeWaterService.java",
+            "from": 31,
+            "to": 37,
+            "code": "var candidates = zones.listDemandingZones();\nvar allocations = DistributionRule.plan(candidates, request.availableLitres());\n\nzones.saveAllocations(allocations);\nvalves.apply(allocations);\ndashboard.notifyDashboard(allocations);\nreturn allocations;"
+          },
+          "kotlin": {
+            "file": "DistributeWaterService.kt",
+            "path": "day15/kotlin/src/main/kotlin/town/xmas/application/DistributeWaterService.kt",
+            "from": 18,
+            "to": 24,
+            "code": "val candidates = zones.listDemandingZones()\nval allocations = DistributionRule.plan(candidates, request.availableLitres)\n\nzones.saveAllocations(allocations)\nvalves.apply(allocations)\ndashboard.notifyDashboard(allocations)\nreturn allocations"
+          },
+          "python": {
+            "file": "distribute_water_service.py",
+            "path": "day15/python/town_xmas/application/distribute_water_service.py",
+            "from": 24,
+            "to": 30,
+            "code": "candidates = self._zones.list_demanding_zones()\nallocations = plan(candidates, request.available_litres)\n\nself._zones.save_allocations(allocations)\nself._valves.apply(allocations)\nself._dashboard.notify_dashboard(allocations)\nreturn allocations"
+          },
+          "typescript": {
+            "file": "distributeWaterService.ts",
+            "path": "day15/typescript/src/application/distributeWaterService.ts",
+            "from": 16,
+            "to": 22,
+            "code": "const candidates = this.zones.listDemandingZones();\nconst allocations = DistributionRule.plan(candidates, request.availableLitres);\n\nthis.zones.saveAllocations(allocations);\nthis.valves.apply(allocations);\nthis.dashboard.notifyDashboard(allocations);\nreturn allocations;"
+          }
+        }
+      }
     }
   ]
 }
