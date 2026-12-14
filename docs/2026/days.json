@@ -1962,7 +1962,7 @@
     },
     {
       "day": 13,
-      "status": "challenge",
+      "status": "solution",
       "mode": "with-ai",
       "title": {
         "en": "Can Dasher Fly Again?",
