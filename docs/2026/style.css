@@ -33,6 +33,7 @@
   --tag-green: #4DB86A;
   --tag-yellow: #EEE069;
   --tag-orange: #FF9B5E;
+  --tag-violet: #C792EA;
   /* A raised surface: --teal-06 over --bg-page, a little transparent so the artwork shows at the edges */
   --panel: rgb(14 22 25 / .95);
 
@@ -253,6 +254,7 @@ a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: rg
 .tag.pink { color: var(--tag-pink); }
 .tag.yellow { color: var(--tag-yellow); }
 .tag.orange { color: var(--tag-orange); }
+.tag.violet { color: var(--tag-violet); }
 .tag.plain { background: transparent; border-color: var(--teal-35); }
 .today .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
 

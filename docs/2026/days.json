@@ -2352,6 +2352,147 @@
           }
         }
       }
+    },
+    {
+      "day": 16,
+      "status": "challenge",
+      "restores": "payroll",
+      "mode": "with-ai",
+      "title": {
+        "en": "Elf Payroll, the union decides",
+        "fr": "La paie des elfes, le syndicat tranche"
+      },
+      "mission": {
+        "en": "keep the union's promises",
+        "fr": "tenir les promesses du syndicat"
+      },
+      "hook": {
+        "en": "The union reads scenarios, not code. Can your payroll keep its promises in words they can sign?",
+        "fr": "Le syndicat lit vos scénarios, pas votre code. Pourra-t-il vérifier que chaque article est respecté ?"
+      },
+      "goal": {
+        "en": "Ship the union's two new articles and prove them in readable scenarios",
+        "fr": "Livrer les deux nouveaux articles du syndicat et les prouver en scénarios lisibles"
+      },
+      "lesson": {
+        "en": "One rule, one home: in the scenarios, in the union's words, and in the code",
+        "fr": "Une règle, un seul endroit : dans les scénarios, avec les mots du syndicat, et dans le code"
+      },
+      "summary": {
+        "en": "After two days of meetings, Santa has signed the Christmas week agreement with the elves' union, and payslips go out on Friday. Alberon agreed a first scenario with Juniper Quill, the union's delegate, then left you the rest: the union wants to read its promises, not trust them. And no rule written three times: the articles come back every December.",
+        "fr": "Après deux jours de réunions, le Père Noël a signé l'accord de la semaine de Noël avec le syndicat des elfes, et les fiches de paie partent vendredi. Alberon a validé un premier scénario avec Juniper Quill, la déléguée du syndicat, puis vous a laissé le reste : le syndicat veut lire ses promesses, pas les croire. Et pas de règle écrite trois fois : les articles reviennent chaque décembre."
+      },
+      "categories": [
+        {
+          "en": "Testing",
+          "fr": "Testing"
+        },
+        {
+          "en": "Refactoring",
+          "fr": "Refactoring"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+",
+            "run": [
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 20+ (npm)",
+            "run": [
+              "npm install",
+              "npm test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+, pip",
+            "run": [
+              "python -m pip install -e \".[dev]\"",
+              "python -m pytest"
+            ]
+          },
+          "rust": {
+            "requires": "Rust stable (edition 2024), Cargo",
+            "run": [
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt",
+            "run": [
+              "sbt test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "christmas-week.feature",
+            "path": "day16/java/src/test/resources/acceptance/christmas-week.feature",
+            "from": 1,
+            "to": 9,
+            "code": "Feature: Christmas week pay, as promised to the union\n\n  Rule: Article 1, an elf on call in Christmas week is paid the on-call way, whatever run pays them\n\n    Scenario: A day elf on call is paid twice their rate for every hour logged\n      Given a day elf paid 14.00 an hour who logged 40 hours\n      And the elf is on call\n      When the standard run pays the elf for Christmas week\n      Then the elf is paid 1120.00 on call"
+          },
+          "csharp": {
+            "file": "ChristmasWeek.feature",
+            "path": "day16/csharp/tests/ElfPayroll.Acceptance/Features/ChristmasWeek.feature",
+            "from": 1,
+            "to": 9,
+            "code": "Feature: Christmas week pay, as promised to the union\n\n  Rule: Article 1, an elf on call in Christmas week is paid the on-call way, whatever run pays them\n\n    Scenario: A day elf on call is paid twice their rate for every hour logged\n      Given a day elf paid 14.00 an hour who logged 40 hours\n      And the elf is on call\n      When the standard run pays the elf for Christmas week\n      Then the elf is paid 1120.00 on call"
+          },
+          "kotlin": {
+            "file": "christmas-week.feature",
+            "path": "day16/kotlin/src/test/resources/acceptance/christmas-week.feature",
+            "from": 1,
+            "to": 9,
+            "code": "Feature: Christmas week pay, as promised to the union\n\n  Rule: Article 1, an elf on call in Christmas week is paid the on-call way, whatever run pays them\n\n    Scenario: A day elf on call is paid twice their rate for every hour logged\n      Given a day elf paid 14.00 an hour who logged 40 hours\n      And the elf is on call\n      When the standard run pays the elf for Christmas week\n      Then the elf is paid 1120.00 on call"
+          },
+          "typescript": {
+            "file": "christmas-week.feature",
+            "path": "day16/typescript/acceptance/christmas-week.feature",
+            "from": 1,
+            "to": 9,
+            "code": "Feature: Christmas week pay, as promised to the union\n\n  Rule: Article 1, an elf on call in Christmas week is paid the on-call way, whatever run pays them\n\n    Scenario: A day elf on call is paid twice their rate for every hour logged\n      Given a day elf paid 14.00 an hour who logged 40 hours\n      And the elf is on call\n      When the standard run pays the elf for Christmas week\n      Then the elf is paid 1120.00 on call"
+          },
+          "python": {
+            "file": "christmas-week.feature",
+            "path": "day16/python/tests/acceptance/christmas-week.feature",
+            "from": 1,
+            "to": 9,
+            "code": "Feature: Christmas week pay, as promised to the union\n\n  Rule: Article 1, an elf on call in Christmas week is paid the on-call way, whatever run pays them\n\n    Scenario: A day elf on call is paid twice their rate for every hour logged\n      Given a day elf paid 14.00 an hour who logged 40 hours\n      And the elf is on call\n      When the standard run pays the elf for Christmas week\n      Then the elf is paid 1120.00 on call"
+          },
+          "rust": {
+            "file": "christmas-week.feature",
+            "path": "day16/rust/tests/acceptance/christmas-week.feature",
+            "from": 1,
+            "to": 9,
+            "code": "Feature: Christmas week pay, as promised to the union\n\n  Rule: Article 1, an elf on call in Christmas week is paid the on-call way, whatever run pays them\n\n    Scenario: A day elf on call is paid twice their rate for every hour logged\n      Given a day elf paid 14.00 an hour who logged 40 hours\n      And the elf is on call\n      When the standard run pays the elf for Christmas week\n      Then the elf is paid 1120.00 on call"
+          },
+          "scala": {
+            "file": "christmas-week.feature",
+            "path": "day16/scala/src/test/resources/acceptance/christmas-week.feature",
+            "from": 1,
+            "to": 9,
+            "code": "Feature: Christmas week pay, as promised to the union\n\n  Rule: Article 1, an elf on call in Christmas week is paid the on-call way, whatever run pays them\n\n    Scenario: A day elf on call is paid twice their rate for every hour logged\n      Given a day elf paid 14.00 an hour who logged 40 hours\n      And the elf is on call\n      When the standard run pays the elf for Christmas week\n      Then the elf is paid 1120.00 on call"
+          }
+        }
+      }
     }
   ]
 }
