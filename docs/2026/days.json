@@ -230,8 +230,8 @@
       "side": "right",
       "revealed": false,
       "name": {
-        "en": "?",
-        "fr": "?"
+        "en": "Control Center",
+        "fr": "Centre de contrôle"
       }
     }
   ],
@@ -2490,6 +2490,125 @@
             "from": 1,
             "to": 9,
             "code": "Feature: Christmas week pay, as promised to the union\n\n  Rule: Article 1, an elf on call in Christmas week is paid the on-call way, whatever run pays them\n\n    Scenario: A day elf on call is paid twice their rate for every hour logged\n      Given a day elf paid 14.00 an hour who logged 40 hours\n      And the elf is on call\n      When the standard run pays the elf for Christmas week\n      Then the elf is paid 1120.00 on call"
+          }
+        }
+      }
+    },
+    {
+      "day": 17,
+      "status": "challenge",
+      "restores": "s6",
+      "mode": "with-ai",
+      "title": {
+        "en": "The Night Shift",
+        "fr": "La relève"
+      },
+      "mission": {
+        "en": "get Opustelius through the night",
+        "fr": "aidez Opustelius à tenir jusqu'au matin"
+      },
+      "hook": {
+        "en": "The pump alarm is back. Can Opustelius figure out why from your documentation alone?",
+        "fr": "L'alarme de la pompe est de retour. Votre documentation suffira-t-elle à Opustelius pour comprendre pourquoi ?"
+      },
+      "goal": {
+        "en": "Document the Watchmaker's rules, then help Opustelius make sense of five night reports.",
+        "fr": "Documentez les règles du Watchmaker, puis aidez Opustelius à comprendre cinq rapports de nuit."
+      },
+      "lesson": {
+        "en": "Reverse-engineer the rules behind a system and write them so a newcomer can find the one that explains what they see.",
+        "fr": "Retrouver les règles de fonctionnement d'un système et les documenter pour qu'un nouveau venu puisse identifier celle qui explique ce qu'il observe."
+      },
+      "summary": {
+        "en": "Alberon is away tonight. For the first time, Opustelius, an elf from the workshops, is filling in for him at the Control Center. The elves who built the Watchmaker are on strike. All Opustelius will have is what you leave him. Study the Watchmaker with your agent, then point him to the section of your documentation that explains each report.",
+        "fr": "Alberon est absent cette nuit. Pour la première fois, Opustelius, un elfe des ateliers, le remplace au Centre de contrôle. Les elfes qui ont construit le Watchmaker sont en grève. Opustelius ne pourra compter que sur ce que vous lui aurez laissé. Étudiez le Watchmaker avec votre agent, puis indiquez-lui, pour chaque rapport, la section de votre documentation qui en explique le contenu."
+      },
+      "categories": [
+        {
+          "en": "Agentic Engineering",
+          "fr": "Agentic Engineering"
+        },
+        {
+          "en": "Design",
+          "fr": "Design"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+",
+            "run": [
+              "mvn test",
+              "java -cp target/classes town.Replay watchmaker/leads.txt"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test",
+              "dotnet run --project watchmaker/src/Watchmaker -- watchmaker/leads.txt"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew test installDist",
+              "build/install/watchmaker/bin/watchmaker watchmaker/leads.txt"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 22+, npm",
+            "run": [
+              "npm install",
+              "npm test",
+              "npx tsx watchmaker/src/replay.ts watchmaker/leads.txt"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.12+, uv",
+            "run": [
+              "uv run pytest",
+              "uv run replay watchmaker/leads.txt"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "IncidentBook.java",
+            "path": "day17/java/watchmaker/src/main/java/town/history/IncidentBook.java",
+            "from": 20,
+            "to": 43,
+            "code": "public IncidentBook(StationRegistry registry) {\n    this.registry = registry;\n}\n\npublic void onOpening(Consumer<Alarm> listener) {\n    openings.add(listener);\n}\n\npublic void report(Station station, Level level, Instant at) {\n    Alarm alarm = current.get(station);\n    if (alarm == null) {\n        alarm = new Alarm(station, level, at);\n        ledger.add(alarm);\n        current.put(station, alarm);\n        for (var listener : openings) listener.accept(alarm);\n    } else {\n        alarm.raise(level, at);\n    }\n}\n\npublic void sign(Station station, Instant at) {\n    var hold = registry.profile(station).hold().orElse(Signature.STANDARD_HOLD);\n    open(station).ifPresent(alarm -> alarm.sign(new Signature(at, hold)));\n}"
+          },
+          "csharp": {
+            "file": "IncidentBook.cs",
+            "path": "day17/csharp/watchmaker/src/Watchmaker/History/IncidentBook.cs",
+            "from": 5,
+            "to": 30,
+            "code": "public sealed class IncidentBook(StationRegistry registry)\n{\n    private readonly Dictionary<Station, Alarm> _current = new();\n    private readonly List<Alarm> _ledger = [];\n    private readonly List<Action<Alarm>> _openings = [];\n\n    public void OnOpening(Action<Alarm> listener) => _openings.Add(listener);\n\n    public void Report(Station station, Level level, DateTimeOffset at)\n    {\n        if (_current.TryGetValue(station, out var alarm))\n        {\n            alarm.Raise(level, at);\n            return;\n        }\n        alarm = new Alarm(station, level, at);\n        _ledger.Add(alarm);\n        _current[station] = alarm;\n        foreach (var listener in _openings) listener(alarm);\n    }\n\n    public void Sign(Station station, DateTimeOffset at)\n    {\n        var hold = registry.Profile(station).Hold ?? Signature.StandardHold;\n        Open(station)?.Sign(new Signature(at, hold));\n    }"
+          },
+          "kotlin": {
+            "file": "IncidentBook.kt",
+            "path": "day17/kotlin/watchmaker/src/main/kotlin/town/history/IncidentBook.kt",
+            "from": 8,
+            "to": 32,
+            "code": "class IncidentBook(private val registry: StationRegistry) {\n    private val current = EnumMap<Station, Alarm>(Station::class.java)\n    private val entries = mutableListOf<Alarm>()\n    private val openings = mutableListOf<(Alarm) -> Unit>()\n\n    fun onOpening(listener: (Alarm) -> Unit) {\n        openings += listener\n    }\n\n    fun report(station: Station, level: Level, at: Instant) {\n        val alarm = current[station]\n        if (alarm == null) {\n            val opened = Alarm(station, level, at)\n            entries += opened\n            current[station] = opened\n            openings.forEach { it(opened) }\n        } else {\n            alarm.raise(level, at)\n        }\n    }\n\n    fun sign(station: Station, at: Instant) {\n        val hold = registry.profile(station).hold ?: Signature.STANDARD_HOLD\n        open(station)?.sign(Signature(at, hold))\n    }"
+          },
+          "typescript": {
+            "file": "incident-book.ts",
+            "path": "day17/typescript/watchmaker/src/history/incident-book.ts",
+            "from": 12,
+            "to": 33,
+            "code": "constructor(private readonly registry: StationRegistry) {}\n\nonOpening(listener: (alarm: Alarm) => void): void {\n  this.openings.push(listener);\n}\n\nreport(station: Station, level: Level, at: Date): void {\n  const alarm = this.current.get(station);\n  if (alarm === undefined) {\n    const opened = new Alarm(station, level, at);\n    this.entries.push(opened);\n    this.current.set(station, opened);\n    for (const listener of this.openings) listener(opened);\n  } else {\n    alarm.raise(level, at);\n  }\n}\n\nsign(station: Station, at: Date): void {\n  const hold = this.registry.profile(station).holdMs ?? STANDARD_HOLD_MS;\n  this.open(station)?.sign(new Signature(at, hold));\n}"
+          },
+          "python": {
+            "file": "incident_book.py",
+            "path": "day17/python/watchmaker/src/town/history/incident_book.py",
+            "from": 12,
+            "to": 36,
+            "code": "def __init__(self, registry: StationRegistry):\n    self._registry = registry\n    self._current: dict[Station, Alarm] = {}\n    self._ledger: list[Alarm] = []\n    self._openings: list[Callable[[Alarm], None]] = []\n\ndef on_opening(self, listener: Callable[[Alarm], None]) -> None:\n    self._openings.append(listener)\n\ndef report(self, station: Station, level: Level, at: datetime) -> None:\n    alarm = self._current.get(station)\n    if alarm is None:\n        alarm = Alarm(station, level, at)\n        self._ledger.append(alarm)\n        self._current[station] = alarm\n        for listener in self._openings:\n            listener(alarm)\n    else:\n        alarm.raise_to(level, at)\n\ndef sign(self, station: Station, at: datetime) -> None:\n    hold = self._registry.profile(station).hold or STANDARD_HOLD\n    alarm = self.open(station)\n    if alarm is not None:\n        alarm.sign(Signature(at, hold))"
           }
         }
       }
