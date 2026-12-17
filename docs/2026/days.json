@@ -2613,6 +2613,156 @@
           }
         }
       }
+    },
+    {
+      "day": 18,
+      "status": "challenge",
+      "restores": "s5",
+      "mode": "free",
+      "title": {
+        "en": "Tidy the Chimney Registry",
+        "fr": "Faire le ménage dans le registre des cheminées"
+      },
+      "mission": {
+        "en": "tidy the chimney registry",
+        "fr": "faire le ménage dans le registre des cheminées"
+      },
+      "hook": {
+        "en": "Last night, an agent deleted thousands of chimneys. Alberon spent the night restoring them. Who's on duty tonight?",
+        "fr": "Un agent a supprimé des milliers de cheminées. Alberon a passé la nuit à les restaurer. À qui le tour ?"
+      },
+      "goal": {
+        "en": "Remove the real duplicates before tonight's run",
+        "fr": "Supprimer les vrais doublons avant la tournée"
+      },
+      "lesson": {
+        "en": "Before you apply a rule, check what would disappear and how you'd get it back.",
+        "fr": "Avant d'appliquer une règle, vérifiez ce qui disparaîtrait et comment vous pourriez le récupérer."
+      },
+      "summary": {
+        "en": "Tonight's sleigh routes depend on the Chimney Registry. Last night, someone asked an agent to \"optimize\" it. It deleted thousands of real chimneys. Alberon spent the night restoring them. This morning, the same ticket is back on his desk. He hands it to you.",
+        "fr": "Les tournées du traîneau de ce soir dépendent du registre des cheminées. Un agent chargé de l’« optimiser » a supprimé des milliers de vraies cheminées. Alberon a passé la nuit à les restaurer. Ce matin, le même ticket est de retour sur son bureau. Il vous le confie."
+      },
+      "categories": [
+        {
+          "en": "AI Mindset",
+          "fr": "AI Mindset"
+        },
+        {
+          "en": "Testing",
+          "fr": "Testing"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+",
+            "run": [
+              "mvn -q package -DskipTests",
+              "java -jar target/chimney-registry.jar seed",
+              "mvn test"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet build",
+              "dotnet run --project src/ChimneyRegistry -- seed",
+              "dotnet test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew -q run --args=\"seed\"",
+              "./gradlew test"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 24+, npm",
+            "run": [
+              "npm install",
+              "node registry.ts seed",
+              "npm test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+",
+            "run": [
+              "pip install -e \".[dev]\"",
+              "python registry.py seed",
+              "pytest"
+            ]
+          },
+          "rust": {
+            "requires": "Rust 1.88+, a C compiler",
+            "run": [
+              "cargo run -q -- seed",
+              "cargo test"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt 2",
+            "run": [
+              "sbt \"run seed\"",
+              "sbt test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "Tidy.java",
+            "path": "day18/java/src/main/java/com/christmastown/registry/Tidy.java",
+            "from": 140,
+            "to": 152,
+            "code": "static void applyTidy(Connection db, List<Integer> ids) throws SQLException {\n    try (var del = db.prepareStatement(\"DELETE FROM chimney WHERE id = ?\")) {\n        db.setAutoCommit(false);\n        for (int id : ids) {\n            del.setInt(1, id);\n            del.executeUpdate();\n        }\n        db.commit();\n    } finally {\n        db.setAutoCommit(true);\n    }\n    System.out.println(\"tidied \" + count(ids.size()) + \" chimneys\");\n}"
+          },
+          "csharp": {
+            "file": "Tidy.cs",
+            "path": "day18/csharp/src/ChimneyRegistry/Tidy.cs",
+            "from": 123,
+            "to": 136,
+            "code": "public static void ApplyTidy(SqliteConnection db, IReadOnlyList<long> ids)\n{\n    using var transaction = db.BeginTransaction();\n    using var delete = db.CreateCommand();\n    delete.CommandText = \"DELETE FROM chimney WHERE id = $id\";\n    var id = delete.Parameters.Add(\"$id\", SqliteType.Integer);\n    foreach (var planned in ids)\n    {\n        id.Value = planned;\n        delete.ExecuteNonQuery();\n    }\n    transaction.Commit();\n    Console.WriteLine($\"tidied {Count(ids.Count)} chimneys\");\n}"
+          },
+          "kotlin": {
+            "file": "Tidy.kt",
+            "path": "day18/kotlin/src/main/kotlin/com/christmastown/registry/Tidy.kt",
+            "from": 70,
+            "to": 80,
+            "code": "fun applyTidy(db: Connection, ids: List<Int>) {\n    db.transaction {\n        db.prepareStatement(\"DELETE FROM chimney WHERE id = ?\").use { delete ->\n            for (id in ids) {\n                delete.setInt(1, id)\n                delete.executeUpdate()\n            }\n        }\n    }\n    println(\"tidied ${count(ids.size)} chimneys\")\n}"
+          },
+          "typescript": {
+            "file": "tidy.ts",
+            "path": "day18/typescript/src/tidy.ts",
+            "from": 73,
+            "to": 79,
+            "code": "export function applyTidy(db: DatabaseSync, ids: number[]): void {\n  const del = db.prepare(\"DELETE FROM chimney WHERE id = ?\");\n  db.exec(\"BEGIN\");\n  for (const id of ids) del.run(id);\n  db.exec(\"COMMIT\");\n  console.log(`tidied ${count(ids.length)} chimneys`);\n}"
+          },
+          "python": {
+            "file": "tidy.py",
+            "path": "day18/python/chimney_registry/tidy.py",
+            "from": 76,
+            "to": 81,
+            "code": "def apply_tidy(db: sqlite3.Connection, ids: list[int]) -> None:\n    db.execute(\"BEGIN\")\n    for id in ids:\n        db.execute(\"DELETE FROM chimney WHERE id = ?\", (id,))\n    db.execute(\"COMMIT\")\n    print(f\"tidied {count(len(ids))} chimneys\")"
+          },
+          "rust": {
+            "file": "tidy.rs",
+            "path": "day18/rust/src/tidy.rs",
+            "from": 99,
+            "to": 110,
+            "code": "pub fn apply_tidy(db: &Connection, ids: &[i64]) -> rusqlite::Result<()> {\n    db.execute_batch(\"BEGIN\")?;\n    {\n        let mut delete = db.prepare(\"DELETE FROM chimney WHERE id = ?\")?;\n        for id in ids {\n            delete.execute(params![id])?;\n        }\n    }\n    db.execute_batch(\"COMMIT\")?;\n    println!(\"tidied {} chimneys\", count(ids.len() as i64));\n    Ok(())\n}"
+          },
+          "scala": {
+            "file": "Tidy.scala",
+            "path": "day18/scala/src/main/scala/com/christmastown/registry/Tidy.scala",
+            "from": 69,
+            "to": 77,
+            "code": "def applyTidy(db: Connection, ids: List[Long]): Unit =\n  db.transaction {\n    Using.resource(db.prepareStatement(\"DELETE FROM chimney WHERE id = ?\")) { delete =>\n      for id <- ids do\n        delete.setLong(1, id)\n        delete.executeUpdate()\n    }\n  }\n  println(s\"tidied ${count(ids.size)} chimneys\")"
+          }
+        }
+      }
     }
   ]
 }
