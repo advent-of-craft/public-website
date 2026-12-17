@@ -2355,8 +2355,9 @@
     },
     {
       "day": 16,
-      "status": "challenge",
+      "status": "solution",
       "restores": "payroll",
+      "systemRestored": true,
       "mode": "with-ai",
       "title": {
         "en": "Elf Payroll, the union decides",
