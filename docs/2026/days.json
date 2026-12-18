@@ -2763,6 +2763,147 @@
           }
         }
       }
+    },
+    {
+      "day": 19,
+      "status": "challenge",
+      "restores": "s6",
+      "mode": "with-ai",
+      "title": {
+        "en": "The Flaky Control Center",
+        "fr": "Le Centre de contrôle capricieux"
+      },
+      "mission": {
+        "en": "get the pipeline back to green",
+        "fr": "remettre le pipeline au vert"
+      },
+      "hook": {
+        "en": "The tests pass on the elf's machine and fail in the pipeline. Is it really just flaky?",
+        "fr": "Les tests passent chez l'elfe et échouent dans le pipeline. Juste un test flaky, vraiment ?"
+      },
+      "goal": {
+        "en": "Write a test that reproduces the failure anywhere, then fix the bug.",
+        "fr": "Écrire un test qui reproduit l'échec partout, puis corriger le bug."
+      },
+      "lesson": {
+        "en": "When someone calls a test flaky, treat it like a bug report. Can you make it fail every time?",
+        "fr": "Quand on vous dit qu'un test est flaky, prenez le signalement au sérieux. Saurez-vous reproduire l'échec à tous les coups ?"
+      },
+      "summary": {
+        "en": "Alberon keeps his night notes at the Control Center. Last week, a proud elf added end-to-end tests. \"Now we test like the big teams.\" The pipeline's been red ever since. And Alberon never deploys on red.",
+        "fr": "C'est au Centre de contrôle qu'Alberon écrit ses notes de nuit. La semaine dernière, un elfe tout fier y a ajouté des tests de bout en bout. « Maintenant, on teste comme les grands. » Depuis, le pipeline est rouge. Et quand c'est rouge, Alberon ne déploie pas."
+      },
+      "categories": [
+        {
+          "en": "Debugging",
+          "fr": "Debugging"
+        },
+        {
+          "en": "Testing",
+          "fr": "Testing"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+",
+            "run": [
+              "mvn test-compile exec:java@playwright \"-Dexec.args=install chromium\"",
+              "mvn test",
+              "mvn test -Pci"
+            ]
+          },
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet build",
+              "dotnet run playwright.cs -- install chromium",
+              "dotnet test",
+              "dotnet test -e CI=true"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+",
+            "run": [
+              "./gradlew playwright --args=\"install chromium\"",
+              "./gradlew test",
+              "./gradlew ci"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 24+",
+            "run": [
+              "npm ci",
+              "npx playwright install chromium",
+              "npm test",
+              "npm run ci"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.12+, uv",
+            "run": [
+              "uv sync",
+              "uv run playwright install chromium",
+              "uv run pytest",
+              "uv run scripts/ci.py"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt",
+            "run": [
+              "sbt \"playwright install chromium\"",
+              "sbt test",
+              "sbt ci"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "java": {
+            "file": "ControlCenterTest.java",
+            "path": "day19/java/src/test/java/town/ControlCenterTest.java",
+            "from": 28,
+            "to": 39,
+            "code": "void keeps_alberons_night_notes_after_a_reload(Page page) {\n    page.navigate(\"/\");\n    Locator notes = page.getByRole(AriaRole.TEXTBOX,\n            new Page.GetByRoleOptions().setName(\"Night notes: Water network\"));\n    notes.clear();\n\n    notes.pressSequentially(\"Pumps restarted at the valve\");\n    assertThat(page.getByRole(AriaRole.STATUS)).hasText(\"All changes saved\");\n    page.reload();\n\n    assertThat(notes).hasValue(\"Pumps restarted at the valve\");\n}"
+          },
+          "csharp": {
+            "file": "ControlCenterTests.cs",
+            "path": "day19/csharp/tests/ControlCenter.Tests/ControlCenterTests.cs",
+            "from": 24,
+            "to": 35,
+            "code": "public async Task Keeps_Alberons_night_notes_after_a_reload()\n{\n    await Page.GotoAsync(\"/\");\n    var notes = Page.GetByRole(AriaRole.Textbox, new() { Name = \"Night notes: Water network\" });\n    await notes.ClearAsync();\n\n    await notes.PressSequentiallyAsync(\"Pumps restarted at the valve\");\n    await Expect(Page.GetByRole(AriaRole.Status)).ToHaveTextAsync(\"All changes saved\");\n    await Page.ReloadAsync();\n\n    await Expect(notes).ToHaveValueAsync(\"Pumps restarted at the valve\");\n}"
+          },
+          "kotlin": {
+            "file": "ControlCenterTest.kt",
+            "path": "day19/kotlin/src/test/kotlin/town/ControlCenterTest.kt",
+            "from": 28,
+            "to": 38,
+            "code": "fun `keeps Alberon's night notes after a reload`(page: Page) {\n    page.navigate(\"/\")\n    val notes = page.getByRole(AriaRole.TEXTBOX, Page.GetByRoleOptions().setName(\"Night notes: Water network\"))\n    notes.clear()\n\n    notes.pressSequentially(\"Pumps restarted at the valve\")\n    assertThat(page.getByRole(AriaRole.STATUS)).hasText(\"All changes saved\")\n    page.reload()\n\n    assertThat(notes).hasValue(\"Pumps restarted at the valve\")\n}"
+          },
+          "typescript": {
+            "file": "control-center.spec.ts",
+            "path": "day19/typescript/tests/control-center.spec.ts",
+            "from": 16,
+            "to": 26,
+            "code": "test(\"keeps Alberon's night notes after a reload\", async ({ page }) => {\n  await page.goto(\"/\");\n  const notes = page.getByRole(\"textbox\", { name: \"Night notes: Water network\" });\n  await notes.clear();\n\n  await notes.pressSequentially(\"Pumps restarted at the valve\");\n  await expect(page.getByRole(\"status\")).toHaveText(\"All changes saved\");\n  await page.reload();\n\n  await expect(notes).toHaveValue(\"Pumps restarted at the valve\");\n});"
+          },
+          "python": {
+            "file": "test_control_center.py",
+            "path": "day19/python/tests/test_control_center.py",
+            "from": 17,
+            "to": 26,
+            "code": "def test_keeps_alberons_night_notes_after_a_reload(page: Page) -> None:\n    page.goto(\"/\")\n    notes = page.get_by_role(\"textbox\", name=\"Night notes: Water network\")\n    notes.clear()\n\n    notes.press_sequentially(\"Pumps restarted at the valve\")\n    expect(page.get_by_role(\"status\")).to_have_text(\"All changes saved\")\n    page.reload()\n\n    expect(notes).to_have_value(\"Pumps restarted at the valve\")"
+          },
+          "scala": {
+            "file": "ControlCenterSuite.scala",
+            "path": "day19/scala/src/test/scala/town/ControlCenterSuite.scala",
+            "from": 24,
+            "to": 34,
+            "code": "pageTest(\"keeps Alberon's night notes after a reload\") { page =>\n  page.navigate(\"/\")\n  val notes = page.getByRole(AriaRole.TEXTBOX, Page.GetByRoleOptions().setName(\"Night notes: Water network\"))\n  notes.clear()\n\n  notes.pressSequentially(\"Pumps restarted at the valve\")\n  assertThat(page.getByRole(AriaRole.STATUS)).hasText(\"All changes saved\")\n  page.reload()\n\n  assertThat(notes).hasValue(\"Pumps restarted at the valve\")\n}"
+          }
+        }
+      }
     }
   ]
 }
