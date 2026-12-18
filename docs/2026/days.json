@@ -2497,7 +2497,7 @@
     },
     {
       "day": 17,
-      "status": "challenge",
+      "status": "solution",
       "restores": "s6",
       "mode": "with-ai",
       "title": {
