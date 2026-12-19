@@ -177,6 +177,18 @@
         "en": "Find the cause: a bug, a pipeline that does not pass, an injection",
         "fr": "Trouver la cause : un bug, un pipeline qui échoue, une injection"
       }
+    },
+    {
+      "id": "community",
+      "tone": "violet",
+      "name": {
+        "en": "Community",
+        "fr": "Community"
+      },
+      "meaning": {
+        "en": "Crafters writing together: the shared charter, then your own journey",
+        "fr": "Les crafters écrivent ensemble : la charte commune, puis votre propre parcours"
+      }
     }
   ],
   "systems": [
@@ -2904,6 +2916,41 @@
           }
         }
       }
+    },
+    {
+      "day": 20,
+      "status": "challenge",
+      "mode": "free",
+      "title": {
+        "en": "North Pole Crafters' Charter",
+        "fr": "La charte des crafters du pôle Nord"
+      },
+      "mission": {
+        "en": "write your principles into the charter",
+        "fr": "écrivez vos principes dans la charte"
+      },
+      "hook": {
+        "en": "The charter is blank. Which principles would you put in it, and why?",
+        "fr": "La charte est vierge. Quels principes y mettriez-vous, et pourquoi ?"
+      },
+      "goal": {
+        "en": "Propose the principles you want in the charter, and say why.",
+        "fr": "Proposez les principes que vous voulez dans la charte, et dites pourquoi."
+      },
+      "lesson": {
+        "en": "A charter holds when the people who follow it wrote its principles and know why each is there.",
+        "fr": "Une charte tient quand ceux qui la suivent en ont écrit les principes et savent pourquoi chacun y est."
+      },
+      "summary": {
+        "en": "The elves trust Alberon again, and some of the original engineers are back. There's still plenty to do, and Alberon knows who helped get the town this far. He wants the craft community to have a say in how the team works from here on. Craft, AI, Green IT, or something nobody has proposed yet: the charter is blank.",
+        "fr": "Les elfes font de nouveau confiance à Alberon, et certains ingénieurs de la première heure sont revenus. Il reste beaucoup à faire, et Alberon sait qui a aidé la ville à en arriver là. Il veut que la communauté craft ait son mot à dire sur la façon dont l'équipe travaillera. Craft, IA, Green IT, ou ce que personne n'a encore proposé : la charte est vierge."
+      },
+      "categories": [
+        {
+          "en": "Community",
+          "fr": "Community"
+        }
+      ]
     }
   ]
 }
