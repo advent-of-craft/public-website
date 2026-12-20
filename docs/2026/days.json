@@ -2778,8 +2778,9 @@
     },
     {
       "day": 19,
-      "status": "challenge",
+      "status": "solution",
       "restores": "s6",
+      "systemRestored": true,
       "mode": "with-ai",
       "title": {
         "en": "The Flaky Control Center",
