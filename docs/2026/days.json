@@ -2952,6 +2952,126 @@
           "fr": "Community"
         }
       ]
+    },
+    {
+      "day": 21,
+      "status": "challenge",
+      "restores": "water-network",
+      "mode": "free",
+      "title": {
+        "en": "A New Breach in the Water Network's Architecture",
+        "fr": "Une nouvelle brèche dans l'architecture du réseau d'eau"
+      },
+      "mission": {
+        "en": "protect the water distribution domain",
+        "fr": "protégez le domaine de l'eau"
+      },
+      "hook": {
+        "en": "Can a green test suite miss a breach between two domains?",
+        "fr": "Une suite de tests verte peut-elle manquer une brèche entre deux domaines ?"
+      },
+      "goal": {
+        "en": "Protect the water distribution domain without changing the dashboard behavior.",
+        "fr": "Protéger le domaine de la distribution d'eau sans changer le comportement du tableau de bord."
+      },
+      "lesson": {
+        "en": "A green architecture suite only protects the boundaries it explicitly checks.",
+        "fr": "Une suite de tests d'architecture verte ne protège que les frontières qu'elle vérifie."
+      },
+      "summary": {
+        "en": "The team protects the water distribution domain with architecture tests. Meanwhile, another team has added dashboard notifications. The alerts reach the right teams, and both test suites are green. What do the architecture tests actually protect?",
+        "fr": "L'équipe protège le domaine de la distribution d'eau avec des tests d'architecture. Entre-temps, une autre équipe a ajouté les notifications du tableau de bord. Les alertes arrivent bien aux équipes et les deux suites de tests passent. Mais que protègent vraiment les tests d'architecture ?"
+      },
+      "categories": [
+        {
+          "en": "Design",
+          "fr": "Design"
+        },
+        {
+          "en": "Refactoring",
+          "fr": "Refactoring"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test XmasTown.sln",
+              "dotnet run --project src/XmasTown.Api"
+            ]
+          },
+          "java": {
+            "requires": "JDK 21, Maven 3.9+",
+            "run": [
+              "mvn test",
+              "mvn spring-boot:run"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+, Gradle wrapper",
+            "run": [
+              ".\\gradlew.bat test",
+              ".\\gradlew.bat bootRun"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.14+, uv",
+            "run": [
+              "uv sync",
+              "uv run pytest"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 24+, npm",
+            "run": [
+              "npm ci",
+              "npm test",
+              "npm run build",
+              "npm start"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "csharp": {
+            "file": "AllocationNotificationPolicy.cs",
+            "path": "day21/csharp/src/XmasTown.Dashboard.Domain/AllocationNotificationPolicy.cs",
+            "from": 5,
+            "to": 13,
+            "code": "public sealed class AllocationNotificationPolicy\n{\n    public IReadOnlyList<Notification> ForAllocations(\n        IReadOnlyList<WaterAllocation> allocations) =>\n        allocations.Select(allocation => new Notification(\n            allocation.ZoneName,\n            allocation.Litres,\n            allocation.Priority.ToString())).ToArray();\n}"
+          },
+          "java": {
+            "file": "AllocationNotificationPolicy.java",
+            "path": "day21/java/src/main/java/town/xmas/dashboard/domain/AllocationNotificationPolicy.java",
+            "from": 7,
+            "to": 15,
+            "code": "public final class AllocationNotificationPolicy {\n    public List<Notification> forAllocations(List<WaterAllocation> allocations) {\n        return allocations.stream()\n            .map(allocation -> new Notification(\n                allocation.zoneName(),\n                allocation.litres(),\n                allocation.priority().toString()\n            ))\n            .toList();"
+          },
+          "kotlin": {
+            "file": "AllocationNotificationPolicy.kt",
+            "path": "day21/kotlin/src/main/kotlin/town/xmas/dashboard/domain/AllocationNotificationPolicy.kt",
+            "from": 5,
+            "to": 13,
+            "code": "class AllocationNotificationPolicy {\n    fun forAllocations(allocations: List<WaterAllocation>): List<Notification> =\n        allocations.map { allocation ->\n            Notification(\n                allocation.zoneName,\n                allocation.litres,\n                allocation.priority.toString(),\n            )\n        }"
+          },
+          "python": {
+            "file": "allocation_notification_policy.py",
+            "path": "day21/python/town_xmas/dashboard/domain/allocation_notification_policy.py",
+            "from": 17,
+            "to": 30,
+            "code": "class AllocationNotificationPolicy:\n    def for_allocations(\n        self,\n        allocations: Sequence[WaterAllocation],\n    ) -> list[Notification]:\n        return [\n            Notification(\n                zone=allocation.zone_name,\n                litres=allocation.litres,\n                priority=(\n                    \"RepairWorkshop\"\n                    if allocation.priority == ZonePriority.REPAIR_WORKSHOP\n                    else \"NonEssential\"\n                ),"
+          },
+          "typescript": {
+            "file": "allocationNotificationPolicy.ts",
+            "path": "day21/typescript/src/dashboard/domain/allocationNotificationPolicy.ts",
+            "from": 9,
+            "to": 15,
+            "code": "export class AllocationNotificationPolicy {\n  forAllocations(allocations: readonly WaterAllocation[]): Notification[] {\n    return allocations.map((allocation) => ({\n      zone: allocation.zoneName,\n      litres: allocation.litres,\n      priority: allocation.priority === 1 ? \"RepairWorkshop\" : \"NonEssential\",\n    }));"
+          }
+        }
+      }
     }
   ]
 }
