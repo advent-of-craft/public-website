@@ -427,6 +427,8 @@ const countdownActive = () => !!(state.data && state.data.launch && state.data.l
 // Day 0 is the first practice, shown on its own card under the calendar. The challenge of the day is day 1 and after.
 const isChallengeDay = d => d.day >= 1;
 const hasSolution = d => d.status === "solution";
+// Community days (D20, D25) ship a brief only: no code, so no solution links and no "solution at noon" note.
+const hasCode = d => !!d.start;
 // A system can need several incidents (days that restore it). It is back only once the author confirmed it at
 // /release-solution (systemRestored, on a day whose solution is out); every other released day that touches it keeps it
 // in progress. `back` and `touched` pick the days for each gauge; the result is two sets of system ids.
@@ -626,9 +628,9 @@ function fillModal(d) {
     peekBlock(d),
     el("div", { class: "actions" },
       linkOrLabel(briefUrl(d), { class: "btn primary", target: "_blank", rel: "noopener" }, t("open_brief")),
-      hasSolution(d) || previewsUnreleased() ? linkOrLabel(solutionUrl(d), { class: "btn", target: "_blank", rel: "noopener" }, t("open_solution")) : null,
-      PAGE === "my" && (hasSolution(d) || previewsUnreleased()) ? linkOrLabel(folderUrl("solutions", d), { class: "btn", "data-fkey": "modal-solution-code", target: "_blank", rel: "noopener" }, `${t("my_solution_code")} (${(STACKS.find(([k]) => k === state.stack) || [])[1]})`) : null,
-      isContained(d) ? el("p", { class: "soon", text: t("solution_noon") }) : null,
+      hasCode(d) && (hasSolution(d) || previewsUnreleased()) ? linkOrLabel(solutionUrl(d), { class: "btn", target: "_blank", rel: "noopener" }, t("open_solution")) : null,
+      PAGE === "my" && hasCode(d) && (hasSolution(d) || previewsUnreleased()) ? linkOrLabel(folderUrl("solutions", d), { class: "btn", "data-fkey": "modal-solution-code", target: "_blank", rel: "noopener" }, `${t("my_solution_code")} (${(STACKS.find(([k]) => k === state.stack) || [])[1]})`) : null,
+      hasCode(d) && isContained(d) ? el("p", { class: "soon", text: t("solution_noon") }) : null,
       doneBtn)
   );
 }
