@@ -3072,6 +3072,154 @@
           }
         }
       }
+    },
+    {
+      "day": 22,
+      "status": "challenge",
+      "restores": "water-network",
+      "mode": "free",
+      "title": {
+        "en": "The Last Litre",
+        "fr": "La dernière goutte"
+      },
+      "mission": {
+        "en": "uphold the Water Agreement",
+        "fr": "garantir l'Accord de l'eau"
+      },
+      "hook": {
+        "en": "Every test is green, but the workshop is short of water. Who decides who gets water first?",
+        "fr": "Tous les tests sont verts, mais l'atelier manque d'eau. Qui décide qui sera servi en premier ?"
+      },
+      "goal": {
+        "en": "Write one property per article, then repair the network.",
+        "fr": "Écrire une propriété par article, puis réparer le réseau."
+      },
+      "lesson": {
+        "en": "A rule that must hold every night is a property, not an example. And the town decides, not the agent that recommends.",
+        "fr": "Une règle vraie toutes les nuits s'écrit comme une propriété, pas comme un exemple. Et c'est la ville qui décide, pas l'agent qui recommande."
+      },
+      "summary": {
+        "en": "4:17 a.m. Alberon can see the whole water network on his screens. Every test passed. Yet the repair workshop got just 552 of the 900 litres it asked for. The town's biggest drinker? The AI in charge of saving water. It's cooling itself. Juniper Quill lays a document signed by Santa on Alberon's keyboard. \"Your report is all green,\" she says. \"My elves are still thirsty.\"",
+        "fr": "04 h 17. Alberon voit tout le réseau d'eau sur ses écrans. Pas un échec dans le rapport de tests. Pourtant, l'atelier de réparation n'a reçu que 552 litres sur 900. Le plus gros buveur de la ville ? L'IA chargée d'économiser l'eau. Elle se refroidit. Juniper Quill pose sur le clavier d'Alberon un document signé du Père Noël. « Votre rapport est au vert, dit-elle. Mes elfes, eux, ont toujours soif. »"
+      },
+      "categories": [
+        {
+          "en": "Testing",
+          "fr": "Testing"
+        },
+        {
+          "en": "AI Mindset",
+          "fr": "AI Mindset"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "dotnet test",
+              "dotnet run --project src/WaterNetwork"
+            ]
+          },
+          "java": {
+            "requires": "JDK 21+, Maven 3.9+",
+            "run": [
+              "mvn test",
+              "mvn -q compile exec:java"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+, Gradle wrapper",
+            "run": [
+              "./gradlew test",
+              "./gradlew -q run"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+",
+            "run": [
+              "pip install -e \".[dev]\"",
+              "pytest",
+              "python -m water_network.simulation.winter_simulation"
+            ]
+          },
+          "rust": {
+            "requires": "Rust stable, edition 2024",
+            "run": [
+              "cargo test",
+              "cargo run"
+            ]
+          },
+          "scala": {
+            "requires": "JDK 21+, sbt",
+            "run": [
+              "sbt test",
+              "sbt run"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 22+, npm",
+            "run": [
+              "npm install",
+              "npm test",
+              "npm run simulate"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "csharp": {
+            "file": "Distribution.cs",
+            "path": "day22/csharp/src/WaterNetwork/Distribution.cs",
+            "from": 5,
+            "to": 16,
+            "code": "public static NightResult Distribute(int reservoirLitres, IReadOnlyList<AllocationProposal> proposals)\n{\n    var tiers = proposals\n        .GroupBy(proposal => proposal.Priority)\n        .OrderBy(tier => tier.Key);\n\n    var deliveries = new Dictionary<Consumer, int>();\n    var remaining = reservoirLitres;\n\n    foreach (var tier in tiers)\n    {\n        var tierDemand = tier.Sum(proposal => proposal.RequestedLitres);"
+          },
+          "java": {
+            "file": "Distribution.java",
+            "path": "day22/java/src/main/java/town/xmas/water/Distribution.java",
+            "from": 15,
+            "to": 25,
+            "code": "public static NightResult distribute(int reservoirLitres, List<AllocationProposal> proposals) {\n    Map<Priority, List<AllocationProposal>> tiers = new TreeMap<>(Comparator.naturalOrder());\n    proposals.stream()\n            .sorted(Comparator.comparing(AllocationProposal::priority))\n            .forEach(proposal -> tiers.computeIfAbsent(proposal.priority(), p -> new ArrayList<>()).add(proposal));\n\n    var deliveries = new EnumMap<Consumer, Integer>(Consumer.class);\n    int remaining = reservoirLitres;\n\n    for (var tier : tiers.values()) {\n        int tierDemand = tier.stream().mapToInt(AllocationProposal::requestedLitres).sum();"
+          },
+          "kotlin": {
+            "file": "Distribution.kt",
+            "path": "day22/kotlin/src/main/kotlin/town/xmas/water/Distribution.kt",
+            "from": 7,
+            "to": 14,
+            "code": "fun distribute(reservoirLitres: Int, proposals: List<AllocationProposal>): NightResult {\n    val tiers = proposals.groupBy { it.priority }.toSortedMap()\n\n    val deliveries = mutableMapOf<Consumer, Int>()\n    var remaining = reservoirLitres\n\n    for (tier in tiers.values) {\n        val tierDemand = tier.sumOf { it.requestedLitres }"
+          },
+          "python": {
+            "file": "distribution.py",
+            "path": "day22/python/src/water_network/distribution.py",
+            "from": 10,
+            "to": 19,
+            "code": "def distribute(reservoir_litres: int, proposals: Sequence[AllocationProposal]) -> NightResult:\n    tiers: dict[Priority, list[AllocationProposal]] = {}\n    for proposal in sorted(proposals, key=lambda proposal: proposal.priority.value):\n        tiers.setdefault(proposal.priority, []).append(proposal)\n\n    deliveries: dict[Consumer, int] = {}\n    remaining = reservoir_litres\n\n    for tier in tiers.values():\n        tier_demand = sum(proposal.requested_litres for proposal in tier)"
+          },
+          "rust": {
+            "file": "distribution.rs",
+            "path": "day22/rust/src/distribution.rs",
+            "from": 5,
+            "to": 15,
+            "code": "pub fn distribute(reservoir_litres: u32, proposals: &[AllocationProposal]) -> NightResult {\n    let mut tiers: BTreeMap<Priority, Vec<&AllocationProposal>> = BTreeMap::new();\n    for proposal in proposals {\n        tiers.entry(proposal.priority).or_default().push(proposal);\n    }\n\n    let mut deliveries = HashMap::new();\n    let mut remaining = reservoir_litres;\n\n    for tier in tiers.values() {\n        let tier_demand: u32 = tier.iter().map(|proposal| proposal.requested_litres).sum();"
+          },
+          "scala": {
+            "file": "Distribution.scala",
+            "path": "day22/scala/src/main/scala/town/xmas/water/Distribution.scala",
+            "from": 6,
+            "to": 18,
+            "code": "def distribute(reservoirLitres: Int, proposals: List[AllocationProposal]): NightResult =\n  val tiers = proposals\n    .sortBy(_.priority.ordinal)\n    .groupBy(_.priority)\n    .toList\n    .sortBy((priority, _) => priority.ordinal)\n    .map((_, tier) => tier)\n\n  val deliveries = mutable.Map.empty[Consumer, Int]\n  var remaining = reservoirLitres\n\n  for tier <- tiers do\n    val tierDemand = tier.map(_.requestedLitres).sum"
+          },
+          "typescript": {
+            "file": "distribution.ts",
+            "path": "day22/typescript/src/distribution.ts",
+            "from": 6,
+            "to": 16,
+            "code": "export function distribute(reservoirLitres: number, proposals: readonly AllocationProposal[]): NightResult {\n  const tiers = new Map<Priority, AllocationProposal[]>();\n  [...proposals]\n    .sort((a, b) => PRIORITIES.indexOf(a.priority) - PRIORITIES.indexOf(b.priority))\n    .forEach((proposal) => tiers.set(proposal.priority, [...(tiers.get(proposal.priority) ?? []), proposal]));\n\n  const deliveries = new Map<Consumer, number>();\n  let remaining = reservoirLitres;\n\n  for (const tier of tiers.values()) {\n    const tierDemand = tier.reduce((sum, proposal) => sum + proposal.requestedLitres, 0);"
+          }
+        }
+      }
     }
   ]
 }
