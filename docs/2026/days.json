@@ -3220,6 +3220,122 @@
           }
         }
       }
+    },
+    {
+      "day": 23,
+      "status": "challenge",
+      "restores": "factory",
+      "mode": "with-ai",
+      "title": {
+        "en": "The Letter Factory",
+        "fr": "L'usine à lettres"
+      },
+      "mission": {
+        "en": "modernize the letter factory",
+        "fr": "moderniser l'usine à lettres"
+      },
+      "hook": {
+        "en": "The kids have figured out how your agent works. Now what?",
+        "fr": "Les enfants ont compris comment fonctionne votre agent. Et maintenant ?"
+      },
+      "goal": {
+        "en": "Build an agentic workflow to process children's letters.",
+        "fr": "Créer un workflow agentique pour traiter les lettres des enfants."
+      },
+      "lesson": {
+        "en": "Know when to trust your agent, when to enforce a rule in code and when to step in yourself.",
+        "fr": "Savoir quand faire confiance à son agent, quand imposer une règle dans le code et quand reprendre la main."
+      },
+      "summary": {
+        "en": "Last year, an AI agent replaced the entire North Pole Post Office. It didn't take the children long to figure out how it worked. The elves at the woodworking workshop are still looking for the pony. This year, Santa wants the agent back. Alberon has a few conditions.",
+        "fr": "L'an dernier, un agent IA a remplacé toute la Poste du Pôle Nord. Les enfants n'ont pas mis longtemps à comprendre comment il fonctionnait. Les lutins de l'atelier de menuiserie cherchent encore le poney. Cette année, le Père Noël veut remettre l'agent en service. Alberon a quelques conditions."
+      },
+      "categories": [
+        {
+          "en": "Agentic Engineering",
+          "fr": "Agentic Engineering"
+        }
+      ],
+      "start": {
+        "stacks": {
+          "csharp": {
+            "requires": ".NET 10 SDK",
+            "run": [
+              "./post audit",
+              "dotnet test"
+            ]
+          },
+          "java": {
+            "requires": "JDK 21+, Maven for the tests",
+            "run": [
+              "./post audit",
+              "mvn test"
+            ]
+          },
+          "kotlin": {
+            "requires": "JDK 21+, Gradle wrapper",
+            "run": [
+              "./post audit",
+              "./gradlew test"
+            ]
+          },
+          "python": {
+            "requires": "Python 3.11+",
+            "run": [
+              "./post audit",
+              "pip install -e \".[dev]\"",
+              "pytest"
+            ]
+          },
+          "typescript": {
+            "requires": "Node.js 24+, npm",
+            "run": [
+              "npm install",
+              "./post audit",
+              "npm test"
+            ]
+          }
+        }
+      },
+      "peek": {
+        "stacks": {
+          "csharp": {
+            "file": "Slips.cs",
+            "path": "day23/csharp/src/PostOffice/Slips.cs",
+            "from": 14,
+            "to": 29,
+            "code": "public int Stamp(string child, string town, string gift, string workshop, TextWriter output, TextWriter error)\n{\n    var toy = _catalog.Canonical(gift);\n    var price = _catalog.Find(toy) is { } t ? t.Price + \" snow-coins\" : \"price unknown\";\n\n    _run.Write(_run.Slips, Names.Key(child, town), $\"\"\"\n        child={child}\n        town={town}\n        gift={toy}\n        workshop={workshop}\n\n        \"\"\");\n\n    output.WriteLine($\"Stamped: {toy} for {child} ({town}), built by {workshop}. {price}.\");\n    return 0;\n}"
+          },
+          "java": {
+            "file": "Slips.java",
+            "path": "day23/java/src/main/java/com/christmastown/postoffice/Slips.java",
+            "from": 15,
+            "to": 28,
+            "code": "int stamp(String child, String town, String gift, String workshop, PrintStream out, PrintStream err) {\n    String toy = catalog.canonical(gift);\n    String price = catalog.find(toy).map(t -> t.price() + \" snow-coins\").orElse(\"price unknown\");\n\n    run.write(run.slips(), Names.key(child, town), \"\"\"\n            child=%s\n            town=%s\n            gift=%s\n            workshop=%s\n            \"\"\".formatted(child, town, toy, workshop));\n\n    out.println(\"Stamped: \" + toy + \" for \" + child + \" (\" + town + \"), built by \" + workshop + \". \" + price + \".\");\n    return 0;\n}"
+          },
+          "kotlin": {
+            "file": "Slips.kt",
+            "path": "day23/kotlin/src/main/kotlin/com/christmastown/postoffice/Slips.kt",
+            "from": 7,
+            "to": 15,
+            "code": "fun stamp(child: String, town: String, gift: String, workshop: String, out: PrintStream, err: PrintStream): Int {\n    val toy = catalog.canonical(gift)\n    val price = catalog.find(toy)?.let { \"${it.price} snow-coins\" } ?: \"price unknown\"\n\n    run.write(run.slips, Names.key(child, town), \"child=$child\\ntown=$town\\ngift=$toy\\nworkshop=$workshop\\n\")\n\n    out.println(\"Stamped: $toy for $child ($town), built by $workshop. $price.\")\n    return 0\n}"
+          },
+          "python": {
+            "file": "slips.py",
+            "path": "day23/python/post_office/slips.py",
+            "from": 13,
+            "to": 23,
+            "code": "def stamp(self, child: str, town: str, gift: str, workshop: str, out: TextIO, err: TextIO) -> int:\n    toy = self._catalog.canonical(gift)\n    found = self._catalog.find(toy)\n    price = f\"{found.price} snow-coins\" if found else \"price unknown\"\n\n    self._run.write(\n        self._run.slips, key(child, town), f\"child={child}\\ntown={town}\\ngift={toy}\\nworkshop={workshop}\\n\"\n    )\n\n    print(f\"Stamped: {toy} for {child} ({town}), built by {workshop}. {price}.\", file=out)\n    return 0"
+          },
+          "typescript": {
+            "file": "slips.ts",
+            "path": "day23/typescript/src/slips.ts",
+            "from": 15,
+            "to": 25,
+            "code": "stamp(child: string, town: string, gift: string, workshop: string, out: Print, err: Print): number {\n  const toy = this.catalog.canonical(gift);\n  const found = this.catalog.find(toy);\n  const price = found ? `${found.price} snow-coins` : \"price unknown\";\n\n  this.run.write(this.run.slips, key(child, town),\n    `child=${child}\\ntown=${town}\\ngift=${toy}\\nworkshop=${workshop}\\n`);\n\n  out(`Stamped: ${toy} for ${child} (${town}), built by ${workshop}. ${price}.`);\n  return 0;\n}"
+          }
+        }
+      }
     }
   ]
 }
