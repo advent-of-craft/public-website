@@ -2955,7 +2955,7 @@
     },
     {
       "day": 21,
-      "status": "challenge",
+      "status": "solution",
       "restores": "water-network",
       "mode": "free",
       "title": {
