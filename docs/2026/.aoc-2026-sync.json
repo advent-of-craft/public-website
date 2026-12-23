@@ -2,17 +2,18 @@
   "version": 1,
   "files": {
     ".gitattributes": "13a5f3a51b31aefae7d641f13dd0ff1cc935598f2fc1ddde0ed0ec237d541a78",
-    "app.js": "230dbad92f066840067882f9d9837ac956fd74d912f2a8ecd191b2048a726001",
-    "days.json": "b18f256289edd7a6207080af27f226f83df329303956f3268b0c44873d4e3baf",
+    "app.js": "322cbc12453131c1254dc24b8281c8e7b20e821735aca5fcce464c2c0a314a3d",
+    "days.json": "d0a5f8d1af231b0f5c9b8adb661ee30e6fb0716cf90e2335be7ee5e06639a116",
     "img/av-fabrice.webp": "9c0cd488b6a5b6c75917bb33fa60b61a58fd33df43bea3ea49b66d193f07f918",
     "img/av-laurent.webp": "bc2e1a71b78378ac8f03737156394c20064eebfffa998bd6794d4b878aeab797",
     "img/av-yann.webp": "cbaefc7cd6afadc5754d1730c7924f49f8cdf809428071c4d0e083e1703e65fe",
     "img/band-small.webp": "be438c42903e53500a9a63721ea6b13e9ba42c940cd6b15b7273dd76735bffe0",
     "img/band.webp": "2d17e13c959cc040e4da68838d82fc197e19786e2abc9d6a8c36a918bbdbcbc0",
     "img/day0-congrats.webp": "93cb450a9f52f9f756e9b5d77ab9d467e99a04c33b59af01122ac1c43474b003",
+    "img/day24-hangar.webp": "4697a1649b2469182a164dc169a1230c6dcf70c69d1762b14feac2610dc7f874",
     "img/office.webp": "fea250a942fd2ede3fd1615e498ba60b58cb76450f4b68648c7d7820a3e09c06",
-    "index.html": "13abb585dedc09e8083ac061833c82a5e2fd8ad6301463e54572b9cbf61ac39d",
-    "my.html": "343ec18c081d871509fc7238b80b82d123d24dbe97dd9e9fa518a132731c3de9",
-    "style.css": "5157d1f90bfc33796e7ed617c5af756ff834abf6155b82614f6903c2c1007933"
+    "index.html": "6a6f183b1d5ed7976b09087b10c46cb4fa6d21b1b93154dddcff4d93c56f8950",
+    "my.html": "023658bee940212f67db0aefe006ce3804a416bd6a26bdb11377f5643f2af2d7",
+    "style.css": "714c2a1e21692e1d688c4c983ba54e1db370d182d6dcbae95f5e966955b7a2fe"
   }
 }

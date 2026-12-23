@@ -68,6 +68,13 @@ const I18N = {
     door_ps: "(If you have my test, you know where the door is.)",
     door_go: "Look around",
     door_home: "Close and return to home",
+    dayDoor_label: "Hangar combination",
+    dayDoor_opened: "The hangar door is open.",
+    dayDoor_message: "NEVER LEAVE A PASSWORD ON A POST-IT",
+    dayDoor_thanks: ["When I got here, I trusted nobody. Not the AI, not the elves, and certainly not strangers from the internet.", "Then you showed up, and we put this town back together. If the sleigh leaves at midnight, it's thanks to you.", "Thank you. — A."],
+    dayDoor_ps: "PS: I threw away the post-it.",
+    dayDoor_alt: "The sleigh hangar at night, its door open, the red sleigh ready on the lit runway",
+    dayDoor_again: "Alberon's message",
     count_label: "The first challenge opens on DATE.",
     band_opens: "Next unlock: day 1, DATE",
     band_open: "The Advent is open",
@@ -144,6 +151,8 @@ const I18N = {
     gs_mode: { "with-ai": "Work with your AI assistant on this one.", "without-ai": "Switch your AI assistant off for this one.", free: "Your call: use an assistant or not." },
     gs_mode_tag: { "with-ai": "With AI", "without-ai": "Without AI", free: "AI optional" },
     gs_get: "Clone or download the repository, then go to the folder of your stack:",
+    gs_folder: "Clone or download the repository, then go to this folder:",
+    gs_agent: "Open your agent in that folder and say hello.",
     gs_editor: e => `Open that folder in ${e}.`,
     gs_check: r => `You need ${r}. Run this once before you change anything:`,
     gs_brief: "Read the brief, then start. 40 minutes at most.",
@@ -228,6 +237,13 @@ const I18N = {
     door_ps: "(Si vous avez mon test, vous savez où est la porte.)",
     door_go: "Regarder autour",
     door_home: "Fermer et revenir à l’accueil",
+    dayDoor_label: "Combinaison du hangar",
+    dayDoor_opened: "La porte du hangar est ouverte.",
+    dayDoor_message: "NE LAISSEZ JAMAIS UN MOT DE PASSE SUR UN POST-IT",
+    dayDoor_thanks: ["En arrivant ici, je ne faisais confiance à personne. Ni à l’IA, ni aux elfes, et encore moins à des inconnus venus d’Internet.", "Puis vous avez répondu présent, et nous avons remis cette ville debout. Si le traîneau part à minuit, c’est grâce à vous.", "Merci. — A."],
+    dayDoor_ps: "PS : j’ai jeté le post-it.",
+    dayDoor_alt: "Le hangar à traîneau de nuit, porte ouverte, le traîneau rouge prêt sur la piste éclairée",
+    dayDoor_again: "Le message d’Alberon",
     count_label: "Le premier défi ouvre le DATE.",
     band_opens: "Prochain déblocage : jour 1, le DATE",
     band_open: "L’Avent est ouvert",
@@ -304,6 +320,8 @@ const I18N = {
     gs_mode: { "with-ai": "Travaillez avec votre assistant IA pour celui-ci.", "without-ai": "Coupez votre assistant IA pour celui-ci.", free: "À vous de voir : avec ou sans assistant." },
     gs_mode_tag: { "with-ai": "Avec IA", "without-ai": "Sans IA", free: "IA facultative" },
     gs_get: "Clonez ou téléchargez le dépôt, puis allez dans le dossier de votre stack :",
+    gs_folder: "Clonez ou téléchargez le dépôt, puis allez dans ce dossier :",
+    gs_agent: "Ouvrez votre agent dans ce dossier et dites bonjour.",
     gs_editor: e => `Ouvrez ce dossier dans ${e}.`,
     gs_check: r => `Il vous faut ${r}. Lancez ceci une fois avant de toucher à quoi que ce soit :`,
     gs_brief: "Lisez l’énoncé, puis lancez-vous. 40 minutes au plus.",
@@ -398,11 +416,12 @@ function exerciseFileUrl(relPath) {
   return `${base}/blob/main/exercises/${relPath}`;
 }
 // A stack folder of a day: kind is "exercises" (starting code) or "solutions" (reference solution).
-function folderUrl(kind, d) {
+// A game day without code has one named folder instead (d.folder in days.json).
+function folderUrl(kind, d, folder = state.stack) {
   const base = repoBase();
   if (!base) return null;
   const root = state.admin ? `${state.data.adminPath || "publish"}/` : "";
-  return `${base}/tree/main/${root}${kind}/day${pad(d.day)}/${state.stack}`;
+  return `${base}/tree/main/${root}${kind}/day${pad(d.day)}/${folder}`;
 }
 // The toolkit lives in toolkit/ of the repository (publish/toolkit in the admin one).
 function toolkitUrl(rel) {
@@ -587,17 +606,68 @@ function startBlock(d) {
   const info = d.start && d.start.stacks && d.start.stacks[stack];
   const mode = I18N[state.lang].gs_mode[d.mode] ? d.mode : null;
   const steps = el("ol", { class: "steps" });
-  steps.append(el("li", {}, `${t("gs_get")} `, linkOrLabel(folderUrl("exercises", d), { class: "rowlink", target: "_blank", rel: "noopener" }, `${label}, ${t("day")} ${pad(d.day)}`)));
-  steps.append(el("li", { text: I18N[state.lang].gs_editor((state.lang === "fr" ? EDITORS_FR : EDITORS)[stack]) }));
+  const link = { class: "rowlink", target: "_blank", rel: "noopener" };
+  if (hasCode(d)) {
+    steps.append(el("li", {}, `${t("gs_get")} `, linkOrLabel(folderUrl("exercises", d), link, `${label}, ${t("day")} ${pad(d.day)}`)));
+    steps.append(el("li", { text: I18N[state.lang].gs_editor((state.lang === "fr" ? EDITORS_FR : EDITORS)[stack]) }));
+  } else if (d.folder) {
+    steps.append(el("li", {}, `${t("gs_folder")} `, linkOrLabel(folderUrl("exercises", d, d.folder), link, `${d.folder}, ${t("day")} ${pad(d.day)}`)));
+    steps.append(el("li", { text: t("gs_agent") }));
+  }
   if (info && info.run && info.run.length) {
     steps.append(el("li", {}, I18N[state.lang].gs_check(info.requires || label),
       el("pre", { class: "cmd", translate: "no", text: info.run.join("\n") })));
   }
   steps.append(el("li", {}, `${t("gs_brief")} `, linkOrLabel(briefUrl(d), { class: "rowlink", target: "_blank", rel: "noopener" }, t("my_brief"))));
   return el("section", { class: "start", "aria-labelledby": "gs-title" },
-    el("h3", { id: "gs-title", text: `${t("gs_title")} (${label})` }),
+    el("h3", { id: "gs-title", text: hasCode(d) ? `${t("gs_title")} (${label})` : t("gs_title") }),
     mode ? el("p", { class: "mode " + mode }, el("strong", { text: t("gs_mode_tag")[mode] + ". " }), t("gs_mode")[mode]) : null,
     steps);
+}
+
+// The door of a day (D24, the sleigh hangar): a combination typed in the day's modal opens it and pops up the message.
+// Same idea as the Day 0 door: only the SHA-256 is in the data (door.hash on the day), and it is a game, not security.
+// The browser remembers the open door; the message then stays in the modal.
+const openedDoors = () => { const v = store.get("aoc26.dayDoors", []); return Array.isArray(v) ? v : []; };
+function dayDoorBlock(d) {
+  if (!d.door || !d.door.hash) return null;
+  if (openedDoors().includes(d.day)) {
+    const again = el("button", { type: "button", class: "btn", "data-fkey": "day-door-again", text: t("dayDoor_again") });
+    again.addEventListener("click", showDayDoor);
+    return el("section", { class: "day-door open", tabindex: "-1" }, el("p", { class: "door-opened", text: t("dayDoor_opened") }), el("p", { class: "door-text", text: t("dayDoor_message") }), el("div", { class: "actions" }, again));
+  }
+  if (!(window.crypto && crypto.subtle && window.TextEncoder)) return null;
+  const input = el("input", { id: "day-door-input", type: "text", inputmode: "numeric", autocomplete: "off", spellcheck: "false", "data-fkey": "day-door-input", "aria-describedby": "day-door-msg" });
+  const msg = el("p", { id: "day-door-msg", class: "door-msg", role: "status", "aria-live": "polite" });
+  const form = el("form", { class: "door-form day-door", novalidate: "" },
+    el("label", { for: "day-door-input", text: t("dayDoor_label") }),
+    el("div", { class: "door-row" }, input, el("button", { type: "submit", text: t("door_submit") })),
+    msg);
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    msg.textContent = "";
+    if (await hashCode(input.value) !== d.door.hash) { msg.textContent = t("door_wrong"); input.focus(); return; }
+    store.set("aoc26.dayDoors", [...new Set([...openedDoors(), d.day])]);
+    const block = dayDoorBlock(d);
+    // Storage can be blocked: the message still pops up, only the memory of the open door is lost.
+    if (block.classList.contains("open")) { form.replaceWith(block); block.focus(); }
+    showDayDoor();
+  });
+  return form;
+}
+function showDayDoor() {
+  const dlg = $("day-door");
+  const close = el("button", { type: "button", class: "btn", text: t("close") });
+  close.addEventListener("click", () => dlg.close());
+  $("day-door-img").alt = t("dayDoor_alt");
+  $("day-door-body").replaceChildren(
+    el("p", { class: "door-opened", text: t("dayDoor_opened") }),
+    el("h2", { id: "day-door-title", text: t("dayDoor_message") }),
+    ...t("dayDoor_thanks").map(text => el("p", { class: "door-text", text })),
+    el("p", { class: "door-ps", text: t("dayDoor_ps") }),
+    el("div", { class: "actions" }, close));
+  dlg.showModal();
+  dlg.scrollTop = 0;   // on a small screen the focused button is below the picture: start at the top
 }
 
 // Modal: what the challenge is about, its category, the system it impacts, and the way to GitHub.
@@ -625,6 +695,7 @@ function fillModal(d) {
       facts),
     el("p", { class: "summary", text: pick(d.summary) || pick(d.goal) }),
     PAGE === "my" ? startBlock(d) : null,
+    dayDoorBlock(d),
     peekBlock(d),
     el("div", { class: "actions" },
       linkOrLabel(briefUrl(d), { class: "btn primary", target: "_blank", rel: "noopener" }, t("open_brief")),

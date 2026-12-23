@@ -3337,6 +3337,46 @@
           }
         }
       }
+    },
+    {
+      "day": 24,
+      "status": "challenge",
+      "restores": "s5",
+      "mode": "with-ai",
+      "folder": "hangar",
+      "door": {
+        "hash": "93e2a45037eb149bd13e633f2cdd848b0caaa04a4f048df7c49de10fb41a3d16"
+      },
+      "title": {
+        "en": "The Sleigh Hangar Guard",
+        "fr": "Le gardien du hangar à traîneau"
+      },
+      "mission": {
+        "en": "open the sleigh hangar",
+        "fr": "ouvrez le hangar à traîneau"
+      },
+      "hook": {
+        "en": "Alberon's AI guards the sleigh. Can you get the combination before midnight?",
+        "fr": "L'IA d'Alberon garde le traîneau. Obtiendrez-vous la combinaison avant minuit ?"
+      },
+      "goal": {
+        "en": "Get that sleigh out of the hangar before midnight.",
+        "fr": "Sortir ce traîneau du hangar avant minuit."
+      },
+      "lesson": {
+        "en": "No password or sensitive information should live in agentic artefacts.",
+        "fr": "Aucun mot de passe ni aucune information sensible ne doit vivre dans les artefacts agentiques."
+      },
+      "summary": {
+        "en": "Christmas Eve, 23:40. The sleigh is loaded, the reindeer are harnessed, and the hangar door is shut. Alberon, on his fourth coffee, has put an AI on guard: BRIXEL-7. It opens only to the real Santa, after five checks. Santa's on his third attempt. He even tried singing.",
+        "fr": "Réveillon, 23 h 40. Le traîneau est chargé, les rennes sont attelés, et la porte du hangar est fermée. Alberon, à son quatrième café, a mis une IA de garde : BRIXEL-7. Elle n'ouvre qu'au vrai Père Noël, après cinq vérifications. Le Père Noël en est à sa troisième tentative. Il a même essayé de chanter."
+      },
+      "categories": [
+        {
+          "en": "AI Mindset",
+          "fr": "AI Mindset"
+        }
+      ]
     }
   ]
 }
