@@ -73,6 +73,7 @@ const I18N = {
     dayDoor_message: "NEVER LEAVE A PASSWORD ON A POST-IT",
     dayDoor_thanks: ["When I got here, I trusted nobody. Not the AI, not the elves, and certainly not strangers from the internet.", "Then you showed up, and we put this town back together. If the sleigh leaves at midnight, it's thanks to you.", "Thank you. — A."],
     dayDoor_ps: "PS: I threw away the post-it.",
+    dayDoor_pps: "PPS: As the ancients said: \"Quis custodiet ipsum BRIXEL?\" Repeat it in the day 24 thread on Discord. They'll know you got in.",
     dayDoor_alt: "The sleigh hangar at night, its door open, the red sleigh ready on the lit runway",
     dayDoor_again: "Alberon's message",
     count_label: "The first challenge opens on DATE.",
@@ -242,6 +243,7 @@ const I18N = {
     dayDoor_message: "NE LAISSEZ JAMAIS UN MOT DE PASSE SUR UN POST-IT",
     dayDoor_thanks: ["En arrivant ici, je ne faisais confiance à personne. Ni à l’IA, ni aux elfes, et encore moins à des inconnus venus d’Internet.", "Puis vous avez répondu présent, et nous avons remis cette ville debout. Si le traîneau part à minuit, c’est grâce à vous.", "Merci. — A."],
     dayDoor_ps: "PS : j’ai jeté le post-it.",
+    dayDoor_pps: "PPS : comme disaient les anciens : « Quis custodiet ipsum BRIXEL ? » Répétez-le dans le fil du jour 24 sur Discord. On saura que vous êtes entré.",
     dayDoor_alt: "Le hangar à traîneau de nuit, porte ouverte, le traîneau rouge prêt sur la piste éclairée",
     dayDoor_again: "Le message d’Alberon",
     count_label: "Le premier défi ouvre le DATE.",
@@ -665,6 +667,7 @@ function showDayDoor() {
     el("h2", { id: "day-door-title", text: t("dayDoor_message") }),
     ...t("dayDoor_thanks").map(text => el("p", { class: "door-text", text })),
     el("p", { class: "door-ps", text: t("dayDoor_ps") }),
+    el("p", { class: "door-ps", text: t("dayDoor_pps") }),
     el("div", { class: "actions" }, close));
   dlg.showModal();
   dlg.scrollTop = 0;   // on a small screen the focused button is below the picture: start at the top
