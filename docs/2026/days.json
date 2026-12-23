@@ -3075,8 +3075,9 @@
     },
     {
       "day": 22,
-      "status": "challenge",
+      "status": "solution",
       "restores": "water-network",
+      "systemRestored": true,
       "mode": "free",
       "title": {
         "en": "The Last Litre",
