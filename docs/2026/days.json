@@ -3224,8 +3224,9 @@
     },
     {
       "day": 23,
-      "status": "challenge",
+      "status": "solution",
       "restores": "factory",
+      "systemRestored": true,
       "mode": "with-ai",
       "title": {
         "en": "The Letter Factory",
