@@ -1,6 +1,6 @@
 {
   "repoUrl": "https://github.com/advent-of-craft/2026",
-  "totalDays": 24,
+  "totalDays": 25,
   "launch": {
     "phase": "advent",
     "opensAt": "2026-12-01T00:00:00+01:00",
@@ -3377,6 +3377,68 @@
         {
           "en": "AI Mindset",
           "fr": "AI Mindset"
+        }
+      ]
+    },
+    {
+      "day": 25,
+      "status": "challenge",
+      "letter": {
+        "en": [
+          "Dear crafter,",
+          "It's Christmas morning and the control center is quiet.",
+          "Six systems, six green lights. I checked them twice.",
+          "When I took this job, I thought I would only be reinforcing walls for my friend Klaus. Thick ones, against the AI, against mistakes, against visitors. Then you got the pumps running again, helped the union renegotiate, worked tirelessly on the water network, and helped me discover the techniques for using AI well. You gave the elves back their trust in us and in the magic of Christmas.",
+          "I still don't trust an AI on its word. Nor my own post-its. I trust a test I have seen fail, a rule nobody can talk their way around, and people who ask why before they fix.",
+          "After this whole journey to get the village back on its feet, I only caught a glimpse of the repairs and the result of your work. We didn't have enough time to talk about what you learned.",
+          "Write it down, day by day if you can. A few lines are enough.",
+          "Don't do it for me. Do it for the person who will open your code next December. It may well be you.",
+          "Thank you, and merry Christmas.",
+          "Alberon",
+          "PS: If it's already dark where you are, check your time zones. It's 10 in the morning at the North Pole."
+        ],
+        "fr": [
+          "Bonjour à vous,",
+          "C'est le matin de Noël et le centre de contrôle est calme.",
+          "Six systèmes, six voyants verts. J'ai vérifié deux fois.",
+          "En prenant ce poste, je pensais seulement consolider des murs pour mon ami Klaus. Épais, contre l'IA, contre les erreurs, contre les visiteurs. Puis vous avez remis les pompes en place, aidé le syndicat à renégocier, travaillé sans relâche sur le réseau d'eau et m'avez aidé à découvrir les techniques pour bien utiliser l'IA. Vous avez redonné aux elfes confiance en nous et en la magie de Noël.",
+          "Je ne crois toujours pas une IA sur parole. Mes propres post-it non plus. Je fais confiance à un test que j'ai vu échouer, à une règle que personne ne peut contourner en discutant, et aux gens qui demandent pourquoi avant de corriger.",
+          "Après tout ce périple pour remettre le village sur ses pieds, je n'ai pu apercevoir que les réparations et le résultat de votre travail. Nous n'avons pas eu assez de temps pour échanger sur ce que vous avez appris.",
+          "Écrivez-le, jour par jour si vous le pouvez. Quelques lignes suffisent.",
+          "Ne le faites pas pour moi. Faites-le pour la personne qui ouvrira votre code en décembre prochain. Ce sera peut-être vous.",
+          "Merci, et joyeux Noël.",
+          "Alberon",
+          "PS : S'il fait déjà nuit chez vous, vérifiez vos fuseaux horaires. Il est 10 heures du matin au pôle Nord."
+        ]
+      },
+      "title": {
+        "en": "A Letter from Alberon",
+        "fr": "Une lettre d'Alberon"
+      },
+      "mission": {
+        "en": "document your journey",
+        "fr": "racontez votre parcours"
+      },
+      "hook": {
+        "en": "The sleigh is back and the town is quiet. Alberon left you a letter.",
+        "fr": "Le traîneau est rentré et la ville est calme. Alberon vous a laissé une lettre."
+      },
+      "goal": {
+        "en": "Look back at your Advent of Craft and write down what you keep from it.",
+        "fr": "Revenir sur votre Advent of Craft et noter ce que vous en gardez."
+      },
+      "lesson": {
+        "en": "What you write down in your own words is what you keep.",
+        "fr": "Ce que vous écrivez avec vos mots, c'est ce que vous gardez."
+      },
+      "summary": {
+        "en": "Christmas morning. No incident, no alarm, nothing to repair. Just an envelope on the control center desk, with your name on it.",
+        "fr": "Matin de Noël. Pas d'incident, pas d'alarme, rien à réparer. Juste une enveloppe sur le bureau du centre de contrôle, à votre nom."
+      },
+      "categories": [
+        {
+          "en": "Community",
+          "fr": "Community"
         }
       ]
     }

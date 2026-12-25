@@ -2,8 +2,8 @@
   "version": 1,
   "files": {
     ".gitattributes": "13a5f3a51b31aefae7d641f13dd0ff1cc935598f2fc1ddde0ed0ec237d541a78",
-    "app.js": "5811c86afee84005df223095c68a28bbd4f7a41aa09af789962dc6101b61aa42",
-    "days.json": "2711a52eadb928a424225941d8de80c9f1f3a97ae59545a592a6d7e7d18e844e",
+    "app.js": "a080a9fb9d0196b8177a479e552aab6df236f58f6055af12a2fcc260e8937612",
+    "days.json": "c94daf578b061eeca9adac1ec65ae8254048883e11d7163dffd261778ead1625",
     "img/av-fabrice.webp": "9c0cd488b6a5b6c75917bb33fa60b61a58fd33df43bea3ea49b66d193f07f918",
     "img/av-laurent.webp": "bc2e1a71b78378ac8f03737156394c20064eebfffa998bd6794d4b878aeab797",
     "img/av-yann.webp": "cbaefc7cd6afadc5754d1730c7924f49f8cdf809428071c4d0e083e1703e65fe",
@@ -13,7 +13,7 @@
     "img/day24-hangar.webp": "4697a1649b2469182a164dc169a1230c6dcf70c69d1762b14feac2610dc7f874",
     "img/office.webp": "fea250a942fd2ede3fd1615e498ba60b58cb76450f4b68648c7d7820a3e09c06",
     "index.html": "6a6f183b1d5ed7976b09087b10c46cb4fa6d21b1b93154dddcff4d93c56f8950",
-    "my.html": "023658bee940212f67db0aefe006ce3804a416bd6a26bdb11377f5643f2af2d7",
-    "style.css": "714c2a1e21692e1d688c4c983ba54e1db370d182d6dcbae95f5e966955b7a2fe"
+    "my.html": "78075ba41e2d1c41fc6deee255a808b5449726fd1c1412fbdf84ef7a12fb8b55",
+    "style.css": "4f7de5632935a3cc13de48254ef9a85757fac91aaaf91ea2333f0537e17f2a13"
   }
 }

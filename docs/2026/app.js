@@ -76,6 +76,10 @@ const I18N = {
     dayDoor_pps: "PPS: As the ancients said: \"Quis custodiet ipsum BRIXEL?\" Repeat it in the day 24 thread on Discord. They'll know you got in.",
     dayDoor_alt: "The sleigh hangar at night, its door open, the red sleigh ready on the lit runway",
     dayDoor_again: "Alberon's message",
+    letter_open: "A letter from Alberon",
+    letter_about: "Read the letter",
+    letter_journey: "Document your journey",
+    tile_letter: "Letter",
     count_label: "The first challenge opens on DATE.",
     band_opens: "Next unlock: day 1, DATE",
     band_open: "The Advent is open",
@@ -246,6 +250,10 @@ const I18N = {
     dayDoor_pps: "PPS : comme disaient les anciens : « Quis custodiet ipsum BRIXEL ? » Répétez-le dans le fil du jour 24 sur Discord. On saura que vous êtes entré.",
     dayDoor_alt: "Le hangar à traîneau de nuit, porte ouverte, le traîneau rouge prêt sur la piste éclairée",
     dayDoor_again: "Le message d’Alberon",
+    letter_open: "Une lettre d’Alberon",
+    letter_about: "Lire la lettre",
+    letter_journey: "Racontez votre parcours",
+    tile_letter: "Lettre",
     count_label: "Le premier défi ouvre le DATE.",
     band_opens: "Prochain déblocage : jour 1, le DATE",
     band_open: "L’Avent est ouvert",
@@ -596,6 +604,34 @@ function peekBlock(d) {
   return details;
 }
 
+// A letter instead of a challenge (D25): it opens where the code peek usually is. Such a day has nothing on GitHub, so its
+// modal and its card carry no link to the repository: the one way out is the journey on the dashboard.
+const hasLetter = d => !!d.letter;
+function letterBlock(d) {
+  if (!hasLetter(d)) return null;
+  const details = el("details", { class: "peek letter" }, el("summary", { "data-fkey": "letter-summary", text: t("letter_open") }),
+    el("div", { class: "letter-body" }, ...pick(d.letter).map(text => el("p", /^PS\b/.test(text) ? { class: "letter-ps", text } : text === "Alberon" ? { class: "letter-sign", text } : { text }))));
+  if (state.letterOpen) details.setAttribute("open", "");
+  details.addEventListener("toggle", () => { state.letterOpen = details.open; });
+  return details;
+}
+function journeyLink() {
+  const attrs = { class: "btn primary", "data-fkey": "letter-journey", href: "#journey-title" };
+  if (PAGE === "public") {
+    if (!dashboardOpen()) return null;
+    attrs.href = document.querySelector('a.navlink[href^="my.html"]').getAttribute("href") + "#journey-title";   // keeps the simulated date
+  }
+  const link = el("a", { ...attrs, text: t("letter_journey") });
+  if (PAGE === "my") link.addEventListener("click", e => { e.preventDefault(); $("modal").close(); showJourney(); });
+  return link;
+}
+function showJourney() {
+  const title = $("journey-title");
+  if (!title) return;
+  title.scrollIntoView({ block: "start" });
+  title.focus({ preventScroll: true });
+}
+
 // "Get started" (dashboard modal): what to do between "I picked a challenge" and "I am coding". Driven by the chosen
 // stack and by days.json (mode, and per stack what it requires and how to run it). The README of the stack folder
 // stays the reference: this panel only points the way.
@@ -685,7 +721,7 @@ function fillModal(d) {
   const closeBtn = el("button", { type: "button", class: "close", "data-fkey": "close", "aria-label": t("close"), text: "\u00D7" });
   closeBtn.addEventListener("click", () => document.getElementById("modal").close());
   let doneBtn = null;
-  if (PAGE === "my") {
+  if (PAGE === "my" && !hasLetter(d)) {   // a letter has one button; its row on the dashboard still marks it done
     doneBtn = el("button", { type: "button", class: "btn", "data-fkey": "modal-done", text: state.done.has(d.day) ? t("unmark_done") : t("mark_done") });
     doneBtn.addEventListener("click", () => toggleDone(d.day));
   }
@@ -697,11 +733,12 @@ function fillModal(d) {
       missionBand(d),
       facts),
     el("p", { class: "summary", text: pick(d.summary) || pick(d.goal) }),
-    PAGE === "my" ? startBlock(d) : null,
+    PAGE === "my" && !hasLetter(d) ? startBlock(d) : null,
     dayDoorBlock(d),
     peekBlock(d),
+    letterBlock(d),
     el("div", { class: "actions" },
-      linkOrLabel(briefUrl(d), { class: "btn primary", target: "_blank", rel: "noopener" }, t("open_brief")),
+      hasLetter(d) ? journeyLink() : linkOrLabel(briefUrl(d), { class: "btn primary", target: "_blank", rel: "noopener" }, t("open_brief")),
       hasCode(d) && (hasSolution(d) || previewsUnreleased()) ? linkOrLabel(solutionUrl(d), { class: "btn", target: "_blank", rel: "noopener" }, t("open_solution")) : null,
       PAGE === "my" && hasCode(d) && (hasSolution(d) || previewsUnreleased()) ? linkOrLabel(folderUrl("solutions", d), { class: "btn", "data-fkey": "modal-solution-code", target: "_blank", rel: "noopener" }, `${t("my_solution_code")} (${(STACKS.find(([k]) => k === state.stack) || [])[1]})`) : null,
       hasCode(d) && isContained(d) ? el("p", { class: "soon", text: t("solution_noon") }) : null,
@@ -810,10 +847,10 @@ function showReward(k, pending) {
 
 // One day as a card: the challenge of the day, or the first practice.
 function dayCard(box, d, fkey) {
-  const aboutBtn = el("button", { type: "button", class: "btn primary", "data-fkey": fkey, text: t("about") });
+  const aboutBtn = el("button", { type: "button", class: "btn primary", "data-fkey": fkey, text: t(hasLetter(d) ? "letter_about" : "about") });
   aboutBtn.addEventListener("click", () => openModal(d));
   const actions = el("div", { class: "actions" }, aboutBtn,
-    linkOrLabel(briefUrl(d), { class: "btn", target: "_blank", rel: "noopener" }, t("open_brief")));
+    hasLetter(d) ? null : linkOrLabel(briefUrl(d), { class: "btn", target: "_blank", rel: "noopener" }, t("open_brief")));
   appendAll(box,
     numBlock(d),
     el("h3", { text: pick(d.title) }),
@@ -925,7 +962,7 @@ function renderPractice() {
 function visibleTile(d) {
   const badge = (glyph, text) => el("span", { class: "state" }, el("span", { "aria-hidden": "true", text: glyph + " " }), bracketed(text));
   const kind = d.status === "solution" ? "stabilised" : isContained(d) ? "contained" : d.status === "challenge" ? "open" : "preview";
-  const state_ = kind === "stabilised" ? badge("✓", t("tile_stabilised")) : kind === "contained" ? badge("◐", t("tile_contained")) : kind === "open" ? badge("●", t("tile_open")) : badge("○", t("tile_preview"));
+  const state_ = hasLetter(d) ? badge("✉", t("tile_letter")) : kind === "stabilised" ? badge("✓", t("tile_stabilised")) : kind === "contained" ? badge("◐", t("tile_contained")) : kind === "open" ? badge("●", t("tile_open")) : badge("○", t("tile_preview"));
   const tile = el("button", { type: "button", class: `tile ${kind}`, "data-fkey": "tile-" + d.day, title: pick(d.title) }, el("strong", { text: pad(d.day) }), el("span", { class: "t", text: pick(d.title) }), state_);
   tile.addEventListener("click", () => openModal(d));
   return tile;
@@ -1574,6 +1611,7 @@ loadData()
     const n = Number(new URLSearchParams(location.search).get("day"));
     const d = n && data.days.find(x => x.day === n && isVisible(x));
     if (d) openModal(d);
+    else if (location.hash === "#journey-title") showJourney();   // the page is filled now: go where the letter sends
   })
   .catch(err => {
     console.error("Could not start the page:", err);

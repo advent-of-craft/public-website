@@ -570,6 +570,14 @@ footer p { margin: 0; }
 .door-ps { margin: 14px 0 0; color: var(--text-muted); }
 .door-ps:empty { display: none; }
 .door-img[hidden] { display: none; }
+/* The letter of a day (D25), in place of the code peek. */
+.letter-body { margin-top: 12px; padding: 20px 22px; border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; background: var(--bg-code); line-height: 1.65; color: var(--text-body); }
+.letter-body p { margin: 0; }
+.letter-body p + p { margin-top: 14px; }
+.letter-body .letter-sign { font: 700 1.1rem var(--font-head); color: var(--teal); }
+.letter-body .letter-ps { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--teal-35); font-size: .92rem; color: var(--text-muted); }
+#journey-title { scroll-margin-top: 16px; }
+#journey-title:focus { outline: none; }
 /* The door of a day (D24): the same form inside the day's modal, then the message in its place. */
 .day-door { margin-top: 22px; padding: 16px 18px; border: 1.5px solid var(--teal); border-radius: 8px; }
 .day-door:focus { outline: none; }
