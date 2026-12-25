@@ -3341,8 +3341,9 @@
     },
     {
       "day": 24,
-      "status": "challenge",
+      "status": "solution",
       "restores": "s5",
+      "systemRestored": true,
       "mode": "with-ai",
       "folder": "hangar",
       "door": {
